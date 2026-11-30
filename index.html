@@ -68,6 +68,7 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
 .bars .b span { font-size: 12px; color: var(--muted); }
 .bars .b.zero i { background: var(--line-strong); }
 .tiebreak { margin-top: 36px; font-size: 14.5px; color: var(--muted); max-width: 70ch; border-left: 2px solid var(--line-strong); padding-left: 16px; }
+.tiebreak + .tiebreak { margin-top: 14px; }
 .tiebreak b { color: var(--fg); }
 
 /* categorias */
@@ -184,6 +185,7 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
         </div>
       </div>
     </div>
+    <p class="tiebreak"><b>Bônus de duração:</b> os pontos da mesa são multiplicados pela categoria do jogo. Relâmpago vale ×1, Mesa Principal ×2 e Maratona ×3. Os exemplos acima são de jogos Relâmpago; o mesmo 1º lugar numa mesa de 4 vale 8 pontos na Mesa Principal e 12 na Maratona.</p>
     <p class="tiebreak"><b>Empate na classificação:</b> vence quem tiver mais vitórias (1º lugar ou vitória; vitória cooperativa não conta). Se continuar empatado, quem jogou menos partidas fica na frente.</p>
   </section>
 
@@ -233,7 +235,7 @@ document.getElementById('marquee').innerHTML = lanes.map((list, i) => {
 
 document.getElementById('cats').innerHTML = CATS.map(c => {
   const n = active.filter(g => g.cat === c.id).length;
-  return `<li class="${c.k}"><a href="jogos.html#${c.id}"><span class="nm">${c.name}<span class="d">${c.desc}</span></span><span class="tm">${c.time}</span><span class="ct">${n} jogos</span><span class="ar" aria-hidden="true">→</span></a></li>`;
+  return `<li class="${c.k}"><a href="jogos.html#${c.id}"><span class="nm">${c.name}<span class="d">${c.desc}</span></span><span class="tm">${c.time} · pontos ×${c.peso}</span><span class="ct">${n} jogos</span><span class="ar" aria-hidden="true">→</span></a></li>`;
 }).join('');
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });

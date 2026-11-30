@@ -160,8 +160,9 @@ const IMG = {
   'War': '9X_R9Hbzp2LoXNdeXa2zJQ__itemrep/img/nVVar5SwCsWlQ_pXOR95g7PIlEU=/fit-in/246x300/filters:strip_icc()/pic279059.jpg',
 };
 
+// BÔNUS DE DURAÇÃO: os pontos de cada mesa são multiplicados pelo peso da categoria do jogo.
 const CATS = [
-  { id: 'relampago', k: 'k1', name: 'Relâmpago', time: 'até 20 min',
+  { id: 'relampago', k: 'k1', name: 'Relâmpago', time: 'até 20 min', peso: 1,
     desc: 'Partidas curtas de cartas e dados. Boas para abrir o dia, encher intervalos e fazer várias rodadas eliminatórias.',
     games: [
       ['Exploding Kittens', '+ Imploding Kittens (expansão)', 'VA', 2, 6, '~15 min', 'Dá para rodar duas mesas ao mesmo tempo', 1],
@@ -175,7 +176,7 @@ const CATS = [
       ['Baralho Pixar (Trunfo)', '', 'V', 2, 8, '~15 min', 'Bom para mata-mata rápido'],
       ['Dominó Colorido', '', 'V', 2, 4, '~15 min', ''],
     ] },
-  { id: 'mesa-principal', k: 'k2', name: 'Mesa Principal', time: 'até 45 min',
+  { id: 'mesa-principal', k: 'k2', name: 'Mesa Principal', time: 'até 45 min', peso: 2,
     desc: 'O miolo do campeonato: party games mais longos e jogos de estratégia que cabem em menos de uma hora.',
     games: [
       ['Amigos de Merda', '+ Amigos de Merda 2', 'VG', 3, 10, '~30 min', 'Dá para rodar duas mesas', 1],
@@ -194,7 +195,7 @@ const CATS = [
       ['Pandemic', '', 'G', 2, 4, '~45 min', 'Cooperativo: pontuar por vitória ou tempo'],
       ['Family Game', 'Xadrez, damas, gamão e outros', 'V', 2, 2, '~20–45 min', 'Duelos. Usar relógio no xadrez para caber no tempo'],
     ] },
-  { id: 'maratona', k: 'k3', name: 'Maratona', time: '1 h ou mais',
+  { id: 'maratona', k: 'k3', name: 'Maratona', time: '1 h ou mais', peso: 3,
     desc: 'Uma partida por mesa, de preferência começando cedo. Vale combinar antes um limite de tempo e um critério de desempate.',
     games: [
       ['Sintonia', '', 'G', 2, 12, '~30–45 min', 'Em dois times, ideal com 6+. Jogar até 10 pontos'],
@@ -220,7 +221,7 @@ const coop = new Set(COOPERATIVOS);
 const GAMES = CATS.flatMap(c => c.games.map(([name, sub, own, pmin, pmax, dur, note, two]) => ({
   name, sub, own, pmin, pmax, dur, note,
   copies: two ? 2 : 1,
-  cat: c.id, k: c.k, catName: c.name,
+  cat: c.id, k: c.k, catName: c.name, peso: c.peso || 1,
   removed: removed.has(name),
   type: coop.has(name) ? 'coop' : winLose.has(name) ? 'win' : 'rank',
   desc: DESC[name] || '', manual: MANUAL[name] || '',
@@ -238,6 +239,9 @@ const cover = (g, cls = '') => g.img
 const TYPE_LABEL = { rank: 'Colocação', win: 'Ganhar ou perder', coop: 'Cooperativo' };
 const coopPts = n => Math.ceil((n + 1) / 2);
 
-window.CBG = { EVENTO, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts,
-  game: name => GAMES.find(g => g.name === name) };
+const game = name => GAMES.find(g => g.name === name);
+// Multiplicador de pontos do jogo (1 se o jogo não estiver na lista).
+const peso = name => (game(name) || {}).peso || 1;
+
+window.CBG = { EVENTO, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
 })();

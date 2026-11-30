@@ -23,11 +23,12 @@ function save(s) {
 // Pontos de uma mesa: { playerId: pontos }
 function tablePoints(t) {
   const n = t.players.length, out = {};
+  const m = window.CBG.peso(t.game); // bônus de duração da categoria do jogo
   t.players.forEach(id => { out[id] = 0; });
   if (!t.done) return out;
-  if (t.type === 'coop') { if (t.won) t.players.forEach(id => { out[id] = window.CBG.coopPts(n); }); }
-  else if (t.type === 'win') (t.winners || []).forEach(id => { if (id in out) out[id] = n; });
-  else t.players.forEach(id => { const p = t.pos && t.pos[id]; out[id] = p ? Math.max(n - p + 1, 1) : 0; });
+  if (t.type === 'coop') { if (t.won) t.players.forEach(id => { out[id] = window.CBG.coopPts(n) * m; }); }
+  else if (t.type === 'win') (t.winners || []).forEach(id => { if (id in out) out[id] = n * m; });
+  else t.players.forEach(id => { const p = t.pos && t.pos[id]; out[id] = p ? Math.max(n - p + 1, 1) * m : 0; });
   return out;
 }
 

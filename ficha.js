@@ -45,7 +45,7 @@ function open(name) {
       ${g.sub ? `<div class="fx-sub">${esc(g.sub)}</div>` : ''}
       <div class="fx-meta"><span>${players(g.pmin, g.pmax)} jogadores</span><span>${esc(g.dur)}</span><span class="tag">${TYPE_LABEL[g.type]}</span></div>
       ${g.desc ? `<p class="fx-desc">${esc(g.desc)}</p>` : ''}
-      <p class="fx-score">${SCORE[g.type]}</p>
+      <p class="fx-score">${SCORE[g.type]}${g.peso > 1 ? ` <b>Por ser da categoria ${esc(g.catName)}, os pontos valem ×${g.peso}.</b>` : ''}</p>
       <div class="fx-man">${manualLink(g.manual)}</div>
     </div>`;
   dlg.showModal();

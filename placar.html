@@ -226,7 +226,7 @@ function mesaHTML(r, t) {
   const coopbar = t.type === 'coop' ? `<div class="coopbar" role="group" aria-label="Resultado da mesa"><span>A mesa</span>
       <button class="wtog" data-coop="1" aria-pressed="${t.won === true}">Venceu</button>
       <button class="wtog lost" data-coop="0" aria-pressed="${t.won === false}">Perdeu</button>
-      <span>· vitória vale ${CBG.coopPts(n)} para cada</span></div>` : '';
+      <span>· vitória vale ${CBG.coopPts(n) * CBG.peso(t.game)} para cada</span></div>` : '';
   const list = t.players.map(id => {
     const p = t.pos[id];
     const ctrl = t.type === 'rank'
@@ -241,7 +241,7 @@ function mesaHTML(r, t) {
   return `<article class="mesa ${g.k}${t.done ? ' done' : ''}" data-tid="${t.id}">
     <div class="mt">
       <div class="cv">${cover(g)}</div>
-      <div><h4>${CBG.game(t.game) ? `<button class="gname" data-ficha="${esc(g.name)}" title="Ver resumo e manual">${esc(g.name)}</button>` : esc(g.name)}</h4><div class="sub">${n} jogadores${g.dur ? ' · ' + g.dur : ''}</div></div>
+      <div><h4>${CBG.game(t.game) ? `<button class="gname" data-ficha="${esc(g.name)}" title="Ver resumo e manual">${esc(g.name)}</button>` : esc(g.name)}</h4><div class="sub">${n} jogadores${g.dur ? ' · ' + g.dur : ''}${CBG.peso(t.game) > 1 ? ` · <b>pontos ×${CBG.peso(t.game)}</b>` : ''}</div></div>
       <span class="status">${t.done ? 'Lançado' : 'Em jogo'}</span>
     </div>
     <div class="typeseg"><div class="seg" role="group" aria-label="Tipo de pontuação">
