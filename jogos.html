@@ -71,20 +71,22 @@
 .card:hover .cover img { transform: translateY(-6px) rotate(-2deg) scale(1.04); filter: drop-shadow(0 16px 20px rgb(0 0 0 / .22)); }
 .card:hover .cover::after { opacity: 1; }
 .cover .ini { position: relative; z-index: 1; font-size: 3rem; opacity: .85; }
-.cover .x2 { position: absolute; z-index: 2; top: 10px; right: 10px; }
 .card h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 14px; }
 .card .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .card .cm { margin-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 2px 10px; }
 .card .cm span + span::before { content: "·"; margin-right: 10px; color: var(--faint); }
-.card .own { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: var(--muted); }
-.card .note { margin-top: 6px; font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card .more { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--k); opacity: 0; transform: translateY(-3px); transition: opacity .3s, transform .3s var(--ease); }
+.card:hover .more, .card:focus-visible .more { opacity: 1; transform: none; }
+.card:focus-visible { outline: none; }
+.card:focus-visible .cover { outline: 2px solid var(--k); outline-offset: 3px; }
+@media (hover: none) { .card .more { opacity: 1; transform: none; } }
 .rm-badge { display: none; position: absolute; z-index: 2; left: 10px; bottom: 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--fg); color: var(--bg); padding: 2px 8px; border-radius: 99px; }
 .card.rm .rm-badge { display: inline-block; }
 .card.rm .cover img, .card.rm .cover .ini { filter: grayscale(1); opacity: .45; }
 .card.rm h3, .card.rm .cm { color: var(--muted); }
 .card.rm h3 { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--faint); }
 
-.cols, .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 150px 80px 110px; gap: 18px; align-items: start; }
+.cols, .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 80px 110px; gap: 18px; align-items: start; }
 .cols { margin-top: 24px; padding: 12px 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); font-weight: 600; border-bottom: 1px solid var(--line); }
 ul.list { list-style: none; margin: 0; padding: 0; }
 .row { position: relative; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -95,10 +97,9 @@ ul.list { list-style: none; margin: 0; padding: 0; }
 .thumb .ini { font-size: 15px; }
 .row .name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.2; transition: transform .35s var(--ease); }
 .row:hover .name { transform: translateX(4px); }
-.row .name .x2 { vertical-align: 2px; margin-left: 6px; }
 .row .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.row .note { font-size: 13.5px; color: var(--muted); margin-top: 5px; }
-.row .own { display: flex; flex-direction: column; gap: 3px; padding-top: 3px; font-size: 13.5px; }
+.row .ty { padding-top: 3px; font-size: 13.5px; color: var(--muted); }
+.row:focus-visible { outline: 2px solid var(--k); outline-offset: 2px; border-radius: 6px; }
 .row .pl, .row .du { padding-top: 2px; font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
 .row .pl .lbl { display: none; }
 .row .rm-tag { display: none; margin-left: 8px; vertical-align: 3px; }
@@ -124,7 +125,7 @@ ul.list { list-style: none; margin: 0; padding: 0; }
   .row { grid-template-columns: 44px 1fr auto; grid-template-areas: "t g g" "t o o" "t p d"; gap: 6px 14px; padding: 16px 0; }
   .row .thumb { grid-area: t; }
   .row .g { grid-area: g; }
-  .row .own { grid-area: o; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; padding: 0; }
+  .row .ty { grid-area: o; padding: 0; }
   .row .pl { grid-area: p; padding: 0; color: var(--muted); font-size: 13.5px; }
   .row .pl .lbl { display: inline; }
   .row .du { grid-area: d; padding: 0; justify-self: end; font-size: 13.5px; }
@@ -155,7 +156,7 @@ ul.list { list-style: none; margin: 0; padding: 0; }
 <section class="hero wrap">
   <div class="eyebrow fade-up" style="--d:.05s">Os jogos</div>
   <h1 class="fade-up" style="--d:.12s">O que tem na mesa</h1>
-  <p class="lede fade-up" style="--d:.2s">Jogos das coleções do Victor, do Átila e da Gabi, separados em três categorias por duração. Tempos e número de jogadores são aproximados.</p>
+  <p class="lede fade-up" style="--d:.2s">Jogos das coleções do Victor, do Átila e da Gabi, separados em três categorias por duração. Toque num jogo para ler o resumo e abrir o manual.</p>
   <ol class="index fade-up" style="--d:.3s" id="index"></ol>
 </section>
 
@@ -183,12 +184,6 @@ ul.list { list-style: none; margin: 0; padding: 0; }
         <button data-status="todos" aria-pressed="false">Todos</button>
       </div>
     </div>
-    <div class="grp" role="group" aria-label="Filtrar por coleção">
-      <span>Coleção:</span>
-      <button class="otog" style="--oc:var(--o-a)" data-own="V" aria-pressed="true"><span class="dot"></span>Victor</button>
-      <button class="otog" style="--oc:var(--o-b)" data-own="A" aria-pressed="true"><span class="dot"></span>Átila</button>
-      <button class="otog" style="--oc:var(--o-c)" data-own="G" aria-pressed="true"><span class="dot"></span>Gabi</button>
-    </div>
   </div>
   <main id="panels"></main>
 
@@ -208,17 +203,16 @@ ul.list { list-style: none; margin: 0; padding: 0; }
 </div>
 
 <script src="data.js"></script>
+<script src="ficha.js"></script>
 <script>
 (() => {
-const { CATS, GAMES, OWN, removed, players, esc, cover } = window.CBG;
+const { CATS, GAMES, removed, players, esc, cover, TYPE_LABEL } = window.CBG;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const index = $('#index'), tabs = $('#tabs'), panels = $('#panels');
-const owners = o => [...o].map(k => `<span class="o" style="--oc:var(${OWN[k][1]})">${OWN[k][0]}</span>`).join('');
-const x2 = g => g.copies > 1 ? '<span class="x2" title="2 cópias">×2</span>' : '';
-const attrs = g => `data-g data-own="${g.own}" data-pa="${g.pmin}" data-pb="${g.pmax}" data-name="${esc(g.name)}"${g.removed ? ' data-rm' : ''}`;
+const attrs = g => `data-g data-pa="${g.pmin}" data-pb="${g.pmax}" data-name="${esc(g.name)}" data-ficha="${esc(g.name)}" tabindex="0" role="button" aria-label="${esc(g.name)}: ver resumo e manual"${g.removed ? ' data-rm' : ''}`;
 
 CATS.forEach(c => {
   const games = GAMES.filter(g => g.cat === c.id);
@@ -228,17 +222,16 @@ CATS.forEach(c => {
     `<a class="${c.k}" href="#${c.id}" role="tab" id="tab-${c.id}" aria-controls="p-${c.id}" aria-selected="false" data-go="${c.id}">${c.name}<span class="c" data-ct="${c.id}"></span></a>`);
 
   const cards = games.map(g => `<li class="card${g.removed ? ' rm' : ''}" ${attrs(g)}>
-      <div class="cover">${cover(g)}${x2(g)}<span class="rm-badge">Removido</span></div>
+      <div class="cover">${cover(g)}<span class="rm-badge">Removido</span></div>
       <h3>${g.name}</h3>${g.sub ? `<div class="sub">${g.sub}</div>` : ''}
       <div class="cm"><span>${players(g.pmin, g.pmax)} jogadores</span><span>${g.dur}</span></div>
-      <div class="own">${owners(g.own)}</div>
-      ${g.note ? `<div class="note">${g.note}</div>` : ''}
+      <div class="more">Resumo e manual →</div>
     </li>`).join('');
 
   const rows = games.map(g => `<li class="row${g.removed ? ' rm' : ''}" ${attrs(g)}>
       <div class="thumb">${cover(g)}</div>
-      <div class="g"><div class="name">${g.name}${x2(g)}<span class="tag rm-tag">Removido</span></div>${g.sub ? `<div class="sub">${g.sub}</div>` : ''}${g.note ? `<div class="note">${g.note}</div>` : ''}</div>
-      <div class="own">${owners(g.own)}</div>
+      <div class="g"><div class="name">${g.name}<span class="tag rm-tag">Removido</span></div>${g.sub ? `<div class="sub">${g.sub}</div>` : ''}</div>
+      <div class="ty">${TYPE_LABEL[g.type]}</div>
       <div class="pl">${players(g.pmin, g.pmax)}<span class="lbl"> jogadores</span></div>
       <div class="du">${g.dur}</div>
     </li>`).join('');
@@ -253,21 +246,20 @@ CATS.forEach(c => {
       <div class="rule"></div>
       <ul class="grid">${cards}</ul>
       <div class="listv">
-        <div class="cols" aria-hidden="true"><span></span><span>Jogo</span><span>Coleção</span><span>Jogadores</span><span>Duração</span></div>
+        <div class="cols" aria-hidden="true"><span></span><span>Jogo</span><span>Pontuação</span><span>Jogadores</span><span>Duração</span></div>
         <ul class="list">${rows}</ul>
       </div>
       <div class="empty">Nenhum jogo desta categoria com esses filtros. <button type="button" data-reset>Limpar filtros</button></div>
     </section>`);
 });
 
-const state = { tab: CATS[0].id, view: 'grid', status: 'ativos', n: 0, owners: new Set(['V', 'A', 'G']) };
+const state = { tab: CATS[0].id, view: 'grid', status: 'ativos', n: 0 };
 const pv = $('#pv'), pm = $('#pm'), pp = $('#pp');
 const passes = el => {
   const isRm = el.hasAttribute('data-rm');
   if (state.status === 'ativos' && isRm) return false;
   if (state.status === 'removidos' && !isRm) return false;
-  if (state.n && !(+el.dataset.pa <= state.n && state.n <= +el.dataset.pb)) return false;
-  return [...el.dataset.own].some(k => state.owners.has(k));
+  return !(state.n && !(+el.dataset.pa <= state.n && state.n <= +el.dataset.pb));
 };
 const replay = p => { p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); };
 
@@ -327,8 +319,6 @@ document.addEventListener('click', e => {
   if (go) { e.preventDefault(); select(go.dataset.go, { scroll: true }); return; }
   if (e.target.closest('[data-reset]')) {
     Object.assign(state, { n: 0, status: 'ativos' });
-    ['V', 'A', 'G'].forEach(k => state.owners.add(k));
-    $$('.otog').forEach(b => b.setAttribute('aria-pressed', 'true'));
     apply();
   }
 });
@@ -346,12 +336,6 @@ pm.onclick = () => { state.n = Math.max(0, state.n - 1); apply(); };
 pp.onclick = () => { state.n = Math.min(12, state.n + 1); apply(); };
 $$('.toolbar [data-view]').forEach(b => b.onclick = () => { state.view = b.dataset.view; apply(); });
 $$('[data-status]').forEach(b => b.onclick = () => { state.status = b.dataset.status; apply(); });
-$$('.otog').forEach(b => b.onclick = () => {
-  const k = b.dataset.own;
-  state.owners.has(k) ? state.owners.delete(k) : state.owners.add(k);
-  b.setAttribute('aria-pressed', state.owners.has(k));
-  apply();
-});
 
 apply(false);
 select(location.hash.slice(1) || CATS[0].id, { push: false });

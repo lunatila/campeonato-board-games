@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
+.gname { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.gname:hover { text-decoration-color: currentColor; }
+.gname:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; border-radius: 4px; }
 .head { padding-top: clamp(24px, 6vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
 .head h1 { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 800; letter-spacing: -0.035em; line-height: .95; margin-top: 14px; }
 .round-no { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -199,6 +202,7 @@
 
 <script src="data.js"></script>
 <script src="store.js"></script>
+<script src="ficha.js"></script>
 <script>
 (() => {
 const { CATS, GAMES, players: fmtPlayers, esc, cover } = window.CBG;
@@ -402,8 +406,8 @@ function renderTables(animate, what = 'all', only = -1) {
       <div class="tg">
         <div class="cv">${cover(g)}</div>
         <div>
-          <h3>${g.name}</h3>
-          <div class="meta"><span>${g.dur}</span><span class="tag">${g.type === 'win' ? 'Ganhar ou perder' : 'Colocação'}</span>${g.copies > 1 ? '<span class="x2">×2</span>' : ''}</div>
+          <h3><button class="gname" data-ficha="${esc(g.name)}" title="Ver resumo e manual">${g.name}</button></h3>
+          <div class="meta"><span>${g.dur}</span><span class="tag">${CBG.TYPE_LABEL[g.type]}</span>${g.copies > 1 ? '<span class="x2">×2</span>' : ''}</div>
           <button class="btn sm swap" data-swap="${i}">Trocar jogo</button>
         </div>
       </div>
@@ -421,7 +425,7 @@ function spin(what, only) {
     if (only >= 0 && i !== only) return;
     const t = S.draft.tables[i], g = CBG.game(t.game);
     const h3 = $('.tg h3', el), cv = $('.cv', el), lis = $$('.plist li', el);
-    const finalCover = cv.innerHTML;
+    const finalCover = cv.innerHTML, finalName = h3.innerHTML;
     el.classList.add('spinning');
     let n = 0;
     const total = 12 + i * 4;
@@ -436,7 +440,7 @@ function spin(what, only) {
         setTimeout(tick, 45 + n * n * 0.9);
         return;
       }
-      h3.textContent = g.name;
+      h3.innerHTML = finalName;
       cv.innerHTML = finalCover;
       lis.forEach((li, j) => { li.textContent = pname(t.players[j]); });
       el.classList.remove('spinning');

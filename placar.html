@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
+.gname { all: unset; cursor: pointer; }
+.gname:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gname:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; border-radius: 4px; }
 .head { padding-top: clamp(24px, 6vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
 .head h1 { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 800; letter-spacing: -0.035em; line-height: .95; margin-top: 14px; }
 .head .acts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -89,6 +92,10 @@ body.tv .tv-exit { display: inline-flex; }
 .mesa.done .places button:not([aria-pressed="true"]) { opacity: .35; }
 .mesa.done .wtog:not([aria-pressed="true"]) { opacity: .45; }
 .mesa.done .typeseg { display: none; }
+.coopbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.coopbar .wtog.lost[aria-pressed="true"] { background: var(--c3); border-color: var(--c3); }
+.mesa.done .coopbar .wtog { pointer-events: none; }
+.mesa.done .coopbar .wtog:not([aria-pressed="true"]) { opacity: .45; }
 
 /* nova mesa manual */
 .addform { margin-top: 18px; padding: 16px 0; border-top: 1px dashed var(--line-strong); display: grid; gap: 12px; }
@@ -155,13 +162,14 @@ body.tv .tv-exit { display: inline-flex; }
   </section>
 
   <footer class="foot">
-    <span>Colocação: 1º leva o nº de jogadores da mesa, último leva 1. Ganhar ou perder: vencedor leva o nº de jogadores da mesa.</span>
-    <span>Desempate: mais vitórias, depois menos partidas.</span>
+    <span>Colocação: 1º leva o nº de jogadores da mesa, último leva 1. Ganhar ou perder: vencedor leva o nº de jogadores da mesa. Cooperativo: na vitória, todos levam o meio da tabela (mesa de 4 = 3).</span>
+    <span>Desempate: mais vitórias (sem contar as cooperativas), depois menos partidas.</span>
   </footer>
 </main>
 
 <script src="data.js"></script>
 <script src="store.js"></script>
+<script src="ficha.js"></script>
 <script>
 (() => {
 const { CATS, GAMES, esc, cover } = window.CBG;
@@ -215,25 +223,33 @@ function mesaHTML(r, t) {
   const g = CBG.game(t.game) || { name: t.game, k: 'k0', dur: '', img: '' };
   const n = t.players.length;
   const pts = tablePoints({ ...t, done: true });
+  const coopbar = t.type === 'coop' ? `<div class="coopbar" role="group" aria-label="Resultado da mesa"><span>A mesa</span>
+      <button class="wtog" data-coop="1" aria-pressed="${t.won === true}">Venceu</button>
+      <button class="wtog lost" data-coop="0" aria-pressed="${t.won === false}">Perdeu</button>
+      <span>· vitória vale ${CBG.coopPts(n)} para cada</span></div>` : '';
   const list = t.players.map(id => {
     const p = t.pos[id];
     const ctrl = t.type === 'rank'
       ? `<span class="places" role="group" aria-label="Colocação de ${esc(pname(id))}">${Array.from({ length: n }, (_, k) => `<button data-place="${k + 1}" data-pid="${id}" aria-pressed="${p === k + 1}">${k + 1}º</button>`).join('')}</span>`
-      : `<button class="wtog" data-win="${id}" aria-pressed="${t.winners.includes(id)}">${t.winners.includes(id) ? 'Venceu' : 'Vencer'}</button>`;
-    const shown = t.type === 'rank' ? (p ? pts[id] : '–') : pts[id];
-    const on = t.type === 'rank' ? !!p : t.winners.includes(id);
+      : t.type === 'win'
+        ? `<button class="wtog" data-win="${id}" aria-pressed="${t.winners.includes(id)}">${t.winners.includes(id) ? 'Venceu' : 'Vencer'}</button>`
+        : '<span></span>';
+    const shown = t.type === 'rank' ? (p ? pts[id] : '–') : t.type === 'coop' ? (t.won === undefined ? '–' : pts[id]) : pts[id];
+    const on = t.type === 'rank' ? !!p : t.type === 'coop' ? !!t.won : t.winners.includes(id);
     return `<li><span class="nm">${esc(pname(id))}</span>${ctrl}<span class="p${on ? ' on' : ''}">${shown}</span></li>`;
   }).join('');
   return `<article class="mesa ${g.k}${t.done ? ' done' : ''}" data-tid="${t.id}">
     <div class="mt">
       <div class="cv">${cover(g)}</div>
-      <div><h4>${esc(g.name)}</h4><div class="sub">${n} jogadores${g.dur ? ' · ' + g.dur : ''}</div></div>
+      <div><h4>${CBG.game(t.game) ? `<button class="gname" data-ficha="${esc(g.name)}" title="Ver resumo e manual">${esc(g.name)}</button>` : esc(g.name)}</h4><div class="sub">${n} jogadores${g.dur ? ' · ' + g.dur : ''}</div></div>
       <span class="status">${t.done ? 'Lançado' : 'Em jogo'}</span>
     </div>
     <div class="typeseg"><div class="seg" role="group" aria-label="Tipo de pontuação">
       <button data-type="rank" aria-pressed="${t.type === 'rank'}">Colocação</button>
       <button data-type="win" aria-pressed="${t.type === 'win'}">Ganhar ou perder</button>
+      <button data-type="coop" aria-pressed="${t.type === 'coop'}">Cooperativo</button>
     </div></div>
+    ${coopbar}
     <ul class="res">${list}</ul>
     <div class="mesa-acts">
       ${t.done
@@ -291,6 +307,13 @@ $('#rounds').addEventListener('click', e => {
     const pl = e.target.closest('[data-place]');
     const w = e.target.closest('[data-win]');
     const ty = e.target.closest('[data-type]');
+    const co = e.target.closest('[data-coop]');
+    if (co && !t.done) {
+      const v = co.dataset.coop === '1';
+      t.won = t.won === v ? undefined : v;
+      if (t.won === undefined) delete t.won;
+      save(S); rerenderMesa(mesa, r, t); return;
+    }
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (pl && !t.done) {
       const v = +pl.dataset.place, id = pl.dataset.pid;
@@ -309,6 +332,7 @@ $('#rounds').addEventListener('click', e => {
         const missing = t.players.filter(id => !t.pos[id]);
         if (missing.length) { $('.err', mesa).textContent = `Falta a colocação de ${missing.map(pname).join(', ')}.`; return; }
       }
+      if (t.type === 'coop' && t.won === undefined) { $('.err', mesa).textContent = 'Marque se a mesa venceu ou perdeu.'; return; }
       t.done = true; commit();
       toast(`${t.game}: resultado lançado`);
       return;

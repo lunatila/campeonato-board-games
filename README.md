@@ -16,6 +16,8 @@ Tudo que muda com frequência está em `data.js`:
 - `EVENTO`: data, horário e local do convite.
 - `REMOVIDOS`: jogos que continuam no site, mas saem do sorteio.
 - `GANHAR_OU_PERDER`: jogos pontuados como vitória ou derrota (os demais são por colocação).
+- `COOPERATIVOS`: jogos em que a mesa vence ou perde junta.
+- `DESC` e `MANUAL`: resumo e link do manual que aparecem ao clicar num jogo.
 - `CATS`: a lista de jogos.
 
 Capas próprias ficam em `img/`. As demais vêm do BoardGameGeek.

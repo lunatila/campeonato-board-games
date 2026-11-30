@@ -130,3 +130,39 @@ footer.foot a { text-underline-offset: 3px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
 }
+
+/* Ficha do jogo (janela ao clicar num jogo) */
+[data-ficha] { cursor: pointer; }
+dialog.ficha { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 22px; background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgb(0 0 0 / .3); display: grid; grid-template-columns: 260px 1fr; overflow: auto; animation: fx-in .35s var(--ease); }
+dialog.ficha:not([open]) { display: none; }
+dialog.ficha::backdrop { background: rgb(10 12 18 / .55); backdrop-filter: blur(4px); animation: fx-fade .3s ease; }
+dialog.ficha.out { animation: fx-out .18s ease forwards; }
+dialog.ficha.out::backdrop { animation: fx-fade .18s ease reverse forwards; }
+@keyframes fx-in { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes fx-out { to { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes fx-fade { from { opacity: 0; } }
+.fx-cover { background: radial-gradient(120% 90% at 50% 100%, var(--soft), var(--shelf) 70%); display: grid; place-items: center; padding: 28px; min-height: 260px; }
+.fx-cover img { max-width: 100%; max-height: 300px; object-fit: contain; border-radius: 6px; filter: drop-shadow(0 14px 22px rgb(0 0 0 / .25)); opacity: 0; transition: opacity .4s; }
+.fx-cover img.ok { opacity: 1; animation: fx-tilt .7s var(--ease); }
+@keyframes fx-tilt { from { transform: translateY(10px) rotate(-3deg) scale(.96); } }
+.fx-cover .ini { font-family: var(--font-display); font-size: 4rem; font-weight: 800; color: var(--k); }
+.fx-body { padding: 30px 32px 28px; min-width: 0; }
+.fx-cat { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--k); }
+.fx-body h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 6px 0 0; }
+.fx-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.fx-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 14px; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fx-desc { margin: 18px 0 0; line-height: 1.55; }
+.fx-score { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--k); padding-left: 12px; }
+.fx-man { margin-top: 22px; }
+.fx-hint, .fx-none { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.fx-x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .06); color: var(--fg); font-size: 22px; line-height: 1; cursor: pointer; transition: background .2s, transform .2s var(--ease); z-index: 1; }
+.fx-x:hover { background: rgb(0 0 0 / .12); transform: rotate(90deg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fx-x { background: rgb(255 255 255 / .1); } }
+:root[data-theme="dark"] .fx-x { background: rgb(255 255 255 / .1); }
+@media (max-width: 640px) {
+  dialog.ficha { grid-template-columns: 1fr; border-radius: 18px; }
+  .fx-cover { min-height: 0; padding: 22px; }
+  .fx-cover img { max-height: 200px; }
+  .fx-body { padding: 22px 20px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.ficha, dialog.ficha::backdrop, .fx-cover img.ok { animation: none; } }

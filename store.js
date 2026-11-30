@@ -4,7 +4,7 @@ const KEY = 'cbg-edicao1-2026';
 const blank = () => ({
   v: 1,
   players: Array.from({ length: 12 }, (_, i) => ({ id: 'p' + (i + 1), name: `Jogador ${i + 1}`, on: true })),
-  rounds: [],   // { id, n, cat, at, tables: [{ id, game, type, players: [ids], pos: {id: n}, winners: [ids], done }] }
+  rounds: [],   // { id, n, cat, at, tables: [{ id, game, type: 'rank'|'win'|'coop', players: [ids], pos: {id: n}, winners: [ids], won, done }] }
 });
 
 let mem = null;
@@ -25,7 +25,8 @@ function tablePoints(t) {
   const n = t.players.length, out = {};
   t.players.forEach(id => { out[id] = 0; });
   if (!t.done) return out;
-  if (t.type === 'win') (t.winners || []).forEach(id => { if (id in out) out[id] = n; });
+  if (t.type === 'coop') { if (t.won) t.players.forEach(id => { out[id] = window.CBG.coopPts(n); }); }
+  else if (t.type === 'win') (t.winners || []).forEach(id => { if (id in out) out[id] = n; });
   else t.players.forEach(id => { const p = t.pos && t.pos[id]; out[id] = p ? Math.max(n - p + 1, 1) : 0; });
   return out;
 }
@@ -39,7 +40,8 @@ function standings(s) {
     t.players.forEach(id => {
       const row = rows[id]; if (!row) return;
       row.pts += pts[id]; row.games++;
-      const won = t.type === 'win' ? (t.winners || []).includes(id) : (t.pos && t.pos[id] === 1);
+      // vitória cooperativa não conta como vitória individual no desempate
+      const won = t.type === 'coop' ? false : t.type === 'win' ? (t.winners || []).includes(id) : (t.pos && t.pos[id] === 1);
       if (won) row.wins++;
       row.hist.push({ r: r.n, game: t.game, pts: pts[id], won });
     });
