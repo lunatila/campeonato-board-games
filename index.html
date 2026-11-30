@@ -3,223 +3,531 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Campeonato de Board Games</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lista de jogos do Campeonato de Board Games, separados por duração: Relâmpago, Mesa Principal e Maratona.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: uma coluna de leitura; cada categoria é uma "caixa de jogo" com faixa colorida e lista em tabela */
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #f4f3ef; }
+
 :root {
-  --bg: #f3f4f7;
-  --surface: #ffffff;
-  --fg: #1b1f2a;
-  --muted: #5d6476;
-  --line: #dfe2ea;
-  --c1: #d9890b;   /* Relâmpago */
-  --c1-soft: #fdf1dc;
-  --c2: #2f6fd6;   /* Mesa Principal */
-  --c2-soft: #e3ecfb;
-  --c3: #b3364a;   /* Maratona */
-  --c3-soft: #f8e1e5;
-  --chip-a: #e8e3f7; --chip-a-fg: #4b3a8c;
-  --chip-b: #dff2ea; --chip-b-fg: #1d6a4b;
-  --chip-c: #fbe3d3; --chip-c-fg: #94431a;
+  --bg: #f4f3ef;
+  --fg: #16181f;
+  --muted: #646a78;
+  --faint: #9aa0ad;
+  --line: #dcdad3;
+  --line-strong: #c4c1b8;
+  --c1: #d07f00; --c1-soft: #fbe9c8;
+  --c2: #2b63c9; --c2-soft: #dbe6fa;
+  --c3: #b3304a; --c3-soft: #f6dbe1;
+  --o-a: #6a50c8; --o-b: #1f7a54; --o-c: #c25418;
+  --mix: 94%;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2,.7,.1,1);
+  --tint: var(--bg);
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #12141b; --surface: #1b1e28; --fg: #e9ebf1; --muted: #9aa1b4; --line: #2c3040;
-    --c1: #f0a93a; --c1-soft: #33280f; --c2: #7aa6f2; --c2-soft: #17243d; --c3: #e8798b; --c3-soft: #3a1a21;
-    --chip-a: #2c2546; --chip-a-fg: #c3b6f5; --chip-b: #183329; --chip-b-fg: #8fd9b7;
-    --chip-c: #3b2315; --chip-c-fg: #f2b48c;
+    --bg: #111217; --fg: #ecedf1; --muted: #9ba1b0; --faint: #646a7a; --line: #262833; --line-strong: #383b4a;
+    --c1: #f2ab3c; --c1-soft: #382a10; --c2: #7ea8f5; --c2-soft: #162441; --c3: #ec7d90; --c3-soft: #3d1821;
+    --o-a: #b4a3f5; --o-b: #7fd3ac; --o-c: #f2a679;
+    --mix: 88%;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #12141b; --surface: #1b1e28; --fg: #e9ebf1; --muted: #9aa1b4; --line: #2c3040;
-  --c1: #f0a93a; --c1-soft: #33280f; --c2: #7aa6f2; --c2-soft: #17243d; --c3: #e8798b; --c3-soft: #3a1a21;
-  --chip-a: #2c2546; --chip-a-fg: #c3b6f5; --chip-b: #183329; --chip-b-fg: #8fd9b7;
-  --chip-c: #3b2315; --chip-c-fg: #f2b48c;
+  --bg: #111217; --fg: #ecedf1; --muted: #9ba1b0; --faint: #646a7a; --line: #262833; --line-strong: #383b4a;
+  --c1: #f2ab3c; --c1-soft: #382a10; --c2: #7ea8f5; --c2-soft: #162441; --c3: #ec7d90; --c3-soft: #3d1821;
+  --o-a: #b4a3f5; --o-b: #7fd3ac; --o-c: #f2a679;
+  --mix: 88%;
   color-scheme: dark;
 }
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
-.wrap { max-width: 880px; margin: 0 auto; padding-block: 40px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: flex; flex-direction: column; gap: 28px; }
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
-.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
-header { display: flex; flex-direction: column; gap: 10px; }
-header p { margin: 0; color: var(--muted); max-width: 62ch; }
-
-.overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.ov { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; border-top: 4px solid var(--k); }
-.ov:hover, .ov:focus-visible { border-color: var(--k); outline: none; }
-.ov b { font-family: var(--font-display); font-size: 1.15rem; }
-.ov span { color: var(--muted); font-size: 13px; }
-.ov .n { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--k); font-weight: 600; }
-
-.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); align-items: center; }
-.chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px; letter-spacing: .02em; white-space: nowrap; }
-.chip.a { background: var(--chip-a); color: var(--chip-a-fg); }
-.chip.b { background: var(--chip-b); color: var(--chip-b-fg); }
-.chip.c { background: var(--chip-c); color: var(--chip-c-fg); }
-
-section.cat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.cat-head { background: var(--soft); padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; border-bottom: 1px solid var(--line); }
-.cat-head h2 { font-size: 1.6rem; font-weight: 800; color: var(--k); }
-.cat-head .time { font-weight: 600; font-variant-numeric: tabular-nums; }
-.cat-head p { margin: 0; flex-basis: 100%; color: var(--muted); font-size: 14px; }
 .k1 { --k: var(--c1); --soft: var(--c1-soft); }
 .k2 { --k: var(--c2); --soft: var(--c2-soft); }
 .k3 { --k: var(--c3); --soft: var(--c3-soft); }
 
-.tbl { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-th, td { text-align: left; padding: 10px 20px 10px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
-th:first-child, td:first-child { padding-left: 20px; }
-tr:last-child td { border-bottom: 0; }
-th { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
-td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.game { font-weight: 600; }
-.sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-.note { color: var(--muted); font-size: 13.5px; }
-.flag { color: var(--k); font-weight: 600; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: color-mix(in oklab, var(--bg) var(--mix), var(--tint));
+  transition: --tint .8s var(--ease);
+  color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+.wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
 
-.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
-.box h3 { font-size: 1.1rem; margin-bottom: 8px; }
-.box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-.box.pending { border-style: dashed; background: transparent; }
-.names td, .names th { padding-block: 6px; }
-.names table { min-width: 0; }
-footer { color: var(--muted); font-size: 13px; }
-@media (max-width: 640px) {
-  .overview { grid-template-columns: 1fr; }
-  .notes { grid-template-columns: 1fr; }
+/* ---------- Hero ---------- */
+.hero { padding-top: calc(env(safe-area-inset-top, 0px) + clamp(40px, 9vw, 96px)); padding-bottom: 40px; }
+.hero .eyebrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.hero .eyebrow .pip { width: 6px; height: 6px; border-radius: 50%; background: var(--c1); box-shadow: 10px 0 var(--c2), 20px 0 var(--c3); margin-right: 22px; }
+h1 { font-size: clamp(2.7rem, 10.5vw, 6.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: .95; margin-top: 22px; }
+h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; }
+h1 .w > span { display: inline-block; transform: translateY(105%); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms + 100ms); }
+h1 .w.accent > span { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+@keyframes rise { to { transform: none; } }
+.lede { margin: 26px 0 0; color: var(--muted); max-width: 54ch; font-size: 16.5px; }
+.fade-up { opacity: 0; transform: translateY(14px); animation: fadeUp .8s var(--ease) forwards; animation-delay: var(--d, .5s); }
+@keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+.stats { display: flex; gap: clamp(24px, 6vw, 56px); margin-top: 36px; flex-wrap: wrap; }
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+/* índice de categorias: lista tipográfica, sem caixas */
+.index { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.index a { position: relative; display: grid; grid-template-columns: 3ch 1fr auto auto 20px; gap: 16px; align-items: baseline; padding: 18px 4px; text-decoration: none; border-bottom: 1px solid var(--line-strong); isolation: isolate; }
+.index a::before { content: ""; position: absolute; inset: 0; background: var(--soft); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); z-index: -1; }
+.index a:hover::before, .index a:focus-visible::before { transform: scaleX(1); }
+.index a:focus-visible { outline: 2px solid var(--k); outline-offset: -2px; }
+.index .no { font-family: var(--font-display); color: var(--k); font-weight: 700; font-variant-numeric: tabular-nums; }
+.index .nm { font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; transition: transform .5s var(--ease); }
+.index a:hover .nm { transform: translateX(6px); }
+.index .tm, .index .ct { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.index .ar { color: var(--k); transition: transform .4s var(--ease); }
+.index a:hover .ar { transform: translate(3px, 3px); }
+
+.tools { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; margin-top: 28px; }
+.owners { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; font-size: 13px; color: var(--muted); }
+.owners > span { margin-right: 6px; }
+.otog { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-size: 13px; font-weight: 500; transition: background .25s, border-color .25s, opacity .25s; }
+.otog .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--oc); transition: transform .3s var(--ease); }
+.otog[aria-pressed="false"] { opacity: .45; border-style: dashed; }
+.otog[aria-pressed="false"] .dot { transform: scale(.4); }
+.otog:hover { border-color: var(--oc); }
+.otog:focus-visible { outline: 2px solid var(--oc); outline-offset: 2px; }
+
+.roll { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border-radius: 99px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; font-weight: 600; font-size: 14px; transition: transform .2s var(--ease); }
+.roll:hover { transform: translateY(-1px); }
+.roll:active { transform: scale(.97); }
+.roll:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+.roll svg { width: 20px; height: 20px; }
+.roll.spin svg { animation: tumble .9s var(--ease); }
+@keyframes tumble { 0% { transform: rotate(0) } 100% { transform: rotate(720deg) } }
+.pick { min-height: 26px; margin-top: 14px; font-size: 15px; color: var(--muted); }
+.pick b { font-family: var(--font-display); font-size: 1.25rem; color: var(--fg); font-weight: 700; }
+.pick a { color: var(--k, var(--fg)); font-weight: 600; margin-left: 8px; text-underline-offset: 3px; }
+
+/* ---------- Barra fixa ---------- */
+.bar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); background: color-mix(in oklab, color-mix(in oklab, var(--bg) var(--mix), var(--tint)) 78%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; padding-top: env(safe-area-inset-top, 0px); }
+.bar.stuck { border-bottom-color: var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+.tabs { position: relative; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { position: relative; z-index: 1; padding: 7px 12px; border-radius: 99px; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--muted); transition: color .3s; }
+.tabs a.on { color: var(--fg); }
+.tabs a .c { font-variant-numeric: tabular-nums; color: var(--k); font-weight: 600; margin-left: 4px; }
+.tabs .ind { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: var(--soft, transparent); transition: transform .5s var(--ease), width .5s var(--ease), background-color .5s; }
+.stepper { display: flex; align-items: center; gap: 2px; font-size: 13px; flex-shrink: 0; }
+.stepper button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.stepper button:hover:not(:disabled) { border-color: var(--fg); }
+.stepper button:disabled { opacity: .35; cursor: default; }
+.stepper button:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
+.stepper output { min-width: 104px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stepper output b { font-family: var(--font-display); font-size: 17px; display: inline-block; }
+.stepper output b.bump { animation: bump .35s var(--ease); }
+@keyframes bump { 0% { transform: translateY(-6px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+/* ---------- Categorias ---------- */
+section.cat { padding-top: clamp(56px, 10vw, 104px); scroll-margin-top: 30px; }
+.cat-head { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(16px, 4vw, 32px); align-items: end; }
+.num { font-family: var(--font-display); font-weight: 800; font-size: clamp(4.5rem, 15vw, 9rem); line-height: .8; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px var(--k); background: linear-gradient(var(--k) 0 0) no-repeat left bottom / 100% 0%; -webkit-background-clip: text; background-clip: text; transition: background-size 1.1s var(--ease) .15s; }
+.cat.in .num { background-size: 100% 100%; }
+.cat-head h2 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.cat-head .meta { display: flex; gap: 14px; margin-top: 10px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cat-head .meta b { color: var(--k); font-weight: 600; }
+.cat-head p { grid-column: 1 / -1; margin: 22px 0 0; color: var(--muted); max-width: 60ch; }
+.rule { height: 2px; background: var(--k); margin-top: 28px; transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease); }
+.cat.in .rule { transform: scaleX(1); }
+
+.cols, .row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 72px 176px; gap: 20px; align-items: start; }
+.cols { padding: 12px 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); font-weight: 600; border-bottom: 1px solid var(--line); }
+.axis { position: relative; height: 1em; }
+.axis span { position: absolute; transform: translateX(-50%); letter-spacing: .02em; text-transform: none; font-weight: 500; }
+.axis span:last-child { transform: translateX(-100%); }
+
+ul.games { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .5s var(--ease), opacity .4s; }
+.item.off { grid-template-rows: 0fr; opacity: 0; }
+.clip { overflow: hidden; min-height: 0; }
+.row { position: relative; padding: 16px 0; border-bottom: 1px solid var(--line); opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+.item.in .row { opacity: 1; transform: none; }
+.row::before { content: ""; position: absolute; left: -14px; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: var(--k); transform: scaleY(0); transition: transform .35s var(--ease); }
+.row:hover::before { transform: scaleY(1); }
+.row .name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; transition: transform .35s var(--ease), color .35s; }
+.row:hover .name { transform: translateX(4px); }
+.x2 { display: inline-block; vertical-align: 2px; margin-left: 6px; font-family: var(--font-body); font-size: 11px; font-weight: 600; color: var(--k); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; line-height: 16px; letter-spacing: .02em; }
+.row .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.row .note { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.row .note .flag { color: var(--k); font-weight: 600; }
+.own { display: flex; flex-direction: column; gap: 3px; padding-top: 4px; font-size: 13.5px; }
+.own .o { display: inline-flex; align-items: center; gap: 7px; }
+.own .o::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--oc); flex-shrink: 0; }
+.pl { padding-top: 3px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.pl .lbl { display: none; }
+.du { padding-top: 4px; }
+.du .t { font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 6px; margin-top: 8px; border-radius: 6px; background: var(--line); }
+.track .tick { position: absolute; top: -2px; bottom: -2px; width: 1px; background: color-mix(in oklab, var(--bg) var(--mix), var(--tint)); }
+.track .fill { position: absolute; top: 0; bottom: 0; min-width: 6px; border-radius: 6px; background: var(--k); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease); transition-delay: calc(var(--d, 0ms) + 250ms); }
+.item.in .fill { transform: none; }
+.row.flash { animation: flash 1.8s var(--ease); }
+@keyframes flash { 0%, 30% { background: var(--soft); } 100% { background: transparent; } }
+.empty { display: none; padding: 26px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+.empty button { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--k); font-weight: 600; }
+.cat.none .empty { display: block; animation: fadeUp .5s var(--ease); }
+.cat.none .cols { display: none; }
+
+/* ---------- Notas ---------- */
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: clamp(72px, 12vw, 128px); padding-top: 28px; border-top: 1px solid var(--line-strong); }
+.notes h3 { font-size: 12px; font-family: var(--font-body); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
+.notes ul { margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 14px; }
+.notes li { counter-increment: n; display: grid; grid-template-columns: 2.2ch 1fr; gap: 10px; }
+.notes li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-display); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.notes dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; }
+.notes dt { font-weight: 600; }
+.notes dd { margin: 0; color: var(--muted); }
+footer { margin-top: 64px; padding: 24px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* reveal genérico */
+.rv { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 720px) {
+  .cols { display: none; }
+  .row { grid-template-columns: 1fr auto; grid-template-areas: "g g" "o o" "p d"; gap: 8px 16px; padding: 18px 0; }
+  .row .g { grid-area: g; }
+  .own { grid-area: o; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; padding: 0; }
+  .pl { grid-area: p; padding: 0; color: var(--muted); font-size: 13.5px; align-self: center; }
+  .pl .lbl { display: inline; }
+  .du { grid-area: d; padding: 0; width: 150px; justify-self: end; }
+  .du .t { display: block; text-align: right; }
+  .row::before { left: -10px; }
+  .index a { grid-template-columns: 3ch 1fr auto 16px; gap: 12px; }
+  .index .tm { display: none; }
+  .notes { grid-template-columns: 1fr; gap: 40px; }
+  .stepper output { min-width: 84px; }
+  .stepper output .full { display: none; }
+}
+@media (max-width: 420px) {
+  .tabs a { padding: 7px 9px; font-size: 13px; }
+  .tabs a .c { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
 }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header>
-    <span class="eyebrow">Organização: Victor, Átila, Gabi e Lyon · v4</span>
-    <h1>Campeonato de Board Games</h1>
-    <p>Jogos das coleções do Victor, do Átila e da Gabi separados em três categorias por duração. Tempos e número de jogadores são aproximados.</p>
-  </header>
+<header class="hero wrap">
+  <div class="eyebrow fade-up" style="--d:.05s"><span class="pip" aria-hidden="true"></span>Edição 1 · 2026 · Organização: Victor, Átila, Gabi e Lyon</div>
+  <h1 aria-label="Campeonato de Board Games">
+    <span class="w"><span style="--i:0">Campeonato</span></span>
+    <span class="w"><span style="--i:1">de</span></span>
+    <span class="w accent"><span style="--i:2">Board</span></span>
+    <span class="w accent"><span style="--i:3">Games</span></span>
+  </h1>
+  <p class="lede fade-up" style="--d:.55s">Jogos das coleções do Victor, do Átila e da Gabi, separados em três categorias por duração. Tempos e número de jogadores são aproximados.</p>
 
-  <nav class="overview" aria-label="Categorias">
-    <a class="ov k1" href="#relampago"><b>Relâmpago</b><span>até 20 min</span><span class="n">10 jogos</span></a>
-    <a class="ov k2" href="#mesa-principal"><b>Mesa Principal</b><span>até 45 min</span><span class="n">18 jogos</span></a>
-    <a class="ov k3" href="#maratona"><b>Maratona</b><span>1 h ou mais</span><span class="n">9 jogos</span></a>
-  </nav>
-
-  <div class="legend">
-    <span>De quem é o jogo:</span>
-    <span><span class="chip a">Victor</span></span>
-    <span><span class="chip b">Átila</span></span>
-    <span><span class="chip c">Gabi</span></span>
+  <div class="stats fade-up" style="--d:.7s">
+    <div class="stat"><b data-count="37">0</b><span>jogos</span></div>
+    <div class="stat"><b data-count="3">0</b><span>coleções</span></div>
+    <div class="stat"><b data-count="3">0</b><span>categorias</span></div>
   </div>
 
-  <section class="cat k1" id="relampago">
-    <div class="cat-head">
-      <h2>Relâmpago</h2><span class="time">até 20 min</span>
-      <p>Partidas curtas de cartas e dados. Boas para abrir o dia, encher intervalos e fazer várias rodadas eliminatórias.</p>
-    </div>
-    <div class="tbl"><table>
-      <thead><tr><th>Jogo</th><th>Coleção</th><th>Jogadores</th><th>Duração</th><th>Observação</th></tr></thead>
-      <tbody>
-        <tr><td class="game">Exploding Kittens<span class="sub">+ Imploding Kittens (expansão)</span></td><td><span class="chip a">Victor</span> <span class="chip b">Átila</span></td><td class="num">2–6</td><td class="num">~15 min</td><td class="note"><span class="flag">2 cópias:</span> dá para rodar duas mesas ao mesmo tempo</td></tr>
-        <tr><td class="game">Coup</td><td><span class="chip a">Victor</span> <span class="chip b">Átila</span></td><td class="num">2–6</td><td class="num">~15 min</td><td class="note"><span class="flag">2 cópias:</span> blefe, dá para rodar duas mesas</td></tr>
-        <tr><td class="game">Quem Foi?</td><td><span class="chip b">Átila</span></td><td class="num">3–6</td><td class="num">~15 min</td><td class="note">Cartas, memória e blefe</td></tr>
-        <tr><td class="game">Pool Party Stars</td><td><span class="chip b">Átila</span></td><td class="num">3–6</td><td class="num">~15–20 min</td><td class="note">Cartas, dedução e interação</td></tr>
-        <tr><td class="game">The Mind</td><td><span class="chip a">Victor</span></td><td class="num">2–4</td><td class="num">~20 min</td><td class="note">Cooperativo: pontuar pelo nível alcançado</td></tr>
-        <tr><td class="game">UNO<span class="sub">+ Show 'em No Mercy, Liar's UNO, Flip!, Teams e DOS</span></td><td><span class="chip a">Victor</span></td><td class="num">2–10</td><td class="num">~15–20 min</td><td class="note">Uma mão por partida. Escolher a versão oficial</td></tr>
-        <tr><td class="game">Zombie Dice: Horde Edition</td><td><span class="chip a">Victor</span></td><td class="num">2+</td><td class="num">~15 min</td><td class="note">Dados, regras em 1 minuto</td></tr>
-        <tr><td class="game">Set</td><td><span class="chip b">Átila</span></td><td class="num">1+</td><td class="num">~20 min</td><td class="note">Velocidade e percepção</td></tr>
-        <tr><td class="game">Baralho Pixar (Trunfo)</td><td><span class="chip a">Victor</span></td><td class="num">2–8</td><td class="num">~15 min</td><td class="note">Bom para mata-mata rápido</td></tr>
-        <tr><td class="game">Dominó Colorido</td><td><span class="chip a">Victor</span></td><td class="num">2–4</td><td class="num">~15 min</td><td class="note"></td></tr>
-      </tbody>
-    </table></div>
-  </section>
+  <ol class="index fade-up" style="--d:.85s" id="index"></ol>
 
-  <section class="cat k2" id="mesa-principal">
-    <div class="cat-head">
-      <h2>Mesa Principal</h2><span class="time">até 45 min</span>
-      <p>O miolo do campeonato: party games mais longos e jogos de estratégia que cabem em menos de uma hora.</p>
+  <div class="tools fade-up" style="--d:1s">
+    <div class="owners" role="group" aria-label="Filtrar por coleção">
+      <span>Coleção:</span>
+      <button class="otog" style="--oc:var(--o-a)" data-own="V" aria-pressed="true"><span class="dot"></span>Victor</button>
+      <button class="otog" style="--oc:var(--o-b)" data-own="A" aria-pressed="true"><span class="dot"></span>Átila</button>
+      <button class="otog" style="--oc:var(--o-c)" data-own="G" aria-pressed="true"><span class="dot"></span>Gabi</button>
     </div>
-    <div class="tbl"><table>
-      <thead><tr><th>Jogo</th><th>Coleção</th><th>Jogadores</th><th>Duração</th><th>Observação</th></tr></thead>
-      <tbody>
-        <tr><td class="game">Amigos de Merda<span class="sub">+ Amigos de Merda 2 (Victor)</span></td><td><span class="chip a">Victor</span> <span class="chip c">Gabi</span></td><td class="num">3–10</td><td class="num">~30 min</td><td class="note"><span class="flag">2 cópias:</span> dá para rodar duas mesas</td></tr>
-        <tr><td class="game">FDP: Foi de Propósito</td><td><span class="chip c">Gabi</span></td><td class="num">4–12</td><td class="num">~30 min</td><td class="note">Humor adulto, no estilo de Amigos de Merda</td></tr>
-        <tr><td class="game">What Do You Meme?</td><td><span class="chip a">Victor</span></td><td class="num">3+</td><td class="num">~30 min</td><td class="note">Party de julgamento, igual ao anterior</td></tr>
-        <tr><td class="game">Dixit</td><td><span class="chip a">Victor</span></td><td class="num">3–6</td><td class="num">~30 min</td><td class="note">Narrativa e intuição</td></tr>
-        <tr><td class="game">Skull</td><td><span class="chip b">Átila</span></td><td class="num">3–6</td><td class="num">~20–30 min</td><td class="note">Blefe</td></tr>
-        <tr><td class="game">ITO</td><td><span class="chip c">Gabi</span></td><td class="num">2–10</td><td class="num">~30 min</td><td class="note">Cooperativo, aguenta grupo grande</td></tr>
-        <tr><td class="game">Perfil Express<span class="sub">Música / Ciência</span></td><td><span class="chip a">Victor</span></td><td class="num">2–6</td><td class="num">~30 min</td><td class="note">Perguntas e dicas</td></tr>
-        <tr><td class="game">Bang!</td><td><span class="chip c">Gabi</span></td><td class="num">4–7</td><td class="num">~30–40 min</td><td class="note">Papéis secretos, melhor com 5+</td></tr>
-        <tr><td class="game">Sintonia</td><td><span class="chip c">Gabi</span></td><td class="num">2–12</td><td class="num">~30–45 min</td><td class="note">Em dois times, ideal com 6+. Jogar até 10 pontos</td></tr>
-        <tr><td class="game">Codenames</td><td><span class="chip b">Átila</span></td><td class="num">4–8</td><td class="num">~15–30 min</td><td class="note">Em times, ótimo para formato de duplas</td></tr>
-        <tr><td class="game">Ticket to Ride: New York</td><td><span class="chip b">Átila</span></td><td class="num">2–4</td><td class="num">~15–30 min</td><td class="note">Estratégia leve</td></tr>
-        <tr><td class="game">Rick and Morty: Total Rickall</td><td><span class="chip c">Gabi</span></td><td class="num">2–5</td><td class="num">~20–30 min</td><td class="note">Cartas, cooperativo com traição: achar as memórias falsas</td></tr>
-        <tr><td class="game">7 Wonders</td><td><span class="chip b">Átila</span></td><td class="num">3–7</td><td class="num">~30–45 min</td><td class="note">Aguenta mesa grande no mesmo tempo</td></tr>
-        <tr><td class="game">Azul</td><td><span class="chip b">Átila</span></td><td class="num">2–4</td><td class="num">~30–45 min</td><td class="note">Pontuação clara, fácil de arbitrar</td></tr>
-        <tr><td class="game">Pandemic</td><td><span class="chip c">Gabi</span></td><td class="num">2–4</td><td class="num">~45 min</td><td class="note">Cooperativo: pontuar por vitória ou tempo</td></tr>
-        <tr><td class="game">Scotland Yard</td><td><span class="chip a">Victor</span></td><td class="num">2–6</td><td class="num">~45 min</td><td class="note">Um contra todos: pensar em como pontuar</td></tr>
-        <tr><td class="game">Combate</td><td><span class="chip a">Victor</span> <span class="chip c">Gabi</span></td><td class="num">2</td><td class="num">~30–45 min</td><td class="note"><span class="flag">2 cópias:</span> dois duelos ao mesmo tempo</td></tr>
-        <tr><td class="game">Family Game<span class="sub">Xadrez, damas, gamão e outros</span></td><td><span class="chip a">Victor</span></td><td class="num">2</td><td class="num">~20–45 min</td><td class="note">Duelos. Usar relógio no xadrez para caber no tempo</td></tr>
-      </tbody>
-    </table></div>
-  </section>
+    <button class="roll" id="roll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+      Sortear um jogo
+    </button>
+  </div>
+  <div class="pick" id="pick" aria-live="polite"></div>
+</header>
 
-  <section class="cat k3" id="maratona">
-    <div class="cat-head">
-      <h2>Maratona</h2><span class="time">1 h ou mais</span>
-      <p>Uma partida por mesa, de preferência começando cedo. Vale combinar antes um limite de tempo e um critério de desempate.</p>
+<div class="bar" id="bar">
+  <div class="wrap">
+    <nav class="tabs" id="tabs" aria-label="Categorias"><span class="ind" aria-hidden="true"></span></nav>
+    <div class="stepper" role="group" aria-label="Filtrar por número de jogadores">
+      <button id="pm" aria-label="Menos jogadores">−</button>
+      <output id="pv" aria-live="polite"><b>Todos</b></output>
+      <button id="pp" aria-label="Mais jogadores">+</button>
     </div>
-    <div class="tbl"><table>
-      <thead><tr><th>Jogo</th><th>Coleção</th><th>Jogadores</th><th>Duração</th><th>Observação</th></tr></thead>
-      <tbody>
-        <tr><td class="game">Heat: Pedal to the Metal</td><td><span class="chip c">Gabi</span></td><td class="num">1–6</td><td class="num">~1–1h30</td><td class="note">Corrida. Com mesa cheia passa de 1 h. Ranking pela chegada</td></tr>
-        <tr><td class="game">Academia</td><td><span class="chip c">Gabi</span></td><td class="num">3+</td><td class="num">~1 h</td><td class="note">Blefe com definições. <span class="flag">Confirmar</span> jogadores e duração</td></tr>
-        <tr><td class="game">Jogo da Vida</td><td><span class="chip a">Victor</span></td><td class="num">2–6</td><td class="num">~60 min</td><td class="note">Bastante sorte</td></tr>
-        <tr><td class="game">Munchkin<span class="sub">Cópia da Gabi com 2 expansões</span></td><td><span class="chip b">Átila</span> <span class="chip c">Gabi</span></td><td class="num">3–6</td><td class="num">~1–2 h</td><td class="note"><span class="flag">2 cópias.</span> Pode passar de 2 h com mesa cheia</td></tr>
-        <tr><td class="game">Poker<span class="sub">Baralho + Fichas de Poker</span></td><td><span class="chip b">Átila</span> <span class="chip a">Victor</span></td><td class="num">2–10</td><td class="num">~1–2 h</td><td class="note">Duração depende dos blinds</td></tr>
-        <tr><td class="game">Agricola</td><td><span class="chip b">Átila</span></td><td class="num">1–4</td><td class="num">~2–3 h</td><td class="note">O mais estratégico da lista. Explicar regras antes</td></tr>
-        <tr><td class="game">War</td><td><span class="chip a">Victor</span></td><td class="num">3–6</td><td class="num">~2–4 h</td><td class="note">Definir limite de rodadas ou de tempo</td></tr>
-        <tr><td class="game">War II</td><td><span class="chip c">Gabi</span></td><td class="num">3–6</td><td class="num">~2–4 h</td><td class="note">Pode rodar junto com o War, em outra mesa</td></tr>
-        <tr><td class="game">Banco Imobiliário</td><td><span class="chip a">Victor</span> <span class="chip c">Gabi</span></td><td class="num">2–6</td><td class="num">~2–3 h</td><td class="note"><span class="flag">2 cópias.</span> Com limite de tempo, vence quem tiver mais patrimônio</td></tr>
-      </tbody>
-    </table></div>
-  </section>
+  </div>
+</div>
 
-  <div class="notes">
-    <div class="box names">
-      <h3>Outras opções de nome</h3>
-      <table>
-        <tbody>
-          <tr><th>Rápidos</th><td>Relâmpago · Aquecimento · Rodada Rápida · Tiro Curto</td></tr>
-          <tr><th>Casuais</th><td>Mesa Principal · Meio de Campo · Estratégia · Clássicos</td></tr>
-          <tr><th>Longos</th><td>Maratona · Grande Final · Resistência · Conquista</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="box">
+<main class="wrap" id="cats"></main>
+
+<div class="wrap">
+  <div class="notes rv">
+    <div>
       <h3>Pendências</h3>
       <ul>
-        <li>Escolher qual versão de UNO vale para o torneio.</li>
-        <li>Confirmar jogadores e duração de <b>Academia</b>.</li>
-        <li>Jogos que ficam entre 45 min e 1 h foram para a categoria da duração típica. Os casos de fronteira são Scotland Yard, Combate, Sintonia (Mesa Principal) e Heat, Academia (Maratona).</li>
+        <li><span>Escolher qual versão de UNO vale para o torneio.</span></li>
+        <li><span>Confirmar jogadores e duração de <b>Academia</b>.</span></li>
+        <li><span>Jogos que ficam entre 45 min e 1 h foram para a categoria da duração típica. Os casos de fronteira são Scotland Yard, Combate, Sintonia (Mesa Principal) e Heat, Academia (Maratona).</span></li>
       </ul>
     </div>
+    <div>
+      <h3>Outras opções de nome</h3>
+      <dl>
+        <dt>Rápidos</dt><dd>Relâmpago · Aquecimento · Rodada Rápida · Tiro Curto</dd>
+        <dt>Casuais</dt><dd>Mesa Principal · Meio de Campo · Estratégia · Clássicos</dd>
+        <dt>Longos</dt><dd>Maratona · Grande Final · Resistência · Conquista</dd>
+      </dl>
+    </div>
   </div>
-
-  <footer>Tempos aproximados de uma partida com jogadores que já conhecem as regras. Atualizado em 30/11/2026.</footer>
+  <footer>
+    <span>Tempos aproximados de uma partida com jogadores que já conhecem as regras.</span>
+    <span>Atualizado em 30/11/2026</span>
+  </footer>
 </div>
+
+<script>
+(() => {
+const OWN = { V: ['Victor', '--o-a'], A: ['Átila', '--o-b'], G: ['Gabi', '--o-c'] };
+// [nome, subtítulo, donos, jogadores mín, máx (99 = sem limite), duração (texto), min, máx em minutos, observação, 2 cópias]
+const CATS = [
+  { id: 'relampago', k: 'k1', name: 'Relâmpago', time: 'até 20 min',
+    desc: 'Partidas curtas de cartas e dados. Boas para abrir o dia, encher intervalos e fazer várias rodadas eliminatórias.',
+    games: [
+      ['Exploding Kittens', '+ Imploding Kittens (expansão)', 'VA', 2, 6, '~15 min', 15, 15, 'Dá para rodar duas mesas ao mesmo tempo', 1],
+      ['Coup', '', 'VA', 2, 6, '~15 min', 15, 15, 'Blefe, dá para rodar duas mesas', 1],
+      ['Quem Foi?', '', 'A', 3, 6, '~15 min', 15, 15, 'Cartas, memória e blefe'],
+      ['Pool Party Stars', '', 'A', 3, 6, '~15–20 min', 15, 20, 'Cartas, dedução e interação'],
+      ['The Mind', '', 'V', 2, 4, '~20 min', 20, 20, 'Cooperativo: pontuar pelo nível alcançado'],
+      ['UNO', "+ Show 'em No Mercy, Liar's UNO, Flip!, Teams e DOS", 'V', 2, 10, '~15–20 min', 15, 20, 'Uma mão por partida. Escolher a versão oficial'],
+      ['Zombie Dice: Horde Edition', '', 'V', 2, 99, '~15 min', 15, 15, 'Dados, regras em 1 minuto'],
+      ['Set', '', 'A', 1, 99, '~20 min', 20, 20, 'Velocidade e percepção'],
+      ['Baralho Pixar (Trunfo)', '', 'V', 2, 8, '~15 min', 15, 15, 'Bom para mata-mata rápido'],
+      ['Dominó Colorido', '', 'V', 2, 4, '~15 min', 15, 15, ''],
+    ] },
+  { id: 'mesa-principal', k: 'k2', name: 'Mesa Principal', time: 'até 45 min',
+    desc: 'O miolo do campeonato: party games mais longos e jogos de estratégia que cabem em menos de uma hora.',
+    games: [
+      ['Amigos de Merda', '+ Amigos de Merda 2 (Victor)', 'VG', 3, 10, '~30 min', 30, 30, 'Dá para rodar duas mesas', 1],
+      ['FDP: Foi de Propósito', '', 'G', 4, 12, '~30 min', 30, 30, 'Humor adulto, no estilo de Amigos de Merda'],
+      ['What Do You Meme?', '', 'V', 3, 99, '~30 min', 30, 30, 'Party de julgamento, igual ao anterior'],
+      ['Dixit', '', 'V', 3, 6, '~30 min', 30, 30, 'Narrativa e intuição'],
+      ['Skull', '', 'A', 3, 6, '~20–30 min', 20, 30, 'Blefe'],
+      ['ITO', '', 'G', 2, 10, '~30 min', 30, 30, 'Cooperativo, aguenta grupo grande'],
+      ['Perfil Express', 'Música / Ciência', 'V', 2, 6, '~30 min', 30, 30, 'Perguntas e dicas'],
+      ['Bang!', '', 'G', 4, 7, '~30–40 min', 30, 40, 'Papéis secretos, melhor com 5+'],
+      ['Sintonia', '', 'G', 2, 12, '~30–45 min', 30, 45, 'Em dois times, ideal com 6+. Jogar até 10 pontos'],
+      ['Codenames', '', 'A', 4, 8, '~15–30 min', 15, 30, 'Em times, ótimo para formato de duplas'],
+      ['Ticket to Ride: New York', '', 'A', 2, 4, '~15–30 min', 15, 30, 'Estratégia leve'],
+      ['Rick and Morty: Total Rickall', '', 'G', 2, 5, '~20–30 min', 20, 30, 'Cartas, cooperativo com traição: achar as memórias falsas'],
+      ['7 Wonders', '', 'A', 3, 7, '~30–45 min', 30, 45, 'Aguenta mesa grande no mesmo tempo'],
+      ['Azul', '', 'A', 2, 4, '~30–45 min', 30, 45, 'Pontuação clara, fácil de arbitrar'],
+      ['Pandemic', '', 'G', 2, 4, '~45 min', 45, 45, 'Cooperativo: pontuar por vitória ou tempo'],
+      ['Scotland Yard', '', 'V', 2, 6, '~45 min', 45, 45, 'Um contra todos: pensar em como pontuar'],
+      ['Combate', '', 'VG', 2, 2, '~30–45 min', 30, 45, 'Dois duelos ao mesmo tempo', 1],
+      ['Family Game', 'Xadrez, damas, gamão e outros', 'V', 2, 2, '~20–45 min', 20, 45, 'Duelos. Usar relógio no xadrez para caber no tempo'],
+    ] },
+  { id: 'maratona', k: 'k3', name: 'Maratona', time: '1 h ou mais',
+    desc: 'Uma partida por mesa, de preferência começando cedo. Vale combinar antes um limite de tempo e um critério de desempate.',
+    games: [
+      ['Heat: Pedal to the Metal', '', 'G', 1, 6, '~1–1h30', 60, 90, 'Corrida. Com mesa cheia passa de 1 h. Ranking pela chegada'],
+      ['Academia', '', 'G', 3, 99, '~1 h', 60, 60, 'Blefe com definições. <span class="flag">Confirmar</span> jogadores e duração'],
+      ['Jogo da Vida', '', 'V', 2, 6, '~60 min', 60, 60, 'Bastante sorte'],
+      ['Munchkin', 'Cópia da Gabi com 2 expansões', 'AG', 3, 6, '~1–2 h', 60, 120, 'Pode passar de 2 h com mesa cheia', 1],
+      ['Poker', 'Baralho + Fichas de Poker', 'AV', 2, 10, '~1–2 h', 60, 120, 'Duração depende dos blinds'],
+      ['Agricola', '', 'A', 1, 4, '~2–3 h', 120, 180, 'O mais estratégico da lista. Explicar regras antes'],
+      ['War', '', 'V', 3, 6, '~2–4 h', 120, 240, 'Definir limite de rodadas ou de tempo'],
+      ['War II', '', 'G', 3, 6, '~2–4 h', 120, 240, 'Pode rodar junto com o War, em outra mesa'],
+      ['Banco Imobiliário', '', 'VG', 2, 6, '~2–3 h', 120, 180, 'Com limite de tempo, vence quem tiver mais patrimônio', 1],
+    ] },
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scale = m => Math.sqrt(m / 240) * 100;           // escala de raiz: jogos curtos continuam visíveis
+const TICKS = [[15, '15m'], [30, '30m'], [60, '1h'], [120, '2h'], [240, '4h']];
+const pad = n => String(n).padStart(2, '0');
+const players = (a, b) => b === 99 ? `${a}+` : a === b ? `${a}` : `${a}–${b}`;
+
+// ---------- render ----------
+const index = $('#index'), tabs = $('#tabs'), main = $('#cats');
+CATS.forEach((c, ci) => {
+  index.insertAdjacentHTML('beforeend',
+    `<li class="${c.k}"><a href="#${c.id}"><span class="no">${pad(ci + 1)}</span><span class="nm">${c.name}</span><span class="tm">${c.time}</span><span class="ct" data-ct="${c.id}">${c.games.length} jogos</span><span class="ar" aria-hidden="true">↘</span></a></li>`);
+  tabs.insertAdjacentHTML('beforeend', `<a class="${c.k}" href="#${c.id}" data-tab="${c.id}">${c.name}<span class="c" data-ct="${c.id}">${c.games.length}</span></a>`);
+
+  const rows = c.games.map(([n, s, o, pa, pb, dt, da, db, note, x2]) => {
+    const owners = [...o].map(k => `<span class="o" style="--oc:var(${OWN[k][1]})">${OWN[k][0]}</span>`).join('');
+    const left = scale(da), width = Math.max(scale(db) - left, 0);
+    const ticks = TICKS.slice(0, -1).map(([m]) => `<span class="tick" style="left:${scale(m)}%"></span>`).join('');
+    return `<li class="item" data-own="${o}" data-pa="${pa}" data-pb="${pb}" data-name="${n.replace(/"/g, '&quot;')}">
+      <div class="clip"><div class="row">
+        <div class="g"><div class="name">${n}${x2 ? '<span class="x2" title="2 cópias">×2</span>' : ''}</div>${s ? `<div class="sub">${s}</div>` : ''}${note ? `<div class="note">${note}</div>` : ''}</div>
+        <div class="own">${owners}</div>
+        <div class="pl">${players(pa, pb)}<span class="lbl"> jogadores</span></div>
+        <div class="du"><span class="t">${dt}</span><div class="track" aria-hidden="true">${ticks}<span class="fill" style="left:${left}%;width:${width}%"></span></div></div>
+      </div></div></li>`;
+  }).join('');
+
+  main.insertAdjacentHTML('beforeend', `
+    <section class="cat ${c.k}" id="${c.id}" aria-labelledby="h-${c.id}">
+      <div class="cat-head">
+        <span class="num" aria-hidden="true">${pad(ci + 1)}</span>
+        <div><h2 id="h-${c.id}">${c.name}</h2><div class="meta"><span>${c.time}</span><b data-ct="${c.id}">${c.games.length} jogos</b></div></div>
+        <p>${c.desc}</p>
+      </div>
+      <div class="rule"></div>
+      <div class="cols" aria-hidden="true"><span>Jogo</span><span>Coleção</span><span>Jogadores</span><span class="axis">${TICKS.filter(([m]) => m !== 30).map(([m, l]) => `<span style="left:${scale(m)}%">${l}</span>`).join('')}</span></div>
+      <ul class="games">${rows}</ul>
+      <div class="empty">Nenhum jogo desta categoria com esse filtro. <button type="button" data-reset>Limpar filtros</button></div>
+    </section>`);
+});
+
+// ---------- revelar ao rolar ----------
+const io = new IntersectionObserver(entries => {
+  let d = 0;
+  entries.filter(e => e.isIntersecting).forEach(e => {
+    e.target.style.setProperty('--d', `${d}ms`);
+    d = Math.min(d + 50, 350);
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  });
+}, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+$$('.item, .cat, .rv').forEach(el => io.observe(el));
+
+// ---------- contador do hero ----------
+$$('[data-count]').forEach((el, i) => {
+  const to = +el.dataset.count;
+  if (reduce) { el.textContent = to; return; }
+  const start = performance.now() + 700 + i * 120, dur = 1100;
+  const tick = now => {
+    const t = Math.min(Math.max((now - start) / dur, 0), 1);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+
+// ---------- filtros ----------
+let nPlayers = 0;              // 0 = todos
+const owners = new Set(['V', 'A', 'G']);
+const pv = $('#pv'), pm = $('#pm'), pp = $('#pp');
+
+function apply() {
+  CATS.forEach(c => {
+    const sec = document.getElementById(c.id);
+    let shown = 0;
+    $$('.item', sec).forEach(it => {
+      const ok = (!nPlayers || (+it.dataset.pa <= nPlayers && nPlayers <= +it.dataset.pb))
+        && [...it.dataset.own].some(k => owners.has(k));
+      it.classList.toggle('off', !ok);
+      it.setAttribute('aria-hidden', !ok);
+      if (ok) shown++;
+    });
+    sec.classList.toggle('none', !shown);
+    $$(`[data-ct="${c.id}"]`).forEach(el => {
+      el.textContent = el.closest('.tabs') ? shown : `${shown} ${shown === 1 ? 'jogo' : 'jogos'}`;
+    });
+  });
+  pv.innerHTML = nPlayers ? `<b class="bump">${nPlayers}</b> <span class="full">jogador${nPlayers > 1 ? 'es' : ''}</span>` : '<b class="bump">Todos</b>';
+  pm.disabled = nPlayers === 0;
+  pp.disabled = nPlayers === 12;
+}
+pm.onclick = () => { nPlayers = Math.max(0, nPlayers - 1); apply(); };
+pp.onclick = () => { nPlayers = Math.min(12, nPlayers + 1); apply(); };
+$$('.otog').forEach(b => b.onclick = () => {
+  const k = b.dataset.own;
+  owners.has(k) ? owners.delete(k) : owners.add(k);
+  b.setAttribute('aria-pressed', owners.has(k));
+  apply();
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-reset]')) return;
+  nPlayers = 0; ['V', 'A', 'G'].forEach(k => owners.add(k));
+  $$('.otog').forEach(b => b.setAttribute('aria-pressed', 'true'));
+  apply();
+});
+apply();
+
+// ---------- aba ativa + cor de fundo ----------
+const ind = $('.ind', tabs), bar = $('#bar');
+function moveInd(a) {
+  if (!a) { ind.style.width = '0px'; return; }
+  ind.style.transform = `translateX(${a.offsetLeft}px)`;
+  ind.style.width = `${a.offsetWidth}px`;
+  ind.style.backgroundColor = getComputedStyle(a).getPropertyValue('--soft');
+  if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+}
+let active = null;
+function setActive(id) {
+  if (id === active) return;
+  active = id;
+  $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === id));
+  moveInd($(`.tabs a[data-tab="${id}"]`));
+  const k = CATS.find(c => c.id === id)?.k;
+  document.documentElement.style.setProperty('--tint', k ? `var(--c${k[1]})` : 'var(--bg)');
+}
+function onScroll() {
+  const mid = innerHeight * .4;
+  let cur = null;
+  for (const c of CATS) {
+    const r = document.getElementById(c.id).getBoundingClientRect();
+    if (r.top < mid && r.bottom > mid * .5) cur = c.id;
+  }
+  setActive(cur);
+  bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0 && scrollY > 10);
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => moveInd($('.tabs a.on')));
+onScroll();
+
+// ---------- sortear ----------
+const roll = $('#roll'), pick = $('#pick');
+roll.onclick = () => {
+  const pool = $$('.item:not(.off)');
+  if (!pool.length) { pick.textContent = 'Nenhum jogo com os filtros atuais.'; return; }
+  const final = pool[Math.floor(Math.random() * pool.length)];
+  roll.classList.remove('spin'); void roll.offsetWidth; roll.classList.add('spin');
+  pick.style.removeProperty('--k');
+  let i = 0;
+  const steps = reduce ? 0 : 14;
+  const step = () => {
+    if (i < steps) {
+      const it = pool[Math.floor(Math.random() * pool.length)];
+      pick.innerHTML = `<b style="opacity:.55">${it.dataset.name}</b>`;
+      i++;
+      setTimeout(step, 40 + i * i * 1.6);
+      return;
+    }
+    const sec = final.closest('.cat');
+    pick.style.setProperty('--k', getComputedStyle(sec).getPropertyValue('--k'));
+    pick.innerHTML = `Sorteado: <b>${final.dataset.name}</b> <a href="#${sec.id}" data-go>ver na lista →</a>`;
+    $('[data-go]', pick).onclick = ev => {
+      ev.preventDefault();
+      final.classList.add('in');
+      final.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      const row = $('.row', final);
+      row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+    };
+  };
+  step();
+};
+})();
+</script>
 </body>
 </html>
