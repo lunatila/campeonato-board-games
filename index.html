@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Campeonato de Board Games</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna de leitura; cada categoria é uma "caixa de jogo" com faixa colorida e lista em tabela */
+:root {
+  --bg: #f3f4f7;
+  --surface: #ffffff;
+  --fg: #1b1f2a;
+  --muted: #5d6476;
+  --line: #dfe2ea;
+  --c1: #d9890b;   /* Relâmpago */
+  --c1-soft: #fdf1dc;
+  --c2: #2f6fd6;   /* Mesa Principal */
+  --c2-soft: #e3ecfb;
+  --c3: #b3364a;   /* Maratona */
+  --c3-soft: #f8e1e5;
+  --chip-a: #e8e3f7; --chip-a-fg: #4b3a8c;
+  --chip-b: #dff2ea; --chip-b-fg: #1d6a4b;
+  --chip-c: #fbe3d3; --chip-c-fg: #94431a;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --surface: #1b1e28; --fg: #e9ebf1; --muted: #9aa1b4; --line: #2c3040;
+    --c1: #f0a93a; --c1-soft: #33280f; --c2: #7aa6f2; --c2-soft: #17243d; --c3: #e8798b; --c3-soft: #3a1a21;
+    --chip-a: #2c2546; --chip-a-fg: #c3b6f5; --chip-b: #183329; --chip-b-fg: #8fd9b7;
+    --chip-c: #3b2315; --chip-c-fg: #f2b48c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --surface: #1b1e28; --fg: #e9ebf1; --muted: #9aa1b4; --line: #2c3040;
+  --c1: #f0a93a; --c1-soft: #33280f; --c2: #7aa6f2; --c2-soft: #17243d; --c3: #e8798b; --c3-soft: #3a1a21;
+  --chip-a: #2c2546; --chip-a-fg: #c3b6f5; --chip-b: #183329; --chip-b-fg: #8fd9b7;
+  --chip-c: #3b2315; --chip-c-fg: #f2b48c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+header { display: flex; flex-direction: column; gap: 10px; }
+header p { margin: 0; color: var(--muted); max-width: 62ch; }
+
+.overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ov { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; border-top: 4px solid var(--k); }
+.ov:hover, .ov:focus-visible { border-color: var(--k); outline: none; }
+.ov b { font-family: var(--font-display); font-size: 1.15rem; }
+.ov span { color: var(--muted); font-size: 13px; }
+.ov .n { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--k); font-weight: 600; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); align-items: center; }
+.chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px; letter-spacing: .02em; white-space: nowrap; }
+.chip.a { background: var(--chip-a); color: var(--chip-a-fg); }
+.chip.b { background: var(--chip-b); color: var(--chip-b-fg); }
+.chip.c { background: var(--chip-c); color: var(--chip-c-fg); }
+
+section.cat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cat-head { background: var(--soft); padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; border-bottom: 1px solid var(--line); }
+.cat-head h2 { font-size: 1.6rem; font-weight: 800; color: var(--k); }
+.cat-head .time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cat-head p { margin: 0; flex-basis: 100%; color: var(--muted); font-size: 14px; }
+.k1 { --k: var(--c1); --soft: var(--c1-soft); }
+.k2 { --k: var(--c2); --soft: var(--c2-soft); }
+.k3 { --k: var(--c3); --soft: var(--c3-soft); }
+
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { text-align: left; padding: 10px 20px 10px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { padding-left: 20px; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.game { font-weight: 600; }
+.sub { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.note { color: var(--muted); font-size: 13.5px; }
+.flag { color: var(--k); font-weight: 600; }
+
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+.box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.box.pending { border-style: dashed; background: transparent; }
+.names td, .names th { padding-block: 6px; }
+.names table { min-width: 0; }
+footer { color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) {
+  .overview { grid-template-columns: 1fr; }
+  .notes { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Organização: Victor, Átila, Gabi e Lyon · v4</span>
+    <h1>Campeonato de Board Games</h1>
+    <p>Jogos das coleções do Victor, do Átila e da Gabi separados em três categorias por duração. Tempos e número de jogadores são aproximados.</p>
+  </header>
+
+  <nav class="overview" aria-label="Categorias">
+    <a class="ov k1" href="#relampago"><b>Relâmpago</b><span>até 20 min</span><span class="n">10 jogos</span></a>
+    <a class="ov k2" href="#mesa-principal"><b>Mesa Principal</b><span>até 45 min</span><span class="n">18 jogos</span></a>
+    <a class="ov k3" href="#maratona"><b>Maratona</b><span>1 h ou mais</span><span class="n">9 jogos</span></a>
+  </nav>
+
+  <div class="legend">
+    <span>De quem é o jogo:</span>
+    <span><span class="chip a">Victor</span></span>
+    <span><span class="chip b">Átila</span></span>
+    <span><span class="chip c">Gabi</span></span>
+  </div>
+
+  <section class="cat k1" id="relampago">
+    <div class="cat-head">
+      <h2>Relâmpago</h2><span class="time">até 20 min</span>
+      <p>Partidas curtas de cartas e dados. Boas para abrir o dia, encher intervalos e fazer várias rodadas eliminatórias.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Jogo</th><th>Coleção</th><th>Jogadores</th><th>Duração</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td class="game">Exploding Kittens<span class="sub">+ Imploding Kittens (expansão)</span></td><td><span class="chip a">Victor</span> <span class="chip b">Átila</span></td><td class="num">2–6</td><td class="num">~15 min</td><td class="note"><span class="flag">2 cópias:</span> dá para rodar duas mesas ao mesmo tempo</td></tr>
+        <tr><td class="game">Coup</td><td><span class="chip a">Victor</span> <span class="chip b">Átila</span></td><td class="num">2–6</td><td class="num">~15 min</td><td class="note"><span class="flag">2 cópias:</span> blefe, dá para rodar duas mesas</td></tr>
+        <tr><td class="game">Quem Foi?</td><td><span class="chip b">Átila</span></td><td class="num">3–6</td><td class="num">~15 min</td><td class="note">Cartas, memória e blefe</td></tr>
+        <tr><td class="game">Pool Party Stars</td><td><span class="chip b">Átila</span></td><td class="num">3–6</td><td class="num">~15–20 min</td><td class="note">Cartas, dedução e interação</td></tr>
+        <tr><td class="game">The Mind</td><td><span class="chip a">Victor</span></td><td class="num">2–4</td><td class="num">~20 min</td><td class="note">Cooperativo: pontuar pelo nível alcançado</td></tr>
+        <tr><td class="game">UNO<span class="sub">+ Show 'em No Mercy, Liar's UNO, Flip!, Teams e DOS</span></td><td><span class="chip a">Victor</span></td><td class="num">2–10</td><td class="num">~15–20 min</td><td class="note">Uma mão por partida. Escolher a versão oficial</td></tr>
+        <tr><td class="game">Zombie Dice: Horde Edition</td><td><span class="chip a">Victor</span></td><td class="num">2+</td><td class="num">~15 min</td><td class="note">Dados, regras em 1 minuto</td></tr>
+        <tr><td class="game">Set</td><td><span class="chip b">Átila</span></td><td class="num">1+</td><td class="num">~20 min</td><td class="note">Velocidade e percepção</td></tr>
+        <tr><td class="game">Baralho Pixar (Trunfo)</td><td><span class="chip a">Victor</span></td><td class="num">2–8</td><td class="num">~15 min</td><td class="note">Bom para mata-mata rápido</td></tr>
+        <tr><td class="game">Dominó Colorido</td><td><span class="chip a">Victor</span></td><td class="num">2–4</td><td class="num">~15 min</td><td class="note"></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="cat k2" id="mesa-principal">
+    <div class="cat-head">
+      <h2>Mesa Principal</h2><span class="time">até 45 min</span>
+      <p>O miolo do campeonato: party games mais longos e jogos de estratégia que cabem em menos de uma hora.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Jogo</th><th>Coleção</th><th>Jogadores</th><th>Duração</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td class="game">Amigos de Merda<span class="sub">+ Amigos de Merda 2 (Victor)</span></td><td><span class="chip a">Victor</span> <span class="chip c">Gabi</span></td><td class="num">3–10</td><td class="num">~30 min</td><td class="note"><span class="flag">2 cópias:</span> dá para rodar duas mesas</td></tr>
+        <tr><td class="game">FDP: Foi de Propósito</td><td><span class="chip c">Gabi</span></td><td class="num">4–12</td><td class="num">~30 min</td><td class="note">Humor adulto, no estilo de Amigos de Merda</td></tr>
+        <tr><td class="game">What Do You Meme?</td><td><span class="chip a">Victor</span></td><td class="num">3+</td><td class="num">~30 min</td><td class="note">Party de julgamento, igual ao anterior</td></tr>
+        <tr><td class="game">Dixit</td><td><span class="chip a">Victor</span></td><td class="num">3–6</td><td class="num">~30 min</td><td class="note">Narrativa e intuição</td></tr>
+        <tr><td class="game">Skull</td><td><span class="chip b">Átila</span></td><td class="num">3–6</td><td class="num">~20–30 min</td><td class="note">Blefe</td></tr>
+        <tr><td class="game">ITO</td><td><span class="chip c">Gabi</span></td><td class="num">2–10</td><td class="num">~30 min</td><td class="note">Cooperativo, aguenta grupo grande</td></tr>
+        <tr><td class="game">Perfil Express<span class="sub">Música / Ciência</span></td><td><span class="chip a">Victor</span></td><td class="num">2–6</td><td class="num">~30 min</td><td class="note">Perguntas e dicas</td></tr>
+        <tr><td class="game">Bang!</td><td><span class="chip c">Gabi</span></td><td class="num">4–7</td><td class="num">~30–40 min</td><td class="note">Papéis secretos, melhor com 5+</td></tr>
+        <tr><td class="game">Sintonia</td><td><span class="chip c">Gabi</span></td><td class="num">2–12</td><td class="num">~30–45 min</td><td class="note">Em dois times, ideal com 6+. Jogar até 10 pontos</td></tr>
+        <tr><td class="game">Codenames</td><td><span class="chip b">Átila</span></td><td class="num">4–8</td><td class="num">~15–30 min</td><td class="note">Em times, ótimo para formato de duplas</td></tr>
+        <tr><td class="game">Ticket to Ride: New York</td><td><span class="chip b">Átila</span></td><td class="num">2–4</td><td class="num">~15–30 min</td><td class="note">Estratégia leve</td></tr>
+        <tr><td class="game">Rick and Morty: Total Rickall</td><td><span class="chip c">Gabi</span></td><td class="num">2–5</td><td class="num">~20–30 min</td><td class="note">Cartas, cooperativo com traição: achar as memórias falsas</td></tr>
+        <tr><td class="game">7 Wonders</td><td><span class="chip b">Átila</span></td><td class="num">3–7</td><td class="num">~30–45 min</td><td class="note">Aguenta mesa grande no mesmo tempo</td></tr>
+        <tr><td class="game">Azul</td><td><span class="chip b">Átila</span></td><td class="num">2–4</td><td class="num">~30–45 min</td><td class="note">Pontuação clara, fácil de arbitrar</td></tr>
+        <tr><td class="game">Pandemic</td><td><span class="chip c">Gabi</span></td><td class="num">2–4</td><td class="num">~45 min</td><td class="note">Cooperativo: pontuar por vitória ou tempo</td></tr>
+        <tr><td class="game">Scotland Yard</td><td><span class="chip a">Victor</span></td><td class="num">2–6</td><td class="num">~45 min</td><td class="note">Um contra todos: pensar em como pontuar</td></tr>
+        <tr><td class="game">Combate</td><td><span class="chip a">Victor</span> <span class="chip c">Gabi</span></td><td class="num">2</td><td class="num">~30–45 min</td><td class="note"><span class="flag">2 cópias:</span> dois duelos ao mesmo tempo</td></tr>
+        <tr><td class="game">Family Game<span class="sub">Xadrez, damas, gamão e outros</span></td><td><span class="chip a">Victor</span></td><td class="num">2</td><td class="num">~20–45 min</td><td class="note">Duelos. Usar relógio no xadrez para caber no tempo</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="cat k3" id="maratona">
+    <div class="cat-head">
+      <h2>Maratona</h2><span class="time">1 h ou mais</span>
+      <p>Uma partida por mesa, de preferência começando cedo. Vale combinar antes um limite de tempo e um critério de desempate.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Jogo</th><th>Coleção</th><th>Jogadores</th><th>Duração</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td class="game">Heat: Pedal to the Metal</td><td><span class="chip c">Gabi</span></td><td class="num">1–6</td><td class="num">~1–1h30</td><td class="note">Corrida. Com mesa cheia passa de 1 h. Ranking pela chegada</td></tr>
+        <tr><td class="game">Academia</td><td><span class="chip c">Gabi</span></td><td class="num">3+</td><td class="num">~1 h</td><td class="note">Blefe com definições. <span class="flag">Confirmar</span> jogadores e duração</td></tr>
+        <tr><td class="game">Jogo da Vida</td><td><span class="chip a">Victor</span></td><td class="num">2–6</td><td class="num">~60 min</td><td class="note">Bastante sorte</td></tr>
+        <tr><td class="game">Munchkin<span class="sub">Cópia da Gabi com 2 expansões</span></td><td><span class="chip b">Átila</span> <span class="chip c">Gabi</span></td><td class="num">3–6</td><td class="num">~1–2 h</td><td class="note"><span class="flag">2 cópias.</span> Pode passar de 2 h com mesa cheia</td></tr>
+        <tr><td class="game">Poker<span class="sub">Baralho + Fichas de Poker</span></td><td><span class="chip b">Átila</span> <span class="chip a">Victor</span></td><td class="num">2–10</td><td class="num">~1–2 h</td><td class="note">Duração depende dos blinds</td></tr>
+        <tr><td class="game">Agricola</td><td><span class="chip b">Átila</span></td><td class="num">1–4</td><td class="num">~2–3 h</td><td class="note">O mais estratégico da lista. Explicar regras antes</td></tr>
+        <tr><td class="game">War</td><td><span class="chip a">Victor</span></td><td class="num">3–6</td><td class="num">~2–4 h</td><td class="note">Definir limite de rodadas ou de tempo</td></tr>
+        <tr><td class="game">War II</td><td><span class="chip c">Gabi</span></td><td class="num">3–6</td><td class="num">~2–4 h</td><td class="note">Pode rodar junto com o War, em outra mesa</td></tr>
+        <tr><td class="game">Banco Imobiliário</td><td><span class="chip a">Victor</span> <span class="chip c">Gabi</span></td><td class="num">2–6</td><td class="num">~2–3 h</td><td class="note"><span class="flag">2 cópias.</span> Com limite de tempo, vence quem tiver mais patrimônio</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <div class="notes">
+    <div class="box names">
+      <h3>Outras opções de nome</h3>
+      <table>
+        <tbody>
+          <tr><th>Rápidos</th><td>Relâmpago · Aquecimento · Rodada Rápida · Tiro Curto</td></tr>
+          <tr><th>Casuais</th><td>Mesa Principal · Meio de Campo · Estratégia · Clássicos</td></tr>
+          <tr><th>Longos</th><td>Maratona · Grande Final · Resistência · Conquista</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <h3>Pendências</h3>
+      <ul>
+        <li>Escolher qual versão de UNO vale para o torneio.</li>
+        <li>Confirmar jogadores e duração de <b>Academia</b>.</li>
+        <li>Jogos que ficam entre 45 min e 1 h foram para a categoria da duração típica. Os casos de fronteira são Scotland Yard, Combate, Sintonia (Mesa Principal) e Heat, Academia (Maratona).</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>Tempos aproximados de uma partida com jogadores que já conhecem as regras. Atualizado em 30/11/2026.</footer>
+</div>
+</body>
+</html>
