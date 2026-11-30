@@ -5,8 +5,8 @@
 // ============================================================
 // EVENTO: troque "A definir" pelas informações reais.
 const EVENTO = {
-  data: 'A definir',
-  horario: 'A definir',
+  data: 'Sábado, 12 de dezembro',
+  horario: 'A definir, conforme os inscritos na Maratona',
   local: 'A definir',
   jogadores: 12,
   organizacao: 'Victor, Átila, Gabi e Lyon',
