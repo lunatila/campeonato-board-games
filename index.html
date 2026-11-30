@@ -60,12 +60,15 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
 .scoring h3 { font-size: 1.25rem; font-weight: 700; }
 .scoring p { color: var(--muted); margin: 8px 0 0; font-size: 14.5px; max-width: 44ch; }
 .bars { display: flex; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 22px; }
-.bars .b { flex: 1; max-width: 64px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bars .g { flex: var(--n, 1); max-width: calc(var(--n, 1) * 74px - 10px); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bars .g > div { display: flex; gap: 10px; }
+.bars .g > span { font-size: 12px; color: var(--muted); text-align: center; }
+.bars .g.br > span { border-top: 1.5px solid var(--line-strong); padding-top: 6px; }
+.bars .b { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .bars .b .col { width: 100%; height: 140px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
 .bars .b i { display: block; width: 100%; border-radius: 8px 8px 3px 3px; background: var(--k, var(--fg)); height: calc(var(--v) / 6 * 112px); min-height: 4px; transform-origin: bottom; transform: scaleY(0); transition: transform .9s var(--ease); transition-delay: calc(var(--j) * 90ms); }
 .rv.in .bars .b i { transform: none; }
 .bars .b b { font-family: var(--font-display); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.bars .b span { font-size: 12px; color: var(--muted); }
 .bars .b.zero i { background: var(--line-strong); }
 .tiebreak { margin-top: 36px; font-size: 14.5px; color: var(--muted); max-width: 70ch; border-left: 2px solid var(--line-strong); padding-left: 16px; }
 .tiebreak + .tiebreak { margin-top: 14px; }
@@ -156,32 +159,25 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
         <h3>Jogos de colocação</h3>
         <p>O 1º lugar leva o número de jogadores da mesa, o 2º um a menos, e assim até o último, que leva 1 ponto. Exemplo numa mesa de 4:</p>
         <div class="bars k2">
-          <div class="b" style="--v:4;--j:0"><div class="col"><b>4</b><i></i></div><span>1º</span></div>
-          <div class="b" style="--v:3;--j:1"><div class="col"><b>3</b><i></i></div><span>2º</span></div>
-          <div class="b" style="--v:2;--j:2"><div class="col"><b>2</b><i></i></div><span>3º</span></div>
-          <div class="b" style="--v:1;--j:3"><div class="col"><b>1</b><i></i></div><span>4º</span></div>
+          <div class="g" style="--n:1"><div><div class="b" style="--v:4;--j:0"><div class="col"><b>4</b><i></i></div></div></div><span>1º</span></div>
+          <div class="g" style="--n:1"><div><div class="b" style="--v:3;--j:1"><div class="col"><b>3</b><i></i></div></div></div><span>2º</span></div>
+          <div class="g" style="--n:1"><div><div class="b" style="--v:2;--j:2"><div class="col"><b>2</b><i></i></div></div></div><span>3º</span></div>
+          <div class="g" style="--n:1"><div><div class="b" style="--v:1;--j:3"><div class="col"><b>1</b><i></i></div></div></div><span>4º</span></div>
         </div>
       </div>
       <div>
         <h3>Jogos de ganhar ou perder</h3>
         <p>Times e duelos: quem vence leva o número de jogadores da mesa e quem perde não pontua. Exemplo de Codenames com 6 jogadores:</p>
         <div class="bars k3">
-          <div class="b" style="--v:6;--j:0"><div class="col"><b>6</b><i></i></div><span>time A</span></div>
-          <div class="b" style="--v:6;--j:1"><div class="col"><b>6</b><i></i></div><span>time A</span></div>
-          <div class="b" style="--v:6;--j:2"><div class="col"><b>6</b><i></i></div><span>time A</span></div>
-          <div class="b zero" style="--v:0;--j:3"><div class="col"><b>0</b><i></i></div><span>time B</span></div>
-          <div class="b zero" style="--v:0;--j:4"><div class="col"><b>0</b><i></i></div><span>time B</span></div>
-          <div class="b zero" style="--v:0;--j:5"><div class="col"><b>0</b><i></i></div><span>time B</span></div>
+          <div class="g br" style="--n:3"><div><div class="b" style="--v:6;--j:0"><div class="col"><b>6</b><i></i></div></div><div class="b" style="--v:6;--j:1"><div class="col"><b>6</b><i></i></div></div><div class="b" style="--v:6;--j:2"><div class="col"><b>6</b><i></i></div></div></div><span>Time A · venceu</span></div>
+          <div class="g br" style="--n:3"><div><div class="b zero" style="--v:0;--j:3"><div class="col"><b>0</b><i></i></div></div><div class="b zero" style="--v:0;--j:4"><div class="col"><b>0</b><i></i></div></div><div class="b zero" style="--v:0;--j:5"><div class="col"><b>0</b><i></i></div></div></div><span>Time B · perdeu</span></div>
         </div>
       </div>
       <div>
         <h3>Jogos cooperativos</h3>
         <p>The Mind, ITO e Pandemic: a mesa vence ou perde junta. Na vitória, cada um leva os pontos do meio da tabela; na derrota, ninguém pontua. Exemplo de Pandemic com 4 jogadores que venceram:</p>
         <div class="bars k1">
-          <div class="b" style="--v:3;--j:0"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
-          <div class="b" style="--v:3;--j:1"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
-          <div class="b" style="--v:3;--j:2"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
-          <div class="b" style="--v:3;--j:3"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
+          <div class="g br" style="--n:4"><div><div class="b" style="--v:3;--j:0"><div class="col"><b>3</b><i></i></div></div><div class="b" style="--v:3;--j:1"><div class="col"><b>3</b><i></i></div></div><div class="b" style="--v:3;--j:2"><div class="col"><b>3</b><i></i></div></div><div class="b" style="--v:3;--j:3"><div class="col"><b>3</b><i></i></div></div></div><span>Todos os 4 jogadores</span></div>
         </div>
       </div>
     </div>
