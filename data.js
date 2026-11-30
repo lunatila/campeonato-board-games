@@ -6,11 +6,23 @@
 // EVENTO: troque "A definir" pelas informações reais.
 const EVENTO = {
   data: 'Sábado, 12 de dezembro',
-  horario: 'A definir, conforme os inscritos na Maratona',
+  horario: 'A partir das 10h',
   local: 'Casa do Átila',
   jogadores: 12,
   organizacao: 'Victor, Átila, Gabi e Lyon',
 };
+
+// CONFIRMADOS: quem já garantiu vaga, na ordem de confirmação. Aparece no convite
+// e vira o nome padrão dos jogadores no placar.
+const CONFIRMADOS = [
+  'Átila',
+  'Jessica',
+  'Victor',
+  'Juliana',
+  'Lyon',
+  'Gabi',
+  'Fotra',
+];
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
 // marcado como removido e não entra no sorteio.
@@ -243,5 +255,5 @@ const game = name => GAMES.find(g => g.name === name);
 // Multiplicador de pontos do jogo (1 se o jogo não estiver na lista).
 const peso = name => (game(name) || {}).peso || 1;
 
-window.CBG = { EVENTO, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
+window.CBG = { EVENTO, CONFIRMADOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
 })();

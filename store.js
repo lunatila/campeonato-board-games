@@ -3,7 +3,7 @@
 const KEY = 'cbg-edicao1-2026';
 const blank = () => ({
   v: 1,
-  players: Array.from({ length: 12 }, (_, i) => ({ id: 'p' + (i + 1), name: `Jogador ${i + 1}`, on: true })),
+  players: Array.from({ length: 12 }, (_, i) => ({ id: 'p' + (i + 1), name: (window.CBG && window.CBG.CONFIRMADOS[i]) || `Jogador ${i + 1}`, on: true })),
   rounds: [],   // { id, n, cat, at, tables: [{ id, game, type: 'rank'|'win'|'coop', players: [ids], pos: {id: n}, winners: [ids], won, done }] }
 });
 
