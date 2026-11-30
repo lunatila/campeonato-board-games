@@ -38,6 +38,7 @@ const BIOS = {
 // FOTOS dos confirmados (retrato 4:5, uns 512×640, em img/pessoas/). Quem não tem foto aparece com a inicial.
 const FOTOS = {
   'Átila': 'img/pessoas/atila.webp?v=2',
+  'Jessica': 'img/pessoas/jessica.webp',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
