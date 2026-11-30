@@ -24,9 +24,20 @@ const CONFIRMADOS = [
   'Fotra',
 ];
 
-// FOTOS dos confirmados (quadradas, em img/pessoas/). Quem não tem foto aparece com a inicial.
+// BIOS dos confirmados: uma frase curta que aparece no card. São exemplos, troquem à vontade.
+const BIOS = {
+  'Átila': 'Anfitrião, dono da casa e de metade dos jogos. Jura que vai explicar as regras "rapidinho".',
+  'Jessica': 'Sorri na hora de jogar um +4. Ninguém sabe se é blefe ou se ela só é gente boa.',
+  'Victor': 'Leu o manual três vezes e mesmo assim vai perguntar "mas pode fazer isso?".',
+  'Juliana': 'Diz que nunca jogou, ganha a primeira partida e ainda pede revanche.',
+  'Lyon': 'Especialista em alianças que duram exatamente uma rodada.',
+  'Gabi': 'Trouxe metade da ludoteca e todas as regras da casa.',
+  'Fotra': 'Veio pelo lanche, vai ficar pelo título.',
+};
+
+// FOTOS dos confirmados (retrato 4:5, uns 512×640, em img/pessoas/). Quem não tem foto aparece com a inicial.
 const FOTOS = {
-  'Átila': 'img/pessoas/atila.webp',
+  'Átila': 'img/pessoas/atila.webp?v=2',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
@@ -260,5 +271,5 @@ const game = name => GAMES.find(g => g.name === name);
 // Multiplicador de pontos do jogo (1 se o jogo não estiver na lista).
 const peso = name => (game(name) || {}).peso || 1;
 
-window.CBG = { EVENTO, CONFIRMADOS, FOTOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
+window.CBG = { EVENTO, CONFIRMADOS, BIOS, FOTOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
 })();

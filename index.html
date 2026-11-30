@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202611302046">
+<link rel="stylesheet" href="style.css?v=20261130205015">
 <style>
 .hero { padding-top: clamp(32px, 8vw, 88px); }
 h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
@@ -82,16 +82,31 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
 .rv.in .conf-meter .bar i { transform: none; }
 .conf-meter p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .conf-meter p b { color: var(--fg); font-weight: 600; }
-.people { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-.people li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--shelf); min-width: 0; opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 60ms + 150ms); }
-.rv.in .people li { opacity: 1; transform: none; }
-.people .av { flex-shrink: 0; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 15px; color: #16161a; background: var(--av); }
-.people .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.people .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.people li.open { background: transparent; border: 1.5px dashed var(--line-strong); color: var(--faint); }
-.people li.open .av { background: transparent; border: 1.5px dashed var(--line-strong); color: var(--faint); }
-.people li.open .nm { font-weight: 500; }
-@media (max-width: 520px) { .people { grid-template-columns: 1fr 1fr; } }
+body { overflow-x: clip; }
+.conf-nav { display: flex; align-items: center; gap: 8px; margin-top: 28px; }
+.conf-nav .hint { font-size: 13px; color: var(--muted); margin-right: auto; }
+.conf-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; font-size: 18px; display: grid; place-items: center; transition: border-color .2s, opacity .2s, transform .2s var(--ease); }
+.conf-nav button:hover:not(:disabled) { border-color: var(--fg); transform: translateY(-1px); }
+.conf-nav button:disabled { opacity: .3; cursor: default; }
+.people { --pad: max(16px, calc(50vw - 520px + 16px)); list-style: none; margin: 16px calc(50% - 50vw) 0; padding: 4px var(--pad) 24px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
+.people::-webkit-scrollbar { display: none; }
+.people.drag { scroll-snap-type: none; cursor: grabbing; }
+.pcard { flex: 0 0 clamp(230px, 72vw, 280px); scroll-snap-align: start; border-radius: 22px; background: var(--shelf); overflow: hidden; display: flex; flex-direction: column; opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(min(var(--i), 5) * 70ms + 150ms); user-select: none; }
+.rv.in .pcard { opacity: 1; transform: none; }
+.pcard .ph { position: relative; aspect-ratio: 4 / 5; background: linear-gradient(150deg, var(--av), color-mix(in oklab, var(--av) 45%, #16161a)); display: grid; place-items: center; overflow: hidden; }
+.pcard .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: transform .8s var(--ease); }
+.pcard:hover .ph img { transform: scale(1.04); }
+.pcard .ph .ini { font-family: var(--font-display); font-weight: 800; font-size: 7rem; line-height: 1; color: rgb(22 22 26 / .78); }
+.pcard .ph::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .72)); }
+.pcard .nm { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 14px; font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+.pcard .no { position: absolute; z-index: 1; top: 14px; left: 14px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #fff; background: rgb(0 0 0 / .35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 3px 9px; border-radius: 99px; }
+.pcard .bio { margin: 0; padding: 16px 18px 20px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pcard.cta { background: transparent; border: 1.5px dashed var(--line-strong); justify-content: center; padding: 28px 24px; gap: 14px; }
+.pcard.cta .big { font-family: var(--font-display); font-weight: 800; font-size: 4.6rem; line-height: .9; letter-spacing: -0.04em; background: linear-gradient(100deg, var(--c1), var(--c3) 60%, var(--c2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pcard.cta h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.pcard.cta p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+.pcard.cta p b { color: var(--fg); }
+@media (hover: none) { .conf-nav button { display: none; } }
 
 /* categorias */
 .cats { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
@@ -165,7 +180,12 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
       <h2 id="conf-title"></h2>
       <div class="conf-meter"><div class="bar"><i id="conf-bar"></i></div><p id="conf-note"></p></div>
     </div>
-    <ul class="people" id="people"></ul>
+    <div class="conf-nav">
+      <span class="hint">Arraste para o lado para conhecer a turma →</span>
+      <button type="button" id="pv-prev" aria-label="Anterior">←</button>
+      <button type="button" id="pv-next" aria-label="Próximo">→</button>
+    </div>
+    <ul class="people" id="people" aria-label="Jogadores confirmados"></ul>
   </section>
 
   <section class="block rv" id="como-funciona">
@@ -234,12 +254,12 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
   </footer>
 </div>
 
-<script src="data.js?v=202611302046"></script>
-<script src="ficha.js?v=202611302046"></script>
+<script src="data.js?v=20261130205015"></script>
+<script src="ficha.js?v=20261130205015"></script>
 <script>
 (() => {
 const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
-const CONFIRMADOS = window.CBG.CONFIRMADOS || [], FOTOS = window.CBG.FOTOS || {};
+const CONFIRMADOS = window.CBG.CONFIRMADOS || [], FOTOS = window.CBG.FOTOS || {}, BIOS = window.CBG.BIOS || {};
 const active = GAMES.filter(g => !g.removed);
 
 document.querySelectorAll('[data-ev]').forEach(el => {
@@ -257,10 +277,47 @@ document.getElementById('conf-note').innerHTML = left > 0
   ? `Ainda ${left === 1 ? 'resta <b>1 vaga</b>' : `restam <b>${left} vagas</b>`}. Fale com a organização para garantir a sua.`
   : 'Todas as vagas foram preenchidas.';
 const AV = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
-document.getElementById('people').innerHTML = [
-  ...conf.map((n, i) => `<li style="--i:${i}"><span class="av" style="--av:${AV[i % 3]}">${FOTOS[n] ? `<img src="${esc(FOTOS[n])}" alt="" onerror="this.replaceWith('${esc(n[0].toUpperCase())}')">` : esc(n[0].toUpperCase())}</span><span class="nm">${esc(n)}</span></li>`),
-  ...Array.from({ length: left }, (_, j) => `<li class="open" style="--i:${conf.length + j}"><span class="av">?</span><span class="nm">Vaga aberta</span></li>`),
+const ini = n => esc(n[0].toUpperCase());
+const people = document.getElementById('people');
+people.innerHTML = [
+  ...conf.map((n, i) => `<li class="pcard" style="--i:${i};--av:${AV[i % 3]}">
+      <div class="ph">${FOTOS[n] ? `<img src="${esc(FOTOS[n])}" alt="Foto de ${esc(n)}" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${ini(n)}'}))">` : `<span class="ini">${ini(n)}</span>`}
+        <span class="no">#${i + 1}</span><span class="nm">${esc(n)}</span></div>
+      ${BIOS[n] ? `<p class="bio">${esc(BIOS[n])}</p>` : ''}
+    </li>`),
+  left > 0
+    ? `<li class="pcard cta" style="--i:${conf.length}"><span class="big">+${left}</span><h3>Garanta sua vaga</h3>
+        <p>${left === 1 ? 'Sobrou <b>1 lugar</b>' : `Sobraram <b>${left} lugares</b>`} na mesa. Fale com ${esc(EVENTO.organizacao.replace(/, ([^,]*)$/, ' ou $1'))} e entre na disputa.</p>
+        <p><b>${esc(EVENTO.data)}</b> · ${esc(EVENTO.horario)}</p></li>`
+    : `<li class="pcard cta" style="--i:${conf.length}"><span class="big">12/12</span><h3>Mesa cheia!</h3><p>Todas as vagas foram preenchidas. Até lá!</p></li>`,
 ].join('');
+
+// navegação: setas no computador, arrastar com o mouse, deslizar no celular
+const prev = document.getElementById('pv-prev'), next = document.getElementById('pv-next');
+const step = () => (people.querySelector('.pcard')?.offsetWidth || 260) + 16;
+const navState = () => {
+  prev.disabled = people.scrollLeft < 4;
+  next.disabled = people.scrollLeft + people.clientWidth >= people.scrollWidth - 4;
+};
+const go = dir => people.scrollTo({ left: (Math.round(people.scrollLeft / step()) + dir) * step(), behavior: 'smooth' });
+prev.onclick = () => go(-1);
+next.onclick = () => go(1);
+people.addEventListener('scroll', navState, { passive: true });
+addEventListener('resize', navState);
+navState();
+let drag = null;
+people.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, l: people.scrollLeft, moved: false }; });
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 4) { drag.moved = true; people.classList.add('drag'); }
+  people.scrollLeft = drag.l - dx;
+});
+addEventListener('pointerup', () => {
+  if (!drag) return;
+  const moved = drag.moved; drag = null;
+  if (moved) { const l = people.scrollLeft; people.classList.remove('drag'); people.scrollLeft = l; people.scrollTo({ left: Math.round(l / step()) * step(), behavior: 'smooth' }); }
+});
 
 // esteira de capas: duas faixas em sentidos opostos, cada uma com todos os jogos.
 // Clicar numa capa abre a ficha do jogo.
