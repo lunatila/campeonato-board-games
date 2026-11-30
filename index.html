@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=202611302042">
+<link rel="stylesheet" href="style.css?v=202611302046">
 <style>
 .hero { padding-top: clamp(32px, 8vw, 88px); }
 h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
@@ -85,8 +85,9 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
 .people { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .people li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--shelf); min-width: 0; opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 60ms + 150ms); }
 .rv.in .people li { opacity: 1; transform: none; }
-.people .av { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 15px; color: #16161a; background: var(--av); }
+.people .av { flex-shrink: 0; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 15px; color: #16161a; background: var(--av); }
 .people .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .people li.open { background: transparent; border: 1.5px dashed var(--line-strong); color: var(--faint); }
 .people li.open .av { background: transparent; border: 1.5px dashed var(--line-strong); color: var(--faint); }
 .people li.open .nm { font-weight: 500; }
@@ -233,12 +234,12 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
   </footer>
 </div>
 
-<script src="data.js?v=202611302042"></script>
-<script src="ficha.js?v=202611302042"></script>
+<script src="data.js?v=202611302046"></script>
+<script src="ficha.js?v=202611302046"></script>
 <script>
 (() => {
 const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
-const CONFIRMADOS = window.CBG.CONFIRMADOS || [];
+const CONFIRMADOS = window.CBG.CONFIRMADOS || [], FOTOS = window.CBG.FOTOS || {};
 const active = GAMES.filter(g => !g.removed);
 
 document.querySelectorAll('[data-ev]').forEach(el => {
@@ -257,7 +258,7 @@ document.getElementById('conf-note').innerHTML = left > 0
   : 'Todas as vagas foram preenchidas.';
 const AV = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 document.getElementById('people').innerHTML = [
-  ...conf.map((n, i) => `<li style="--i:${i}"><span class="av" style="--av:${AV[i % 3]}">${esc(n[0].toUpperCase())}</span><span class="nm">${esc(n)}</span></li>`),
+  ...conf.map((n, i) => `<li style="--i:${i}"><span class="av" style="--av:${AV[i % 3]}">${FOTOS[n] ? `<img src="${esc(FOTOS[n])}" alt="" onerror="this.replaceWith('${esc(n[0].toUpperCase())}')">` : esc(n[0].toUpperCase())}</span><span class="nm">${esc(n)}</span></li>`),
   ...Array.from({ length: left }, (_, j) => `<li class="open" style="--i:${conf.length + j}"><span class="av">?</span><span class="nm">Vaga aberta</span></li>`),
 ].join('');
 

@@ -24,6 +24,11 @@ const CONFIRMADOS = [
   'Fotra',
 ];
 
+// FOTOS dos confirmados (quadradas, em img/pessoas/). Quem não tem foto aparece com a inicial.
+const FOTOS = {
+  'Átila': 'img/pessoas/atila.webp',
+};
+
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
 // marcado como removido e não entra no sorteio.
 const REMOVIDOS = [
@@ -255,5 +260,5 @@ const game = name => GAMES.find(g => g.name === name);
 // Multiplicador de pontos do jogo (1 se o jogo não estiver na lista).
 const peso = name => (game(name) || {}).peso || 1;
 
-window.CBG = { EVENTO, CONFIRMADOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
+window.CBG = { EVENTO, CONFIRMADOS, FOTOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
 })();
