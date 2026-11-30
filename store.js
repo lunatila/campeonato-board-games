@@ -7,11 +7,19 @@ const blank = () => ({
   rounds: [],   // { id, n, cat, at, tables: [{ id, game, type: 'rank'|'win'|'coop', players: [ids], pos: {id: n}, winners: [ids], won, done }] }
 });
 
+// Quem ainda está com o nome padrão ("Jogador N") recebe o nome do N-ésimo confirmado.
+// Nomes editados à mão no placar não são tocados.
+function fillNames(s) {
+  const conf = (window.CBG && window.CBG.CONFIRMADOS) || [];
+  s.players.forEach((p, i) => { if (conf[i] && p.name === `Jogador ${i + 1}`) p.name = conf[i]; });
+  return s;
+}
+
 let mem = null;
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); if (s && Array.isArray(s.players) && Array.isArray(s.rounds)) return s; }
+    if (raw) { const s = JSON.parse(raw); if (s && Array.isArray(s.players) && Array.isArray(s.rounds)) return fillNames(s); }
   } catch (e) { /* armazenamento indisponível: usa memória */ }
   return mem || (mem = blank());
 }

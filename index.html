@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202611302042">
 <style>
 .hero { padding-top: clamp(32px, 8vw, 88px); }
 h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
@@ -233,11 +233,12 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
   </footer>
 </div>
 
-<script src="data.js"></script>
-<script src="ficha.js"></script>
+<script src="data.js?v=202611302042"></script>
+<script src="ficha.js?v=202611302042"></script>
 <script>
 (() => {
-const { EVENTO, CONFIRMADOS, CATS, GAMES, cover, esc } = window.CBG;
+const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
+const CONFIRMADOS = window.CBG.CONFIRMADOS || [];
 const active = GAMES.filter(g => !g.removed);
 
 document.querySelectorAll('[data-ev]').forEach(el => {
