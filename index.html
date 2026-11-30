@@ -3,686 +3,227 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Campeonato de Board Games</title>
-<meta name="description" content="Lista de jogos do Campeonato de Board Games, separados por duração: Relâmpago, Mesa Principal e Maratona.">
+<title>Campeonato de Board Games · Convite</title>
+<meta name="description" content="Você está convidado para a primeira edição do Campeonato de Board Games: 12 jogadores, mesas sorteadas e pontos corridos.">
+<meta property="og:title" content="Campeonato de Board Games · Edição 1">
+<meta property="og:description" content="12 jogadores, mesas sorteadas, pontos corridos. Só um leva o título.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 <style>
-@property --tint { syntax: '<color>'; inherits: true; initial-value: #f4f3ef; }
-
-:root {
-  --bg: #f4f3ef;
-  --fg: #16181f;
-  --muted: #646a78;
-  --faint: #9aa0ad;
-  --line: #dcdad3;
-  --line-strong: #c4c1b8;
-  --c1: #d07f00; --c1-soft: #fbe9c8;
-  --c2: #2b63c9; --c2-soft: #dbe6fa;
-  --c3: #b3304a; --c3-soft: #f6dbe1;
-  --o-a: #6a50c8; --o-b: #1f7a54; --o-c: #c25418;
-  --shelf: #e9e7e0;
-  --mix: 94%;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ease: cubic-bezier(.2,.7,.1,1);
-  --tint: var(--bg);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111217; --fg: #ecedf1; --muted: #9ba1b0; --faint: #646a7a; --line: #262833; --line-strong: #383b4a;
-    --c1: #f2ab3c; --c1-soft: #382a10; --c2: #7ea8f5; --c2-soft: #162441; --c3: #ec7d90; --c3-soft: #3d1821;
-    --o-a: #b4a3f5; --o-b: #7fd3ac; --o-c: #f2a679;
-    --shelf: #1b1c23;
-    --mix: 88%;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #111217; --fg: #ecedf1; --muted: #9ba1b0; --faint: #646a7a; --line: #262833; --line-strong: #383b4a;
-  --c1: #f2ab3c; --c1-soft: #382a10; --c2: #7ea8f5; --c2-soft: #162441; --c3: #ec7d90; --c3-soft: #3d1821;
-  --o-a: #b4a3f5; --o-b: #7fd3ac; --o-c: #f2a679;
-  --shelf: #1b1c23;
-  --mix: 88%;
-  color-scheme: dark;
-}
-.k1 { --k: var(--c1); --soft: var(--c1-soft); }
-.k2 { --k: var(--c2); --soft: var(--c2-soft); }
-.k3 { --k: var(--c3); --soft: var(--c3-soft); }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: color-mix(in oklab, var(--bg) var(--mix), var(--tint));
-  transition: --tint .8s var(--ease);
-  color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-button { font: inherit; color: inherit; }
-a { color: inherit; }
-[hidden] { display: none !important; }
-.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
-
-/* ---------- Hero ---------- */
-.hero { padding-top: calc(env(safe-area-inset-top, 0px) + clamp(40px, 9vw, 96px)); padding-bottom: 40px; }
-.hero .eyebrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.hero .eyebrow .pip { width: 6px; height: 6px; border-radius: 50%; background: var(--c1); box-shadow: 10px 0 var(--c2), 20px 0 var(--c3); margin-right: 22px; }
-h1 { font-size: clamp(2.7rem, 10.5vw, 6.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: .95; margin-top: 22px; }
+.hero { padding-top: clamp(32px, 8vw, 88px); }
+h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
 h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; }
-h1 .w > span { display: inline-block; transform: translateY(105%); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms + 100ms); }
-h1 .w.accent > span { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+h1 .w > span { display: inline-block; transform: translateY(105%); animation: rise .9s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms + 150ms); }
+h1 .w.accent > span { color: transparent; -webkit-text-stroke: 1.6px var(--fg); }
 @keyframes rise { to { transform: none; } }
-.lede { margin: 26px 0 0; color: var(--muted); max-width: 54ch; font-size: 16.5px; }
-.fade-up { opacity: 0; transform: translateY(14px); animation: fadeUp .8s var(--ease) forwards; animation-delay: var(--d, .5s); }
-@keyframes fadeUp { to { opacity: 1; transform: none; } }
+.lede { margin: 28px 0 0; color: var(--muted); max-width: 46ch; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.5; }
+.lede b { color: var(--fg); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-.stats { display: flex; gap: clamp(24px, 6vw, 56px); margin-top: 36px; flex-wrap: wrap; }
-.stat b { display: block; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.stat span { font-size: 13px; color: var(--muted); }
+/* ficha do evento */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 7vw, 72px); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.facts > div { padding: 18px 20px 20px 0; min-width: 0; }
+.facts > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.facts dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
+.facts dd { margin: 6px 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.15; overflow-wrap: anywhere; }
+.facts dd.tbd { color: var(--faint); }
 
-.index { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
-.index a { position: relative; display: grid; grid-template-columns: 1fr auto auto 20px; gap: 16px; align-items: baseline; padding: 18px 4px; text-decoration: none; border-bottom: 1px solid var(--line-strong); isolation: isolate; }
-.index a::before { content: ""; position: absolute; inset: 0; background: var(--soft); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); z-index: -1; }
-.index a:hover::before, .index a:focus-visible::before { transform: scaleX(1); }
-.index a:focus-visible { outline: 2px solid var(--k); outline-offset: -2px; }
-.index .nm { color: var(--k); font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; transition: transform .5s var(--ease); }
-.index a:hover .nm { transform: translateX(6px); }
-.index .tm, .index .ct { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-.index .ar { color: var(--k); transition: transform .4s var(--ease); }
-.index a:hover .ar { transform: translate(3px, 3px); }
+/* esteira de capas */
+.marquee { margin-top: clamp(48px, 8vw, 88px); display: flex; flex-direction: column; gap: 14px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.lane { display: flex; gap: 14px; width: max-content; animation: slide var(--dur, 60s) linear infinite; }
+.lane.rev { animation-direction: reverse; }
+.marquee:hover .lane { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.tile { width: clamp(104px, 14vw, 148px); aspect-ratio: 1; border-radius: 14px; background: var(--shelf); display: grid; place-items: center; padding: 10px; flex-shrink: 0; text-decoration: none; transition: transform .4s var(--ease); }
+.tile:hover { transform: translateY(-4px) rotate(-1.5deg); }
+.tile img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 3px; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .16)); opacity: 0; transition: opacity .5s; }
+.tile img.ok { opacity: 1; }
+.tile .ini { font-size: 2rem; }
 
-.roll { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 9px 16px 9px 12px; border-radius: 99px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; font-weight: 600; font-size: 14px; transition: transform .2s var(--ease); }
-.roll:hover { transform: translateY(-1px); }
-.roll:active { transform: scale(.97); }
-.roll:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
-.roll svg { width: 20px; height: 20px; }
-.roll.spin svg { animation: tumble .9s var(--ease); }
-@keyframes tumble { to { transform: rotate(720deg) } }
-.pick { min-height: 26px; margin-top: 14px; font-size: 15px; color: var(--muted); }
-.pick b { font-family: var(--font-display); font-size: 1.25rem; color: var(--fg); font-weight: 700; }
-.pick a { color: var(--k, var(--fg)); font-weight: 600; margin-left: 8px; text-underline-offset: 3px; }
+section.block { margin-top: clamp(80px, 12vw, 140px); }
+.block > .eyebrow { display: block; }
+.block h2 { font-size: clamp(2.1rem, 6.5vw, 3.8rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin-top: 12px; max-width: 18ch; }
 
-/* ---------- Barra fixa com abas ---------- */
-.bar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); background: color-mix(in oklab, color-mix(in oklab, var(--bg) var(--mix), var(--tint)) 80%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; padding-top: env(safe-area-inset-top, 0px); scroll-margin-top: 0; }
-.bar.stuck { border-bottom-color: var(--line); }
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; }
-.tabs { position: relative; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-.tabs::-webkit-scrollbar { display: none; }
-.tabs a { position: relative; z-index: 1; padding: 8px 14px; border-radius: 99px; text-decoration: none; font-size: 14.5px; font-weight: 600; white-space: nowrap; color: var(--muted); transition: color .3s; }
-.tabs a:hover { color: var(--fg); }
-.tabs a[aria-selected="true"] { color: var(--fg); }
-.tabs a .c { font-variant-numeric: tabular-nums; color: var(--k); font-weight: 600; margin-left: 5px; }
-.tabs a:focus-visible { outline: 2px solid var(--k); outline-offset: 1px; }
-.tabs .ind { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: var(--soft, transparent); transition: transform .5s var(--ease), width .5s var(--ease), background-color .5s; }
-.stepper { display: flex; align-items: center; gap: 2px; font-size: 13px; flex-shrink: 0; }
-.stepper button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; display: grid; place-items: center; transition: border-color .2s; }
-.stepper button:hover:not(:disabled) { border-color: var(--fg); }
-.stepper button:disabled { opacity: .35; cursor: default; }
-.stepper button:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
-.stepper output { min-width: 104px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
-.stepper output b { font-family: var(--font-display); font-size: 17px; display: inline-block; }
-.stepper output b.bump { animation: bump .35s var(--ease); }
-@keyframes bump { 0% { transform: translateY(-6px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+/* como funciona */
+.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid var(--fg); padding-top: 16px; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.steps h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; margin-top: 8px; }
+.steps p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
 
-/* ---------- Filtros ---------- */
-.toolbar { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-top: 22px; }
-.toolbar .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
-.toolbar .grp > span { margin-right: 4px; }
-.seg { display: inline-flex; padding: 3px; border-radius: 99px; border: 1px solid var(--line-strong); }
-.seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted); transition: background .25s, color .25s; }
-.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.seg button:focus-visible { outline: 2px solid var(--c2); outline-offset: 1px; }
-.seg .n { font-variant-numeric: tabular-nums; opacity: .7; margin-left: 4px; }
-.otog { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-size: 13px; font-weight: 500; transition: border-color .25s, opacity .25s; }
-.otog .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--oc); transition: transform .3s var(--ease); }
-.otog[aria-pressed="false"] { opacity: .45; border-style: dashed; }
-.otog[aria-pressed="false"] .dot { transform: scale(.4); }
-.otog:hover { border-color: var(--oc); }
-.otog:focus-visible { outline: 2px solid var(--oc); outline-offset: 2px; }
+/* pontuação */
+.scoring { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; }
+.scoring h3 { font-size: 1.25rem; font-weight: 700; }
+.scoring p { color: var(--muted); margin: 8px 0 0; font-size: 14.5px; max-width: 44ch; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 22px; }
+.bars .b { flex: 1; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
+.bars .b i { display: block; width: 100%; border-radius: 8px 8px 3px 3px; background: var(--k, var(--fg)); height: var(--h); transform-origin: bottom; transform: scaleY(0); transition: transform .9s var(--ease); transition-delay: calc(var(--j) * 90ms); }
+.rv.in .bars .b i { transform: none; }
+.bars .b b { font-family: var(--font-display); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.bars .b span { font-size: 12px; color: var(--muted); }
+.bars .b.zero i { background: var(--line-strong); }
+.tiebreak { margin-top: 36px; font-size: 14.5px; color: var(--muted); max-width: 70ch; border-left: 2px solid var(--line-strong); padding-left: 16px; }
+.tiebreak b { color: var(--fg); }
 
-/* ---------- Painel da categoria ---------- */
-.panel { padding-top: 40px; }
-.cat-head h2 { font-size: clamp(2.4rem, 8vw, 4.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: var(--k); }
-.cat-head .meta { display: flex; gap: 14px; margin-top: 10px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.cat-head .meta b { color: var(--k); font-weight: 600; }
-.cat-head p { margin: 18px 0 0; color: var(--muted); max-width: 60ch; }
-.rule { height: 2px; background: var(--k); margin-top: 28px; transform-origin: left; }
-.panel.show .cat-head > * { animation: fadeUp .7s var(--ease) both; }
-.panel.show .cat-head .meta { animation-delay: .06s; }
-.panel.show .cat-head p { animation-delay: .12s; }
-.panel.show .rule { animation: grow 1s var(--ease) both .1s; }
-@keyframes grow { from { transform: scaleX(0); } }
-.panel.show [data-g]:not(.off) { animation: pop .6s var(--ease) both; animation-delay: calc(min(var(--i, 0), 14) * 40ms + 120ms); }
-@keyframes pop { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+/* categorias */
+.cats { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.cats a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto 20px; gap: 18px; align-items: baseline; padding: 22px 4px; text-decoration: none; border-bottom: 1px solid var(--line-strong); isolation: isolate; }
+.cats a::before { content: ""; position: absolute; inset: 0; background: var(--soft); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); z-index: -1; }
+.cats a:hover::before, .cats a:focus-visible::before { transform: scaleX(1); }
+.cats .nm { font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; color: var(--k); transition: transform .5s var(--ease); }
+.cats a:hover .nm { transform: translateX(6px); }
+.cats .d { display: block; font-family: var(--font-body); font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+.cats .tm, .cats .ct { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cats .ar { color: var(--k); transition: transform .4s var(--ease); }
+.cats a:hover .ar { transform: translateX(4px); }
 
-/* Grade de capas */
-.grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 36px 24px; }
-.card { min-width: 0; position: relative; }
-.cover { position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--shelf); display: grid; place-items: center; padding: 14px; overflow: hidden; }
-.cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 110%, var(--soft), transparent 70%); opacity: 0; transition: opacity .5s var(--ease); }
-.cover img { position: relative; z-index: 1; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .18)); transition: transform .6s var(--ease), filter .6s var(--ease); opacity: 0; }
-.cover img.ok { opacity: 1; transition: transform .6s var(--ease), filter .6s var(--ease), opacity .5s; }
-.card:hover .cover img { transform: translateY(-6px) rotate(-2deg) scale(1.04); filter: drop-shadow(0 16px 20px rgb(0 0 0 / .22)); }
-.card:hover .cover::after { opacity: 1; }
-.cover .ini { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 800; font-size: 3rem; letter-spacing: -0.04em; color: var(--k); opacity: .85; }
-.cover .x2 { position: absolute; z-index: 2; top: 10px; right: 10px; }
-.card h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 14px; }
-.card .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-.card .cm { margin-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 2px 10px; }
-.card .cm span + span::before { content: "·"; margin-right: 10px; color: var(--faint); }
-.card .own { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: var(--muted); }
-.card .note { margin-top: 6px; font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.o { display: inline-flex; align-items: center; gap: 6px; }
-.o::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--oc); flex-shrink: 0; }
-.x2 { display: inline-block; font-family: var(--font-body); font-size: 11px; font-weight: 700; color: var(--k); background: var(--bg); border: 1px solid currentColor; border-radius: 5px; padding: 0 5px; line-height: 17px; }
-.flag { color: var(--k); font-weight: 600; }
+.final { text-align: center; padding: clamp(64px, 10vw, 120px) 0 0; }
+.final h2 { margin: 0 auto; max-width: 16ch; }
+.final p { color: var(--muted); margin: 16px auto 0; max-width: 46ch; }
+.final .cta { justify-content: center; }
 
-/* Removidos */
-.rm-badge { display: none; position: absolute; z-index: 2; left: 10px; bottom: 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--fg); color: var(--bg); padding: 2px 8px; border-radius: 99px; }
-.card.rm .rm-badge { display: inline-block; }
-.card.rm .cover img, .card.rm .cover .ini { filter: grayscale(1); opacity: .45; }
-.card.rm h3, .card.rm .cm { color: var(--muted); }
-.card.rm h3 { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--faint); }
-
-/* Lista */
-.cols, .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 150px 80px 110px; gap: 18px; align-items: start; }
-.cols { margin-top: 24px; padding: 12px 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); font-weight: 600; border-bottom: 1px solid var(--line); }
-ul.list { list-style: none; margin: 0; padding: 0; }
-.row { position: relative; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.row::before { content: ""; position: absolute; left: -14px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--k); transform: scaleY(0); transition: transform .35s var(--ease); }
-.row:hover::before { transform: scaleY(1); }
-.thumb { width: 44px; height: 44px; border-radius: 8px; background: var(--shelf); display: grid; place-items: center; overflow: hidden; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb .ini { font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--k); }
-.row .name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.2; transition: transform .35s var(--ease); }
-.row:hover .name { transform: translateX(4px); }
-.row .name .x2 { vertical-align: 2px; margin-left: 6px; }
-.row .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.row .note { font-size: 13.5px; color: var(--muted); margin-top: 5px; }
-.row .own { display: flex; flex-direction: column; gap: 3px; padding-top: 3px; font-size: 13.5px; }
-.row .pl, .row .du { padding-top: 2px; font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
-.row .pl .lbl { display: none; }
-.row .rm-tag { display: none; margin-left: 8px; font-family: var(--font-body); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 99px; padding: 1px 7px; vertical-align: 3px; }
-.row.rm .rm-tag { display: inline-block; }
-.row.rm .thumb { filter: grayscale(1); opacity: .5; }
-.row.rm .name { color: var(--muted); }
-
-.panel[data-view="grid"] .listv, .panel[data-view="list"] .grid { display: none; }
-[data-g].off { display: none; }
-.row.flash, .card.flash { animation: flash 1.8s var(--ease) !important; }
-@keyframes flash { 0%, 35% { box-shadow: 0 0 0 4px var(--k); border-radius: 16px; } 100% { box-shadow: 0 0 0 4px transparent; border-radius: 16px; } }
-
-.empty { display: none; padding: 40px 0; color: var(--muted); }
-.empty button { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--k); font-weight: 600; }
-.panel.none .empty { display: block; animation: fadeUp .5s var(--ease); }
-.panel.none .cols { display: none; }
-
-/* ---------- Notas ---------- */
-.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: clamp(72px, 12vw, 128px); padding-top: 28px; border-top: 1px solid var(--line-strong); }
-.notes h3 { font-size: 12px; font-family: var(--font-body); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
-.notes ul { margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 14px; }
-.notes li { counter-increment: n; display: grid; grid-template-columns: 2.2ch 1fr; gap: 10px; }
-.notes li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-display); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
-.notes dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; }
-.notes dt { font-weight: 600; }
-.notes dd { margin: 0; color: var(--muted); }
-footer { margin-top: 64px; padding: 24px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-footer a { text-underline-offset: 3px; }
-
-.rv { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.rv.in { opacity: 1; transform: none; }
-
-@media (max-width: 720px) {
-  .cols { display: none; }
-  .row { grid-template-columns: 44px 1fr auto; grid-template-areas: "t g g" "t o o" "t p d"; gap: 6px 14px; padding: 16px 0; }
-  .row .thumb { grid-area: t; }
-  .row .g { grid-area: g; }
-  .row .own { grid-area: o; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; padding: 0; }
-  .row .pl { grid-area: p; padding: 0; color: var(--muted); font-size: 13.5px; }
-  .row .pl .lbl { display: inline; }
-  .row .du { grid-area: d; padding: 0; justify-self: end; font-size: 13.5px; }
-  .row::before { left: -10px; }
-  .index a { grid-template-columns: 1fr auto 16px; gap: 12px; }
-  .index .tm { display: none; }
-  .notes { grid-template-columns: 1fr; gap: 40px; }
-  .stepper output { min-width: 70px; }
-  .stepper output .full { display: none; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
-  .cover { padding: 10px; border-radius: 12px; }
-  .card h3 { font-size: 1rem; }
+@media (max-width: 820px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .scoring { grid-template-columns: 1fr; }
 }
-@media (max-width: 440px) {
-  .tabs a { padding: 7px 9px; font-size: 13.5px; }
-  .tabs a .c { display: none; }
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; gap: 24px; }
+  .cats a { grid-template-columns: minmax(0, 1fr) auto 16px; }
+  .cats .tm { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
-}
+@media (prefers-reduced-motion: reduce) { .lane { animation: none; } }
 </style>
 </head>
 <body>
 
-<header class="hero wrap">
-  <div class="eyebrow fade-up" style="--d:.05s"><span class="pip" aria-hidden="true"></span>Edição 1 · 2026 · Organização: Victor, Átila, Gabi e Lyon</div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="pip" aria-hidden="true"></span><span class="txt">Campeonato · Ed. 1</span></a>
+    <nav aria-label="Páginas"><a href="./" aria-current="page">Convite</a><a href="jogos.html">Jogos</a><a href="sorteio.html">Sorteio</a><a href="placar.html">Placar</a></nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="eyebrow fade-up" style="--d:.05s">Você está convidado · Edição 1 · 2026</div>
   <h1 aria-label="Campeonato de Board Games">
     <span class="w"><span style="--i:0">Campeonato</span></span>
     <span class="w"><span style="--i:1">de</span></span>
     <span class="w accent"><span style="--i:2">Board</span></span>
     <span class="w accent"><span style="--i:3">Games</span></span>
   </h1>
-  <p class="lede fade-up" style="--d:.55s">Jogos das coleções do Victor, do Átila e da Gabi, separados em três categorias por duração. Tempos e número de jogadores são aproximados.</p>
-
-  <div class="stats fade-up" style="--d:.7s">
-    <div class="stat"><b data-count="0" id="st-games">0</b><span>jogos em jogo</span></div>
-    <div class="stat"><b data-count="3">0</b><span>coleções</span></div>
-    <div class="stat"><b data-count="3">0</b><span>categorias</span></div>
+  <p class="lede fade-up" style="--d:.6s"><b><span data-ev="jogadores"></span> jogadores</b>, <b><span id="n-games"></span> jogos</b> e mesas sorteadas a cada rodada. Pontos corridos do começo ao fim, e só um leva o título.</p>
+  <div class="cta fade-up" style="--d:.75s">
+    <a class="btn primary big" href="#como-funciona">Como funciona</a>
+    <a class="btn big" href="jogos.html">Ver os jogos</a>
   </div>
 
-  <ol class="index fade-up" style="--d:.85s" id="index"></ol>
+  <dl class="facts fade-up" style="--d:.9s">
+    <div><dt>Data</dt><dd data-ev="data"></dd></div>
+    <div><dt>Horário</dt><dd data-ev="horario"></dd></div>
+    <div><dt>Local</dt><dd data-ev="local"></dd></div>
+    <div><dt>Organização</dt><dd data-ev="organizacao"></dd></div>
+  </dl>
+</section>
 
-  <button class="roll fade-up" style="--d:1s" id="roll">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
-    Sortear um jogo
-  </button>
-  <div class="pick" id="pick" aria-live="polite"></div>
-</header>
-
-<div class="bar" id="bar">
-  <div class="wrap">
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Categorias"><span class="ind" aria-hidden="true"></span></nav>
-    <div class="stepper" role="group" aria-label="Filtrar por número de jogadores">
-      <button id="pm" aria-label="Menos jogadores">−</button>
-      <output id="pv" aria-live="polite"><b>Todos</b></output>
-      <button id="pp" aria-label="Mais jogadores">+</button>
-    </div>
-  </div>
-</div>
+<div class="marquee fade-up" style="--d:1.05s" aria-hidden="true" id="marquee"></div>
 
 <div class="wrap">
-  <div class="toolbar">
-    <div class="grp">
-      <div class="seg" role="group" aria-label="Visualização">
-        <button data-view="grid" aria-pressed="true">Capas</button>
-        <button data-view="list" aria-pressed="false">Lista</button>
-      </div>
-      <div class="seg" role="group" aria-label="Situação do jogo">
-        <button data-status="ativos" aria-pressed="true">Em jogo</button>
-        <button data-status="removidos" aria-pressed="false">Removidos<span class="n" id="rm-n"></span></button>
-        <button data-status="todos" aria-pressed="false">Todos</button>
-      </div>
-    </div>
-    <div class="grp" role="group" aria-label="Filtrar por coleção">
-      <span>Coleção:</span>
-      <button class="otog" style="--oc:var(--o-a)" data-own="V" aria-pressed="true"><span class="dot"></span>Victor</button>
-      <button class="otog" style="--oc:var(--o-b)" data-own="A" aria-pressed="true"><span class="dot"></span>Átila</button>
-      <button class="otog" style="--oc:var(--o-c)" data-own="G" aria-pressed="true"><span class="dot"></span>Gabi</button>
-    </div>
-  </div>
-  <main id="panels"></main>
-</div>
+  <section class="block rv" id="como-funciona">
+    <span class="eyebrow">Como funciona</span>
+    <h2>Sorteia, joga, pontua. Repete.</h2>
+    <ol class="steps">
+      <li><h3>Sorteio</h3><p>A cada rodada os jogadores são sorteados em mesas (3 mesas de 4, 2 de 6, o que fizer sentido) e cada mesa recebe um jogo diferente.</p></li>
+      <li><h3>Partida</h3><p>Cada mesa joga o seu jogo. As rodadas alternam entre partidas rápidas, médias e longas.</p></li>
+      <li><h3>Pontos</h3><p>No fim da partida, a colocação de cada um vira ponto. Mesas maiores valem mais pontos.</p></li>
+      <li><h3>Campeão</h3><p>Pontos corridos: quem somar mais ao fim do dia é o campeão da primeira edição.</p></li>
+    </ol>
+  </section>
 
-<div class="wrap">
-  <div class="notes rv">
-    <div>
-      <h3>Pendências</h3>
-      <ul>
-        <li><span>Escolher qual versão de UNO vale para o torneio.</span></li>
-        <li><span>Confirmar jogadores e duração de <b>Academia</b>.</span></li>
-        <li><span>Jogos que ficam entre 45 min e 1 h foram para a categoria da duração típica. Os casos de fronteira são Scotland Yard, Combate, Sintonia (Mesa Principal) e Heat, Academia (Maratona).</span></li>
-      </ul>
+  <section class="block rv">
+    <span class="eyebrow">Pontuação</span>
+    <h2>Cada posição vale ponto.</h2>
+    <div class="scoring">
+      <div>
+        <h3>Jogos de colocação</h3>
+        <p>O 1º lugar leva o número de jogadores da mesa, o 2º um a menos, e assim até o último, que leva 1 ponto. Exemplo numa mesa de 4:</p>
+        <div class="bars k2">
+          <div class="b" style="--h:100%;--j:0"><b>4</b><i></i><span>1º</span></div>
+          <div class="b" style="--h:75%;--j:1"><b>3</b><i></i><span>2º</span></div>
+          <div class="b" style="--h:50%;--j:2"><b>2</b><i></i><span>3º</span></div>
+          <div class="b" style="--h:25%;--j:3"><b>1</b><i></i><span>4º</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Jogos de ganhar ou perder</h3>
+        <p>Times, cooperativos e duelos: quem vence leva o número de jogadores da mesa e quem perde não pontua. Exemplo de Codenames com 6 jogadores:</p>
+        <div class="bars k3">
+          <div class="b" style="--h:100%;--j:0"><b>6</b><i></i><span>time A</span></div>
+          <div class="b" style="--h:100%;--j:1"><b>6</b><i></i><span>time A</span></div>
+          <div class="b" style="--h:100%;--j:2"><b>6</b><i></i><span>time A</span></div>
+          <div class="b zero" style="--h:4%;--j:3"><b>0</b><i></i><span>time B</span></div>
+          <div class="b zero" style="--h:4%;--j:4"><b>0</b><i></i><span>time B</span></div>
+          <div class="b zero" style="--h:4%;--j:5"><b>0</b><i></i><span>time B</span></div>
+        </div>
+      </div>
     </div>
-    <div>
-      <h3>Outras opções de nome</h3>
-      <dl>
-        <dt>Rápidos</dt><dd>Relâmpago · Aquecimento · Rodada Rápida · Tiro Curto</dd>
-        <dt>Casuais</dt><dd>Mesa Principal · Meio de Campo · Estratégia · Clássicos</dd>
-        <dt>Longos</dt><dd>Maratona · Grande Final · Resistência · Conquista</dd>
-      </dl>
+    <p class="tiebreak"><b>Empate na classificação:</b> vence quem tiver mais vitórias (1º lugar ou vitória). Se continuar empatado, quem jogou menos partidas fica na frente.</p>
+  </section>
+
+  <section class="block rv">
+    <span class="eyebrow">Categorias</span>
+    <h2>Três tamanhos de partida.</h2>
+    <ul class="cats" id="cats"></ul>
+  </section>
+
+  <section class="final rv">
+    <h2>Separa o dia e traz a vontade de ganhar.</h2>
+    <p>Confirme presença com a organização. As regras de cada jogo são explicadas na mesa.</p>
+    <div class="cta">
+      <a class="btn primary big" href="jogos.html">Ver os jogos</a>
+      <a class="btn big" href="placar.html">Acompanhar o placar</a>
     </div>
-  </div>
-  <footer>
-    <span>Tempos aproximados de uma partida com jogadores que já conhecem as regras. Capas: <a href="https://boardgamegeek.com" rel="noopener">BoardGameGeek</a> e <a href="https://ludopedia.com.br" rel="noopener">Ludopedia</a>.</span>
-    <span>Atualizado em 30/11/2026</span>
+  </section>
+
+  <footer class="foot">
+    <span>Campeonato de Board Games · Edição 1 · 2026</span>
+    <span>Capas: <a href="https://boardgamegeek.com" rel="noopener">BoardGameGeek</a> e <a href="https://ludopedia.com.br" rel="noopener">Ludopedia</a></span>
   </footer>
 </div>
 
+<script src="data.js"></script>
 <script>
 (() => {
-// ============================================================
-// JOGOS REMOVIDOS: coloque aqui o nome exato do jogo para marcá-lo
-// como "Removido". Ele continua no site, mas some do filtro "Em jogo".
-const REMOVIDOS = [
-  'Family Game',
-];
-// ============================================================
+const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
+const active = GAMES.filter(g => !g.removed);
 
-const OWN = { V: ['Victor', '--o-a'], A: ['Átila', '--o-b'], G: ['Gabi', '--o-c'] };
-const BGG = 'https://cf.geekdo-images.com/';
-// Capas: caminhos "img/..." ficam neste repositório; os demais vêm do BoardGameGeek.
-// Jogo sem capa mostra as iniciais.
-const IMG = {
-  'Family Game': 'img/family-game.webp',
-  'Quem Foi?': 'img/quem-foi.webp',
-  'Pool Party Stars': 'img/pool-party-stars.webp',
-  'Baralho Pixar (Trunfo)': 'img/trunfo-pixar.webp',
-  'Dominó Colorido': 'img/domino-colorido.svg',
-  'Amigos de Merda': 'img/amigos-de-merda.webp',
-  'FDP: Foi de Propósito': 'img/fdp.webp',
-  'Academia': 'img/academia.webp',
-  'War II': 'img/war-ii.webp',
-  'Exploding Kittens': 'N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png',
-  'Coup': 'MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg',
-  'The Mind': 'q_JGK291hrhnhiRB0667oA__itemrep/img/w6x_ahGLQVe2u6trDx0kO91OprM=/fit-in/246x300/filters:strip_icc()/pic3979766.png',
-  'UNO': '-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg',
-  'Zombie Dice: Horde Edition': 'iPy584JMAJYrupqRdQp8gA__itemrep/img/-eoNaJ0RxYQ0vxngXn-HnMU_PY4=/fit-in/246x300/filters:strip_icc()/pic4991962.jpg',
-  'Set': 'uEtWO_Ag8OxbG6NkSZbH6A__itemrep/img/Q-d3FEGSmReugCuzy-IzK_KSgNI=/fit-in/246x300/filters:strip_icc()/pic7627182.png',
-  'Dixit': 'J0PlHArkZDJ57H-brXW2Fw__itemrep/img/tsmN3sAHJ6trDaWNbq08BZXtq7g=/fit-in/246x300/filters:strip_icc()/pic6738336.jpg',
-  'Skull': 'GVbKORueiHezUaLfVZKlfQ__itemrep/img/IIjNSyysVdQZVUN6FEICYee8bcA=/fit-in/246x300/filters:strip_icc()/pic9315848.jpg',
-  'ITO': 'CaGsrg17dVTXSP_7sjbm9w__itemrep/img/lYqGuoaZcOhet0Pl3VWWgVI63wA=/fit-in/246x300/filters:strip_icc()/pic8381709.png',
-  'Bang!': '_04xA-d-rfygm0c49HE4vA__itemrep/img/odOgplfH-u2pzHgbhhDQF0aIsmA=/fit-in/246x300/filters:strip_icc()/pic1170986.jpg',
-  'Sintonia': 'z4fbPdmJg_5yphJEvql4ZA__itemrep/img/Dnjsh4DWMkiZBsPszNWs8bqtvGY=/fit-in/246x300/filters:strip_icc()/pic4552862.png',
-  'Codenames': 'nC6ifPCDnAItwoKSKXVrnw__itemrep/img/iM9m6bb1zTCzDzkXhiKE5V1gomc=/fit-in/246x300/filters:strip_icc()/pic8907965.jpg',
-  'Ticket to Ride: New York': 'v0YHI6x4g8dJdtSqaxMdiA__itemrep/img/7CVBQJiB_ir4w8Ek8-T7XsTYGI8=/fit-in/246x300/filters:strip_icc()/pic4132194.jpg',
-  '7 Wonders': '35h9Za_JvMMMtx_92kT0Jg__itemrep/img/EUlr4of74-i75S-jIrgNfaQ3M6Q=/fit-in/246x300/filters:strip_icc()/pic7149798.jpg',
-  'Azul': 'aPSHJO0d0XOpQR5X-wJonw__itemrep/img/6oRLPDvy4zz3gOZM6e6NzIk8Seg=/fit-in/246x300/filters:strip_icc()/pic6973671.png',
-  'Pandemic': 'S3ybV1LAp-8SnHIXLLjVqA__itemrep/img/wAMLbgihOl7dJDHnvqt7OXKEV-4=/fit-in/246x300/filters:strip_icc()/pic1534148.jpg',
-  'Scotland Yard': 'yEhaXszPTy5N4hiY469DPA__itemrep/img/V9qe3zL7yZFljRg6A4EWWRH0g4s=/fit-in/246x300/filters:strip_icc()/pic8377405.jpg',
-  'Combate': 'FCOo5cVkf6Le5brx_B7zDg__itemrep/img/ooWsVjNb98pnMB6Y0JJoN4FMUNs=/fit-in/246x300/filters:strip_icc()/pic9063233.jpg',
-  'Heat: Pedal to the Metal': '-vOrd4bOspibyohYExLqWg__itemrep/img/mSj0nZUY3ofhIXFZJLGzF-6MQTg=/fit-in/246x300/filters:strip_icc()/pic6940449.png',
-  'Jogo da Vida': 'c4S2XDRb_DCYCAV-ZAzDpg__itemrep/img/3NPhqG3Emz0QukNRqVFBb_hsYQk=/fit-in/246x300/filters:strip_icc()/pic288405.jpg',
-  'Munchkin': 'J-ts3MW0UhDzs621TR6cog__itemrep/img/2MRtjy32fdzTBDCvUk73dA-ZtJk=/fit-in/246x300/filters:strip_icc()/pic1871016.jpg',
-  'Poker': 'QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg',
-  'Agricola': '3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLllK6HGLr406rykMMFimUQ=/fit-in/246x300/filters:strip_icc()/pic1899157.jpg',
-  'What Do You Meme?': '5Pmk8PrpMHPMg0hG8fJz9w__itemrep/img/WJkMfOO1Wp7vfmHgkrz7Te6j_78=/fit-in/246x300/filters:strip_icc()/pic3749720.png',
-  'Perfil Express': '2yNE2FeoyrNPqvz3qvTQvQ__itemrep/img/fSJXzlGPq3SLD3yulkvbbWXWgJw=/fit-in/246x300/filters:strip_icc()/pic7529924.png',
-  'Rick and Morty: Total Rickall': 'Gtprfq3orl77NS5FotVbkA__itemrep/img/La0Hlnv6u1IB9JYUyzMMvUeEXSY=/fit-in/246x300/filters:strip_icc()/pic3979905.jpg',
-  'War': '9X_R9Hbzp2LoXNdeXa2zJQ__itemrep/img/nVVar5SwCsWlQ_pXOR95g7PIlEU=/fit-in/246x300/filters:strip_icc()/pic279059.jpg',
-  'Banco Imobiliário': '9nGoBZ0MRbi6rdH47sj2Qg__itemrep/img/8EP4ErNA709diOt6fUyJH30FtbU=/fit-in/246x300/filters:strip_icc()/pic5786795.jpg',
-};
-
-// [nome, subtítulo, donos, jogadores mín, máx (99 = sem limite), duração, observação, 2 cópias]
-const CATS = [
-  { id: 'relampago', k: 'k1', name: 'Relâmpago', time: 'até 20 min',
-    desc: 'Partidas curtas de cartas e dados. Boas para abrir o dia, encher intervalos e fazer várias rodadas eliminatórias.',
-    games: [
-      ['Exploding Kittens', '+ Imploding Kittens (expansão)', 'VA', 2, 6, '~15 min', 'Dá para rodar duas mesas ao mesmo tempo', 1],
-      ['Coup', '', 'VA', 2, 6, '~15 min', 'Blefe, dá para rodar duas mesas', 1],
-      ['Quem Foi?', '', 'A', 3, 6, '~15 min', 'Cartas, memória e blefe'],
-      ['Pool Party Stars', '', 'A', 3, 6, '~15–20 min', 'Cartas, dedução e interação'],
-      ['The Mind', '', 'V', 2, 4, '~20 min', 'Cooperativo: pontuar pelo nível alcançado'],
-      ['UNO', "+ Show 'em No Mercy, Liar's UNO, Flip!, Teams e DOS", 'V', 2, 10, '~15–20 min', 'Uma mão por partida. Escolher a versão oficial'],
-      ['Zombie Dice: Horde Edition', '', 'V', 2, 99, '~15 min', 'Dados, regras em 1 minuto'],
-      ['Set', '', 'A', 1, 99, '~20 min', 'Velocidade e percepção'],
-      ['Baralho Pixar (Trunfo)', '', 'V', 2, 8, '~15 min', 'Bom para mata-mata rápido'],
-      ['Dominó Colorido', '', 'V', 2, 4, '~15 min', ''],
-    ] },
-  { id: 'mesa-principal', k: 'k2', name: 'Mesa Principal', time: 'até 45 min',
-    desc: 'O miolo do campeonato: party games mais longos e jogos de estratégia que cabem em menos de uma hora.',
-    games: [
-      ['Amigos de Merda', '+ Amigos de Merda 2 (Victor)', 'VG', 3, 10, '~30 min', 'Dá para rodar duas mesas', 1],
-      ['FDP: Foi de Propósito', '', 'G', 4, 12, '~30 min', 'Humor adulto, no estilo de Amigos de Merda'],
-      ['What Do You Meme?', '', 'V', 3, 99, '~30 min', 'Party de julgamento, igual ao anterior'],
-      ['Dixit', '', 'V', 3, 6, '~30 min', 'Narrativa e intuição'],
-      ['Skull', '', 'A', 3, 6, '~20–30 min', 'Blefe'],
-      ['ITO', '', 'G', 2, 10, '~30 min', 'Cooperativo, aguenta grupo grande'],
-      ['Perfil Express', 'Música / Ciência', 'V', 2, 6, '~30 min', 'Perguntas e dicas'],
-      ['Bang!', '', 'G', 4, 7, '~30–40 min', 'Papéis secretos, melhor com 5+'],
-      ['Sintonia', '', 'G', 2, 12, '~30–45 min', 'Em dois times, ideal com 6+. Jogar até 10 pontos'],
-      ['Codenames', '', 'A', 4, 8, '~15–30 min', 'Em times, ótimo para formato de duplas'],
-      ['Ticket to Ride: New York', '', 'A', 2, 4, '~15–30 min', 'Estratégia leve'],
-      ['Rick and Morty: Total Rickall', '', 'G', 2, 5, '~20–30 min', 'Cartas, cooperativo com traição: achar as memórias falsas'],
-      ['7 Wonders', '', 'A', 3, 7, '~30–45 min', 'Aguenta mesa grande no mesmo tempo'],
-      ['Azul', '', 'A', 2, 4, '~30–45 min', 'Pontuação clara, fácil de arbitrar'],
-      ['Pandemic', '', 'G', 2, 4, '~45 min', 'Cooperativo: pontuar por vitória ou tempo'],
-      ['Scotland Yard', '', 'V', 2, 6, '~45 min', 'Um contra todos: pensar em como pontuar'],
-      ['Combate', '', 'VG', 2, 2, '~30–45 min', 'Dois duelos ao mesmo tempo', 1],
-      ['Family Game', 'Xadrez, damas, gamão e outros', 'V', 2, 2, '~20–45 min', 'Duelos. Usar relógio no xadrez para caber no tempo'],
-    ] },
-  { id: 'maratona', k: 'k3', name: 'Maratona', time: '1 h ou mais',
-    desc: 'Uma partida por mesa, de preferência começando cedo. Vale combinar antes um limite de tempo e um critério de desempate.',
-    games: [
-      ['Heat: Pedal to the Metal', '', 'G', 1, 6, '~1–1h30', 'Corrida. Com mesa cheia passa de 1 h. Ranking pela chegada'],
-      ['Academia', '', 'G', 3, 99, '~1 h', 'Blefe com definições. <span class="flag">Confirmar</span> jogadores e duração'],
-      ['Jogo da Vida', '', 'V', 2, 6, '~60 min', 'Bastante sorte'],
-      ['Munchkin', 'Cópia da Gabi com 2 expansões', 'AG', 3, 6, '~1–2 h', 'Pode passar de 2 h com mesa cheia', 1],
-      ['Poker', 'Baralho + Fichas de Poker', 'AV', 2, 10, '~1–2 h', 'Duração depende dos blinds'],
-      ['Agricola', '', 'A', 1, 4, '~2–3 h', 'O mais estratégico da lista. Explicar regras antes'],
-      ['War', '', 'V', 3, 6, '~2–4 h', 'Definir limite de rodadas ou de tempo'],
-      ['War II', '', 'G', 3, 6, '~2–4 h', 'Pode rodar junto com o War, em outra mesa'],
-      ['Banco Imobiliário', '', 'VG', 2, 6, '~2–3 h', 'Com limite de tempo, vence quem tiver mais patrimônio', 1],
-    ] },
-];
-
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const players = (a, b) => b === 99 ? `${a}+` : a === b ? `${a}` : `${a}–${b}`;
-const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const initials = n => n.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-const removed = new Set(REMOVIDOS);
-const img = (n, cls = '') => IMG[n]
-  ? `<img src="${IMG[n].startsWith('img/') ? '' : BGG}${IMG[n]}" alt="" loading="lazy" decoding="async" ${cls} onload="this.classList.add('ok')" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${initials(n)}'}))">`
-  : `<span class="ini">${initials(n)}</span>`;
-
-// ---------- render ----------
-const index = $('#index'), tabs = $('#tabs'), panels = $('#panels');
-CATS.forEach(c => {
-  index.insertAdjacentHTML('beforeend',
-    `<li class="${c.k}"><a href="#${c.id}" data-go="${c.id}"><span class="nm">${c.name}</span><span class="tm">${c.time}</span><span class="ct" data-ct="${c.id}"></span><span class="ar" aria-hidden="true">↘</span></a></li>`);
-  tabs.insertAdjacentHTML('beforeend',
-    `<a class="${c.k}" href="#${c.id}" role="tab" id="tab-${c.id}" aria-controls="p-${c.id}" aria-selected="false" data-go="${c.id}">${c.name}<span class="c" data-ct="${c.id}"></span></a>`);
-
-  const attrs = ([n, , o, pa, pb]) => `data-g data-own="${o}" data-pa="${pa}" data-pb="${pb}" data-name="${esc(n)}"${removed.has(n) ? ' data-rm' : ''}`;
-  const owners = o => [...o].map(k => `<span class="o" style="--oc:var(${OWN[k][1]})">${OWN[k][0]}</span>`).join('');
-  const x2 = on => on ? '<span class="x2" title="2 cópias">×2</span>' : '';
-
-  const cards = c.games.map(g => {
-    const [n, s, o, pa, pb, dt, note, two] = g;
-    return `<li class="card${removed.has(n) ? ' rm' : ''}" ${attrs(g)}>
-      <div class="cover">${img(n)}${x2(two)}<span class="rm-badge">Removido</span></div>
-      <h3>${n}</h3>${s ? `<div class="sub">${s}</div>` : ''}
-      <div class="cm"><span>${players(pa, pb)} jogadores</span><span>${dt}</span></div>
-      <div class="own">${owners(o)}</div>
-      ${note ? `<div class="note">${note}</div>` : ''}
-    </li>`;
-  }).join('');
-
-  const rows = c.games.map(g => {
-    const [n, s, o, pa, pb, dt, note, two] = g;
-    return `<li class="row${removed.has(n) ? ' rm' : ''}" ${attrs(g)}>
-      <div class="thumb">${img(n)}</div>
-      <div class="g"><div class="name">${n}${x2(two)}<span class="rm-tag">Removido</span></div>${s ? `<div class="sub">${s}</div>` : ''}${note ? `<div class="note">${note}</div>` : ''}</div>
-      <div class="own">${owners(o)}</div>
-      <div class="pl">${players(pa, pb)}<span class="lbl"> jogadores</span></div>
-      <div class="du">${dt}</div>
-    </li>`;
-  }).join('');
-
-  panels.insertAdjacentHTML('beforeend', `
-    <section class="panel ${c.k}" id="p-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}" data-view="grid" hidden>
-      <div class="cat-head">
-        <h2>${c.name}</h2>
-        <div class="meta"><span>${c.time}</span><b data-ct="${c.id}"></b></div>
-        <p>${c.desc}</p>
-      </div>
-      <div class="rule"></div>
-      <ul class="grid">${cards}</ul>
-      <div class="listv">
-        <div class="cols" aria-hidden="true"><span></span><span>Jogo</span><span>Coleção</span><span>Jogadores</span><span>Duração</span></div>
-        <ul class="list">${rows}</ul>
-      </div>
-      <div class="empty">Nenhum jogo desta categoria com esses filtros. <button type="button" data-reset>Limpar filtros</button></div>
-    </section>`);
+document.querySelectorAll('[data-ev]').forEach(el => {
+  const v = String(EVENTO[el.dataset.ev] ?? '');
+  el.textContent = v;
+  if (/a definir/i.test(v)) el.classList.add('tbd');
 });
+document.getElementById('n-games').textContent = active.length;
 
-// ---------- estado ----------
-const state = { tab: CATS[0].id, view: 'grid', status: 'ativos', n: 0, owners: new Set(['V', 'A', 'G']) };
-const pv = $('#pv'), pm = $('#pm'), pp = $('#pp');
-const passes = el => {
-  const isRm = el.hasAttribute('data-rm');
-  if (state.status === 'ativos' && isRm) return false;
-  if (state.status === 'removidos' && !isRm) return false;
-  if (state.n && !(+el.dataset.pa <= state.n && state.n <= +el.dataset.pb)) return false;
-  return [...el.dataset.own].some(k => state.owners.has(k));
-};
+// esteira de capas: duas faixas em sentidos opostos
+const half = Math.ceil(active.length / 2);
+const lanes = [active.slice(0, half), active.slice(half)];
+document.getElementById('marquee').innerHTML = lanes.map((list, i) => {
+  const tiles = list.map(g => `<a class="tile ${g.k}" href="jogos.html#${g.cat}" tabindex="-1" title="${esc(g.name)}">${cover(g)}</a>`).join('');
+  return `<div class="lane${i ? ' rev' : ''}" style="--dur:${70 + i * 12}s">${tiles}${tiles}</div>`;
+}).join('');
 
-function replay(panel) {
-  panel.classList.remove('show');
-  void panel.offsetWidth;
-  panel.classList.add('show');
-}
+document.getElementById('cats').innerHTML = CATS.map(c => {
+  const n = active.filter(g => g.cat === c.id).length;
+  return `<li class="${c.k}"><a href="jogos.html#${c.id}"><span class="nm">${c.name}<span class="d">${c.desc}</span></span><span class="tm">${c.time}</span><span class="ct">${n} jogos</span><span class="ar" aria-hidden="true">→</span></a></li>`;
+}).join('');
 
-function apply(animate = true) {
-  let activeTotal = 0;
-  CATS.forEach(c => {
-    const p = $(`#p-${c.id}`);
-    p.dataset.view = state.view;
-    let shown = 0;
-    ['.card', '.row'].forEach(sel => {
-      let i = 0;
-      $$(sel, p).forEach(el => {
-        const ok = passes(el);
-        el.classList.toggle('off', !ok);
-        if (ok) el.style.setProperty('--i', i++);
-      });
-      if (sel === '.card') shown = i;
-    });
-    p.classList.toggle('none', !shown);
-    $$(`[data-ct="${c.id}"]`).forEach(el => {
-      el.textContent = el.closest('.tabs') ? shown : `${shown} ${shown === 1 ? 'jogo' : 'jogos'}`;
-    });
-    activeTotal += c.games.filter(g => !removed.has(g[0])).length;
-  });
-  $('#rm-n').textContent = removed.size ? removed.size : '';
-  $('#st-games').dataset.count = activeTotal;
-  pv.innerHTML = state.n ? `<b class="bump">${state.n}</b> <span class="full">jogador${state.n > 1 ? 'es' : ''}</span>` : '<b class="bump">Todos</b>';
-  pm.disabled = state.n === 0;
-  pp.disabled = state.n === 12;
-  $$('[data-view]', $('.toolbar')).forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
-  $$('[data-status]').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === state.status));
-  if (animate) replay($(`#p-${state.tab}`));
-}
-
-// ---------- abas ----------
-const ind = $('.ind', tabs), bar = $('#bar');
-function moveInd() {
-  const a = $('.tabs a[aria-selected="true"]');
-  if (!a) return;
-  ind.style.transform = `translateX(${a.offsetLeft}px)`;
-  ind.style.width = `${a.offsetWidth}px`;
-  ind.style.backgroundColor = getComputedStyle(a).getPropertyValue('--soft');
-  if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
-}
-function select(id, { scroll = false, push = true } = {}) {
-  if (!CATS.some(c => c.id === id)) id = CATS[0].id;
-  state.tab = id;
-  CATS.forEach(c => {
-    $(`#p-${c.id}`).hidden = c.id !== id;
-    $(`#tab-${c.id}`).setAttribute('aria-selected', c.id === id);
-    $(`#tab-${c.id}`).tabIndex = c.id === id ? 0 : -1;
-  });
-  moveInd();
-  const k = CATS.find(c => c.id === id).k;
-  document.documentElement.style.setProperty('--tint', `var(--c${k[1]})`);
-  replay($(`#p-${id}`));
-  if (push) history.replaceState(null, '', `#${id}`);
-  if (scroll && bar.getBoundingClientRect().top > 1) {
-    scrollTo({ top: scrollY + bar.getBoundingClientRect().top + 1, behavior: reduce ? 'auto' : 'smooth' });
-  }
-}
-document.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]');
-  if (go) { e.preventDefault(); select(go.dataset.go, { scroll: true }); return; }
-  if (e.target.closest('[data-reset]')) {
-    Object.assign(state, { n: 0, status: 'ativos' });
-    ['V', 'A', 'G'].forEach(k => state.owners.add(k));
-    $$('.otog').forEach(b => b.setAttribute('aria-pressed', 'true'));
-    apply();
-  }
-});
-tabs.addEventListener('keydown', e => {
-  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-  const i = CATS.findIndex(c => c.id === state.tab) + (e.key === 'ArrowRight' ? 1 : -1);
-  const c = CATS[(i + CATS.length) % CATS.length];
-  select(c.id); $(`#tab-${c.id}`).focus();
-});
-addEventListener('hashchange', () => select(location.hash.slice(1), { push: false }));
-addEventListener('resize', moveInd);
-addEventListener('scroll', () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0 && scrollY > 10), { passive: true });
-
-// ---------- filtros ----------
-pm.onclick = () => { state.n = Math.max(0, state.n - 1); apply(); };
-pp.onclick = () => { state.n = Math.min(12, state.n + 1); apply(); };
-$$('.toolbar [data-view]').forEach(b => b.onclick = () => { state.view = b.dataset.view; apply(); });
-$$('[data-status]').forEach(b => b.onclick = () => { state.status = b.dataset.status; apply(); });
-$$('.otog').forEach(b => b.onclick = () => {
-  const k = b.dataset.own;
-  state.owners.has(k) ? state.owners.delete(k) : state.owners.add(k);
-  b.setAttribute('aria-pressed', state.owners.has(k));
-  apply();
-});
-
-apply(false);
-select(location.hash.slice(1) || CATS[0].id, { push: false });
-
-// ---------- contador do hero ----------
-$$('[data-count]').forEach((el, i) => {
-  const to = +el.dataset.count;
-  if (reduce) { el.textContent = to; return; }
-  const start = performance.now() + 700 + i * 120, dur = 1100;
-  const tick = now => {
-    const t = Math.min(Math.max((now - start) / dur, 0), 1);
-    el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-});
-
-// ---------- revelar notas ----------
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
-$$('.rv').forEach(el => io.observe(el));
-
-// ---------- sortear ----------
-const roll = $('#roll'), pick = $('#pick');
-roll.onclick = () => {
-  const pool = $$('.card').filter(passes);
-  if (!pool.length) { pick.textContent = 'Nenhum jogo com os filtros atuais.'; return; }
-  const final = pool[Math.floor(Math.random() * pool.length)];
-  roll.classList.remove('spin'); void roll.offsetWidth; roll.classList.add('spin');
-  pick.style.removeProperty('--k');
-  let i = 0;
-  const steps = reduce ? 0 : 14;
-  const step = () => {
-    if (i < steps) {
-      pick.innerHTML = `<b style="opacity:.55">${pool[Math.floor(Math.random() * pool.length)].dataset.name}</b>`;
-      i++;
-      setTimeout(step, 40 + i * i * 1.6);
-      return;
-    }
-    const p = final.closest('.panel'), id = p.id.slice(2);
-    pick.style.setProperty('--k', getComputedStyle(p).getPropertyValue('--k'));
-    pick.innerHTML = `Sorteado: <b>${final.dataset.name}</b> <a href="#${id}" data-show>ver na lista →</a>`;
-    $('[data-show]', pick).onclick = ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      select(id);
-      const target = $(`.${state.view === 'grid' ? 'card' : 'row'}[data-name="${esc(final.dataset.name)}"]`, p);
-      setTimeout(() => {
-        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-        target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
-      }, 80);
-    };
-  };
-  step();
-};
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
 })();
 </script>
 </body>

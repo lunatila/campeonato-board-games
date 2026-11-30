@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sorteio · Campeonato de Board Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cf.geekdo-images.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.head { padding-top: clamp(24px, 6vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.head h1 { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 800; letter-spacing: -0.035em; line-height: .95; margin-top: 14px; }
+.round-no { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.step { margin-top: 44px; }
+.step > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
+.step h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.015em; }
+.step h2 .n { color: var(--faint); font-variant-numeric: tabular-nums; margin-right: 10px; }
+.step .hint { font-size: 13.5px; color: var(--muted); }
+
+/* jogadores */
+.people { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.person { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-weight: 500; font-size: 14px; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+.person .ck { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; transition: background .25s; }
+.person[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.person[aria-pressed="true"] .ck { background: var(--bg); border-color: var(--bg); }
+.person[aria-pressed="true"] .ck::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); }
+.person[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
+.person:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
+.edit-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 16px; margin-top: 16px; }
+.edit-list label { display: flex; align-items: center; gap: 8px; }
+.edit-list input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; }
+.edit-list input:focus { outline: 2px solid var(--c2); outline-offset: 0; border-color: transparent; }
+.icon-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; color: var(--muted); }
+.icon-btn:hover { color: var(--c3); border-color: var(--c3); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* configuração */
+.cfg { display: grid; gap: 20px; margin-top: 18px; }
+.cfg .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; margin-bottom: 8px; display: block; }
+.layouts { display: flex; flex-wrap: wrap; gap: 8px; }
+.layout { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 14px; border-radius: 14px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; text-align: left; transition: background .25s, color .25s, border-color .25s; }
+.layout b { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
+.layout span { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.layout[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.layout[aria-pressed="true"] span { color: color-mix(in oklab, var(--bg) 75%, var(--fg)); }
+.layout:disabled { opacity: .35; cursor: default; }
+.layout:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
+.check { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--fg); }
+
+.go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.go .msg { font-size: 14px; color: var(--c3); font-weight: 500; }
+.go .msg.ok { color: var(--muted); font-weight: 400; }
+
+/* mesas sorteadas */
+.tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 28px; margin-top: 28px; }
+.table { min-width: 0; animation: pop .6s var(--ease) both; animation-delay: calc(var(--i) * 110ms); }
+.table .tno { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; border-bottom: 2px solid var(--k); padding-bottom: 8px; }
+.table .tno small { font-family: var(--font-body); font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.tg { display: grid; grid-template-columns: 96px 1fr; gap: 14px; margin-top: 14px; align-items: start; }
+.tg .cv { width: 96px; height: 96px; border-radius: 12px; background: var(--shelf); display: grid; place-items: center; padding: 8px; overflow: hidden; }
+.tg .cv img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 3px; opacity: 0; transition: opacity .3s; }
+.tg .cv img.ok { opacity: 1; }
+.tg .cv .ini { font-size: 1.6rem; }
+.tg h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+.tg .meta { margin-top: 4px; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.tg .swap { margin-top: 8px; }
+.spinning .tg h3, .spinning .plist li { color: var(--faint); }
+.spinning .tg .cv { animation: jiggle .14s linear infinite; }
+@keyframes jiggle { 50% { transform: rotate(-2deg) scale(.98); } }
+.plist { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; }
+.plist li { padding: 7px 0; border-bottom: 1px solid var(--line); font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.plist li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--k); flex-shrink: 0; }
+.landed { animation: land .5s var(--ease); }
+@keyframes land { 0% { transform: scale(1.06); } 100% { transform: none; } }
+
+.confirm { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line-strong); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.confirm p { margin: 0; color: var(--muted); font-size: 14px; max-width: 52ch; }
+
+/* sorteio rápido */
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 18px; }
+.quick h3 { font-size: 1.05rem; font-weight: 700; }
+.quick p { margin: 4px 0 12px; color: var(--muted); font-size: 13.5px; }
+.result { min-height: 40px; margin-top: 14px; font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.result.dim { color: var(--faint); }
+.result small { display: block; font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+.die { width: 18px; height: 18px; }
+.btn.rolling .die { animation: tumble .9s var(--ease); }
+@keyframes tumble { to { transform: rotate(720deg); } }
+
+@media (max-width: 640px) {
+  .quick { grid-template-columns: 1fr; gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="pip" aria-hidden="true"></span><span class="txt">Campeonato · Ed. 1</span></a>
+    <nav aria-label="Páginas"><a href="./">Convite</a><a href="jogos.html">Jogos</a><a href="sorteio.html" aria-current="page">Sorteio</a><a href="placar.html">Placar</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow fade-up" style="--d:.05s">Durante o evento</div>
+      <h1 class="fade-up" style="--d:.12s">Sorteio</h1>
+    </div>
+    <div class="round-no fade-up" style="--d:.2s" id="round-no"></div>
+  </div>
+
+  <!-- 1. jogadores -->
+  <section class="step fade-up" style="--d:.25s">
+    <header>
+      <h2><span class="n">1</span>Quem está jogando</h2>
+      <span class="hint" id="present-hint"></span>
+    </header>
+    <div class="people" id="people"></div>
+    <div class="edit-list" id="edit-list" hidden></div>
+    <div class="row-actions">
+      <button class="btn sm" id="edit-btn">Editar nomes</button>
+      <button class="btn sm" id="add-btn" hidden>+ Adicionar jogador</button>
+    </div>
+  </section>
+
+  <!-- 2. configuração -->
+  <section class="step fade-up" style="--d:.32s">
+    <header>
+      <h2><span class="n">2</span>Como vai ser a rodada</h2>
+      <span class="hint">Toque para escolher</span>
+    </header>
+    <div class="cfg">
+      <div>
+        <span class="lbl">Categoria</span>
+        <div class="seg" id="cat-seg" role="group" aria-label="Categoria"></div>
+      </div>
+      <div>
+        <span class="lbl">Mesas</span>
+        <div class="layouts" id="layouts" role="group" aria-label="Formato das mesas"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="avoid" checked> Evitar jogos que já foram jogados no campeonato</label>
+    </div>
+    <div class="go">
+      <button class="btn primary big" id="draw-all">
+        <svg class="die" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+        Sortear todas as mesas
+      </button>
+      <button class="btn" id="draw-games" hidden>Só os jogos</button>
+      <button class="btn" id="draw-people" hidden>Só os jogadores</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+  </section>
+
+  <!-- 3. resultado -->
+  <section class="step" id="result" hidden>
+    <header>
+      <h2><span class="n">3</span>Mesas sorteadas</h2>
+      <span class="hint" id="result-hint"></span>
+    </header>
+    <div class="tables" id="tables"></div>
+    <div class="confirm">
+      <p>Gostou do sorteio? Começar a rodada leva as mesas para o placar, onde vocês lançam o resultado de cada partida.</p>
+      <button class="btn primary big" id="start">Começar rodada →</button>
+    </div>
+  </section>
+
+  <!-- sorteio rápido -->
+  <section class="step fade-up" style="--d:.4s">
+    <header>
+      <h2>Sorteio rápido</h2>
+      <span class="hint">Para desempates e decisões na hora</span>
+    </header>
+    <div class="quick">
+      <div>
+        <h3>Um jogo</h3>
+        <p>Da categoria escolhida acima, entre os jogos em jogo.</p>
+        <button class="btn" id="q-game"><svg class="die" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>Sortear jogo</button>
+        <div class="result dim" id="q-game-r" aria-live="polite"></div>
+      </div>
+      <div>
+        <h3>Um jogador</h3>
+        <p>Entre os presentes. Bom para decidir quem começa.</p>
+        <button class="btn" id="q-player"><svg class="die" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>Sortear jogador</button>
+        <div class="result dim" id="q-player-r" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Os dados ficam salvos neste aparelho. Use o mesmo aparelho para sortear e lançar o placar.</span>
+    <a href="placar.html">Ir para o placar →</a>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script>
+(() => {
+const { CATS, GAMES, players: fmtPlayers, esc, cover } = window.CBG;
+const { load, save, toast, uid, shuffle } = window.STORE;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CAT_OPTS = [...CATS.map(c => ({ id: c.id, name: c.name, k: c.k })), { id: 'all', name: 'Qualquer', k: 'k0' }];
+
+let S = load();
+let ui = { cat: S.ui?.cat || 'relampago', tables: S.ui?.tables || 0, editing: false };
+const persist = () => { S.ui = { cat: ui.cat, tables: ui.tables }; save(S); };
+
+const present = () => S.players.filter(p => p.on);
+const pname = id => (S.players.find(p => p.id === id) || {}).name || '?';
+const kOf = cat => (CAT_OPTS.find(c => c.id === cat) || CAT_OPTS[3]).k;
+const playedNames = () => new Set(S.rounds.flatMap(r => r.tables.map(t => t.game)));
+
+// ---------- tamanhos das mesas ----------
+function sizesFor(n, t) {
+  const base = Math.floor(n / t), extra = n % t;
+  return Array.from({ length: t }, (_, i) => base + (i < extra ? 1 : 0));
+}
+function poolFor(cat) { return GAMES.filter(g => !g.removed && (cat === 'all' || g.cat === cat)); }
+function fits(g, size) { return g.pmin <= size && size <= g.pmax; }
+
+// atribui um jogo para cada mesa, sem repetir (salvo jogos com 2 cópias, até 2 mesas)
+function assign(sizes, pool, fixed = []) {
+  const order = sizes.map((s, i) => i).filter(i => !fixed[i])
+    .sort((a, b) => pool.filter(g => fits(g, sizes[a])).length - pool.filter(g => fits(g, sizes[b])).length);
+  const used = {};
+  const out = [...fixed];
+  fixed.forEach(g => { if (g) used[g.name] = (used[g.name] || 0) + 1; });
+  const step = k => {
+    if (k === order.length) return true;
+    const i = order[k];
+    for (const g of shuffle(pool.filter(g => fits(g, sizes[i])))) {
+      if ((used[g.name] || 0) >= g.copies) continue;
+      used[g.name] = (used[g.name] || 0) + 1; out[i] = g;
+      if (step(k + 1)) return true;
+      used[g.name]--; out[i] = null;
+    }
+    return false;
+  };
+  return step(0) ? out : null;
+}
+// tenta primeiro sem repetir jogos já jogados no campeonato
+function pickGames(sizes, cat, fixed = []) {
+  const pool = poolFor(cat);
+  if ($('#avoid').checked) {
+    const played = playedNames();
+    const fresh = assign(sizes, pool.filter(g => !played.has(g.name)), fixed);
+    if (fresh) return { games: fresh, repeated: false };
+  }
+  const any = assign(sizes, pool, fixed);
+  return { games: any, repeated: !!any && $('#avoid').checked };
+}
+
+// ---------- render: jogadores ----------
+function renderPeople() {
+  const on = present().length;
+  $('#present-hint').textContent = `${on} de ${S.players.length} presentes · toque para marcar ausência`;
+  $('#people').hidden = ui.editing;
+  $('#edit-list').hidden = !ui.editing;
+  $('#add-btn').hidden = !ui.editing;
+  $('#edit-btn').textContent = ui.editing ? 'Pronto' : 'Editar nomes';
+  $('#people').innerHTML = S.players.map(p =>
+    `<button class="person" data-pid="${p.id}" aria-pressed="${p.on}"><span class="ck"></span>${esc(p.name)}</button>`).join('');
+  if (ui.editing) {
+    const used = new Set(S.rounds.flatMap(r => r.tables.flatMap(t => t.players)));
+    $('#edit-list').innerHTML = S.players.map(p =>
+      `<label><input value="${esc(p.name)}" data-name="${p.id}" aria-label="Nome do jogador" maxlength="24">${used.has(p.id) ? '' : `<button class="icon-btn" data-del="${p.id}" aria-label="Remover ${esc(p.name)}" title="Remover">✕</button>`}</label>`).join('');
+  }
+}
+$('#people').addEventListener('click', e => {
+  const b = e.target.closest('[data-pid]'); if (!b) return;
+  const p = S.players.find(x => x.id === b.dataset.pid); p.on = !p.on;
+  persist(); renderPeople(); renderLayouts();
+});
+$('#edit-list').addEventListener('input', e => {
+  const i = e.target.closest('[data-name]'); if (!i) return;
+  S.players.find(p => p.id === i.dataset.name).name = i.value.trim() || 'Sem nome';
+  persist();
+});
+$('#edit-list').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]'); if (!d) return;
+  e.preventDefault();
+  S.players = S.players.filter(p => p.id !== d.dataset.del);
+  persist(); renderPeople(); renderLayouts();
+});
+$('#edit-btn').onclick = () => { ui.editing = !ui.editing; renderPeople(); if (!ui.editing) renderTables(false); };
+$('#add-btn').onclick = () => {
+  S.players.push({ id: 'p' + uid(), name: `Jogador ${S.players.length + 1}`, on: true });
+  persist(); renderPeople(); renderLayouts();
+  const inputs = $$('#edit-list input'); inputs[inputs.length - 1].select();
+};
+
+// ---------- render: configuração ----------
+function renderCats() {
+  $('#cat-seg').innerHTML = CAT_OPTS.map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === ui.cat}">${c.name}</button>`).join('');
+  document.documentElement.style.setProperty('--tint', ui.cat === 'all' ? 'var(--bg)' : `var(--c${kOf(ui.cat)[1]})`);
+}
+$('#cat-seg').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  ui.cat = b.dataset.cat; persist(); renderCats(); renderLayouts();
+});
+
+function renderLayouts() {
+  const n = present().length;
+  const opts = [];
+  for (let t = 1; t <= Math.floor(n / 2); t++) {
+    const sizes = sizesFor(n, t);
+    const ok = !!assign(sizes, poolFor(ui.cat));
+    opts.push({ t, sizes, ok });
+  }
+  if (!opts.some(o => o.t === ui.tables && o.ok)) {
+    // padrão: mesas de ~4 jogadores que funcionem na categoria
+    const best = opts.filter(o => o.ok).sort((a, b) => Math.abs(a.sizes[0] - 4) - Math.abs(b.sizes[0] - 4) || b.t - a.t)[0];
+    ui.tables = best ? best.t : 0;
+  }
+  $('#layouts').innerHTML = opts.length ? opts.map(o => {
+    const desc = o.t === 1 ? `${o.sizes[0]} jogadores` : o.sizes.every(s => s === o.sizes[0]) ? `${o.sizes[0]} jogadores cada` : o.sizes.join(' + ');
+    return `<button class="layout" data-t="${o.t}" aria-pressed="${o.t === ui.tables}" ${o.ok ? '' : 'disabled title="Não há jogos suficientes nesta categoria para esse formato"'}><b>${o.t} ${o.t === 1 ? 'mesa' : 'mesas'}</b><span>${desc}</span></button>`;
+  }).join('') : '<span class="hint">Marque pelo menos 2 jogadores presentes.</span>';
+  $('#draw-all').disabled = !ui.tables;
+  persist();
+}
+$('#layouts').addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b || b.disabled) return;
+  ui.tables = +b.dataset.t; persist(); renderLayouts();
+});
+
+// ---------- sorteio ----------
+function setMsg(t, ok = false) { $('#msg').textContent = t; $('#msg').classList.toggle('ok', ok); }
+
+function drawPlayers(sizes) {
+  const ids = shuffle(present().map(p => p.id));
+  let k = 0;
+  return sizes.map(s => ids.slice(k, k += s));
+}
+
+function drawAll() {
+  const n = present().length;
+  const sizes = sizesFor(n, ui.tables);
+  const { games, repeated } = pickGames(sizes, ui.cat);
+  if (!games) { setMsg('Não há jogos suficientes para esse formato nessa categoria.'); return; }
+  const groups = drawPlayers(sizes);
+  S.draft = { cat: ui.cat, tables: sizes.map((s, i) => ({ id: uid(), game: games[i].name, players: groups[i] })) };
+  setMsg(repeated ? 'Alguns jogos já jogados voltaram porque não havia outros que coubessem.' : '', true);
+  persist(); renderTables(true);
+}
+function drawGamesOnly() {
+  if (!S.draft) return;
+  const sizes = S.draft.tables.map(t => t.players.length);
+  const { games, repeated } = pickGames(sizes, S.draft.cat);
+  if (!games) { setMsg('Não há jogos suficientes para essas mesas.'); return; }
+  S.draft.tables.forEach((t, i) => { t.game = games[i].name; });
+  setMsg(repeated ? 'Alguns jogos já jogados voltaram porque não havia outros que coubessem.' : '', true);
+  persist(); renderTables(true, 'game');
+}
+function drawPeopleOnly() {
+  if (!S.draft) return;
+  const ids = shuffle(S.draft.tables.flatMap(t => t.players).filter(id => S.players.some(p => p.id === id && p.on)));
+  const sizes = sizesFor(ids.length, S.draft.tables.length);
+  // mantém os jogos, desde que ainda caibam nos novos tamanhos
+  const ok = S.draft.tables.every((t, i) => fits(CBG.game(t.game), sizes[i]));
+  if (!ok) { drawAll(); return; }
+  let k = 0;
+  S.draft.tables.forEach((t, i) => { t.players = ids.slice(k, k += sizes[i]); });
+  persist(); renderTables(true, 'people');
+}
+function swapGame(i) {
+  const d = S.draft, sizes = d.tables.map(t => t.players.length);
+  const fixed = d.tables.map((t, j) => j === i ? null : CBG.game(t.game));
+  const current = d.tables[i].game;
+  let res = null;
+  for (let tries = 0; tries < 12; tries++) {
+    const r = pickGames(sizes, d.cat, fixed);
+    if (!r.games) break;
+    res = r;
+    if (r.games[i].name !== current) break;
+  }
+  if (!res || res.games[i].name === current) { toast('Não há outro jogo que caiba nessa mesa.'); return; }
+  d.tables[i].game = res.games[i].name;
+  persist(); renderTables(true, 'game', i);
+}
+
+// animação de "roleta" nas mesas sorteadas
+function renderTables(animate, what = 'all', only = -1) {
+  const d = S.draft;
+  $('#result').hidden = !d;
+  $('#draw-games').hidden = $('#draw-people').hidden = !d;
+  if (!d) return;
+  const k = kOf(d.cat);
+  const totalP = d.tables.reduce((a, t) => a + t.players.length, 0);
+  $('#result-hint').textContent = `${CAT_OPTS.find(c => c.id === d.cat).name} · ${d.tables.length} ${d.tables.length === 1 ? 'mesa' : 'mesas'} · ${totalP} jogadores`;
+  $('#tables').innerHTML = d.tables.map((t, i) => {
+    const g = CBG.game(t.game);
+    return `<article class="table ${g.k}" style="--i:${i}" data-ti="${i}">
+      <div class="tno">Mesa ${i + 1}<small>${t.players.length} jogadores</small></div>
+      <div class="tg">
+        <div class="cv">${cover(g)}</div>
+        <div>
+          <h3>${g.name}</h3>
+          <div class="meta"><span>${g.dur}</span><span class="tag">${g.type === 'win' ? 'Ganhar ou perder' : 'Colocação'}</span>${g.copies > 1 ? '<span class="x2">×2</span>' : ''}</div>
+          <button class="btn sm swap" data-swap="${i}">Trocar jogo</button>
+        </div>
+      </div>
+      <ul class="plist">${t.players.map(id => `<li>${esc(pname(id))}</li>`).join('')}</ul>
+    </article>`;
+  }).join('');
+  if (!animate || reduce) return;
+  spin(what, only);
+}
+
+function spin(what, only) {
+  const pool = poolFor(S.draft.cat);
+  const names = present().map(p => p.name);
+  $$('.table').forEach((el, i) => {
+    if (only >= 0 && i !== only) return;
+    const t = S.draft.tables[i], g = CBG.game(t.game);
+    const h3 = $('.tg h3', el), cv = $('.cv', el), lis = $$('.plist li', el);
+    const finalCover = cv.innerHTML;
+    el.classList.add('spinning');
+    let n = 0;
+    const total = 12 + i * 4;
+    const tick = () => {
+      if (n++ < total) {
+        if (what !== 'people') {
+          const r = pool[Math.floor(Math.random() * pool.length)];
+          h3.textContent = r.name;
+          if (n % 2) cv.innerHTML = cover(r).replace('loading="lazy"', '');
+        }
+        if (what !== 'game') lis.forEach(li => { li.textContent = names[Math.floor(Math.random() * names.length)]; });
+        setTimeout(tick, 45 + n * n * 0.9);
+        return;
+      }
+      h3.textContent = g.name;
+      cv.innerHTML = finalCover;
+      lis.forEach((li, j) => { li.textContent = pname(t.players[j]); });
+      el.classList.remove('spinning');
+      el.classList.add('landed');
+    };
+    tick();
+  });
+}
+
+$('#tables').addEventListener('click', e => {
+  const b = e.target.closest('[data-swap]'); if (b) swapGame(+b.dataset.swap);
+});
+const rollBtn = b => { b.classList.remove('rolling'); void b.offsetWidth; b.classList.add('rolling'); };
+$('#draw-all').onclick = e => { rollBtn(e.currentTarget); drawAll(); };
+$('#draw-games').onclick = drawGamesOnly;
+$('#draw-people').onclick = drawPeopleOnly;
+
+$('#start').onclick = () => {
+  const d = S.draft; if (!d) return;
+  const n = S.rounds.length + 1;
+  S.rounds.push({
+    id: uid(), n, cat: d.cat, at: Date.now(),
+    tables: d.tables.map(t => ({ id: uid(), game: t.game, type: CBG.game(t.game).type, players: [...t.players], pos: {}, winners: [], done: false })),
+  });
+  delete S.draft;
+  persist();
+  location.href = 'placar.html#r' + n;
+};
+
+// ---------- sorteio rápido ----------
+function roulette(el, items, label, final, sub) {
+  el.classList.add('dim');
+  let n = 0;
+  const steps = reduce ? 0 : 16;
+  const tick = () => {
+    if (n++ < steps) { el.textContent = items[Math.floor(Math.random() * items.length)]; setTimeout(tick, 40 + n * n * 1.4); return; }
+    el.classList.remove('dim');
+    el.innerHTML = `${esc(final)}${sub ? `<small>${sub}</small>` : ''}`;
+  };
+  tick();
+}
+$('#q-game').onclick = e => {
+  rollBtn(e.currentTarget);
+  const pool = poolFor(ui.cat);
+  const g = pool[Math.floor(Math.random() * pool.length)];
+  roulette($('#q-game-r'), pool.map(x => x.name), 'jogo', g.name, `${g.catName} · ${fmtPlayers(g.pmin, g.pmax)} jogadores · ${g.dur}`);
+};
+$('#q-player').onclick = e => {
+  rollBtn(e.currentTarget);
+  const ps = present();
+  if (!ps.length) { $('#q-player-r').textContent = 'Ninguém presente.'; return; }
+  const p = ps[Math.floor(Math.random() * ps.length)];
+  roulette($('#q-player-r'), ps.map(x => x.name), 'jogador', p.name, '');
+};
+
+// ---------- início ----------
+function renderRoundNo() { $('#round-no').textContent = `Rodada ${S.rounds.length + 1}`; }
+renderPeople(); renderCats(); renderLayouts(); renderRoundNo(); renderTables(false);
+addEventListener('storage', e => { if (e.key === window.STORE.KEY) { S = load(); renderPeople(); renderLayouts(); renderRoundNo(); renderTables(false); } });
+})();
+</script>
+</body>
+</html>

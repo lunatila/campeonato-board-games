@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Placar · Campeonato de Board Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cf.geekdo-images.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.head { padding-top: clamp(24px, 6vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.head h1 { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 800; letter-spacing: -0.035em; line-height: .95; margin-top: 14px; }
+.head .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* classificação */
+.standings { margin-top: 36px; }
+.st-row { display: grid; grid-template-columns: 2.6ch minmax(0, 1fr) minmax(0, 2fr) 4.5ch; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); position: relative; }
+.st-head { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); font-weight: 600; padding: 8px 0; border-bottom: 1px solid var(--line-strong); }
+.st-head .r { text-align: right; }
+.st-row .pos { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.st-row .who { min-width: 0; }
+.st-row .who b { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-row .who span { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.st-row .track { height: 10px; border-radius: 10px; background: var(--line); overflow: hidden; }
+.st-row .track i { display: block; height: 100%; width: var(--w); border-radius: 10px; background: var(--fg); transform-origin: left; animation: barIn 1s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
+@keyframes barIn { from { transform: scaleX(0); } }
+.st-row .pts { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.st-row.lead .pos { color: var(--c1); }
+.st-row.lead .who b::after { content: " ★"; color: var(--c1); }
+.st-row.lead .track i { background: var(--c1); }
+.st-row.podium .pos { color: var(--fg); }
+.st-empty { padding: 28px 0; color: var(--muted); }
+
+/* modo telão */
+body.tv .site, body.tv .rounds-wrap, body.tv .head .acts, body.tv footer.foot { display: none; }
+body.tv .head { padding-top: 32px; }
+body.tv .st-row { padding: 16px 0; }
+body.tv .st-row .who b { font-size: clamp(1.4rem, 2.6vw, 2.2rem); }
+body.tv .st-row .pts { font-size: clamp(1.8rem, 3.4vw, 3rem); }
+body.tv .st-row .pos { font-size: clamp(1.4rem, 2.6vw, 2.2rem); }
+body.tv .st-row { grid-template-columns: 3ch minmax(0, 1.4fr) minmax(0, 2fr) 4ch; }
+.tv-exit { display: none; position: fixed; top: 16px; right: 16px; z-index: 20; }
+body.tv .tv-exit { display: inline-flex; }
+
+/* rodadas */
+.rounds-wrap { margin-top: 72px; }
+.rounds-wrap > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
+.rounds-wrap h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; }
+.round { margin-top: 36px; scroll-margin-top: 16px; }
+.round > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.round h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--k); }
+.round .rs { font-size: 13.5px; color: var(--muted); }
+.round .rs b { color: var(--fg); font-weight: 600; }
+.round > header .sp { flex: 1; }
+.round.flash { animation: rflash 2s var(--ease); }
+@keyframes rflash { 0%, 40% { background: var(--soft); } 100% { background: transparent; } }
+
+.mesas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px 28px; margin-top: 16px; }
+.mesa { min-width: 0; border-top: 2px solid var(--k); padding-top: 12px; }
+.mesa.done { border-top-color: var(--good); }
+.mt { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; }
+.mt .cv { width: 52px; height: 52px; border-radius: 10px; background: var(--shelf); display: grid; place-items: center; padding: 4px; overflow: hidden; }
+.mt .cv img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 2px; opacity: 0; transition: opacity .3s; }
+.mt .cv img.ok { opacity: 1; }
+.mt .cv .ini { font-size: 1.1rem; }
+.mt h4 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+.mt .sub { font-size: 12.5px; color: var(--muted); }
+.mt .status { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: var(--soft); color: var(--k); white-space: nowrap; }
+.mesa.done .status { background: var(--good-soft); color: var(--good); }
+.typeseg { margin-top: 12px; }
+.typeseg .seg button { font-size: 12px; padding: 4px 10px; }
+
+.res { list-style: none; margin: 10px 0 0; padding: 0; }
+.res li { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.2ch; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.res .nm { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res .p { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; color: var(--faint); transition: color .3s; }
+.res .p.on { color: var(--fg); }
+.places { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 220px; }
+.places button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, color .2s, border-color .2s; padding: 0; }
+.places button[aria-pressed="true"] { background: var(--k); color: var(--bg); border-color: var(--k); }
+.places button:focus-visible, .wtog:focus-visible { outline: 2px solid var(--c2); outline-offset: 1px; }
+.wtog { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+.wtog[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: var(--bg); }
+.mesa-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.mesa-acts .err { font-size: 13px; color: var(--c3); }
+.mesa.done .places button, .mesa.done .wtog { pointer-events: none; }
+.mesa.done .places button:not([aria-pressed="true"]) { opacity: .35; }
+.mesa.done .wtog:not([aria-pressed="true"]) { opacity: .45; }
+.mesa.done .typeseg { display: none; }
+
+/* nova mesa manual */
+.addform { margin-top: 18px; padding: 16px 0; border-top: 1px dashed var(--line-strong); display: grid; gap: 12px; }
+.addform select { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); max-width: 100%; }
+.addform .pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.addform .pick label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line-strong); font-size: 13.5px; cursor: pointer; }
+.addform .pick input { accent-color: var(--fg); }
+.addform .err { font-size: 13px; color: var(--c3); }
+
+.empty-rounds { padding: 32px 0; color: var(--muted); }
+.backup { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line-strong); align-items: center; }
+.backup p { flex-basis: 100%; margin: 0 0 6px; color: var(--muted); font-size: 13.5px; }
+
+@media (max-width: 640px) {
+  .st-row { grid-template-columns: 2.4ch minmax(0, 1fr) 4ch; }
+  .st-row .track { grid-column: 2 / 4; grid-row: 2; height: 6px; margin-top: -4px; }
+  .st-head .bar-h { display: none; }
+  .mesas { grid-template-columns: 1fr; }
+  .places button { width: 28px; height: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="pip" aria-hidden="true"></span><span class="txt">Campeonato · Ed. 1</span></a>
+    <nav aria-label="Páginas"><a href="./">Convite</a><a href="jogos.html">Jogos</a><a href="sorteio.html">Sorteio</a><a href="placar.html" aria-current="page">Placar</a></nav>
+  </div>
+</header>
+<button class="btn tv-exit" id="tv-exit">Sair do telão</button>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow fade-up" style="--d:.05s" id="summary">Pontos corridos</div>
+      <h1 class="fade-up" style="--d:.12s">Classificação</h1>
+    </div>
+    <div class="acts fade-up" style="--d:.2s">
+      <button class="btn" id="tv">Modo telão</button>
+      <a class="btn primary" href="sorteio.html">Sortear próxima rodada</a>
+    </div>
+  </div>
+
+  <section class="standings fade-up" style="--d:.25s" aria-label="Classificação">
+    <div class="st-row st-head"><span>#</span><span>Jogador</span><span class="bar-h"></span><span class="r">Pts</span></div>
+    <div id="st"></div>
+  </section>
+
+  <section class="rounds-wrap">
+    <header>
+      <h2>Rodadas</h2>
+      <button class="btn sm" id="new-round">+ Rodada sem sorteio</button>
+    </header>
+    <div id="rounds"></div>
+
+    <div class="backup">
+      <p>Tudo fica salvo neste navegador. Faça um backup de vez em quando, e use o arquivo para continuar em outro aparelho.</p>
+      <button class="btn sm" id="exp">Exportar backup</button>
+      <label class="btn sm" for="imp">Importar backup</label>
+      <input type="file" id="imp" accept="application/json,.json" hidden>
+      <button class="btn sm danger" id="reset">Zerar campeonato</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Colocação: 1º leva o nº de jogadores da mesa, último leva 1. Ganhar ou perder: vencedor leva o nº de jogadores da mesa.</span>
+    <span>Desempate: mais vitórias, depois menos partidas.</span>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script>
+(() => {
+const { CATS, GAMES, esc, cover } = window.CBG;
+const { load, save, blank, tablePoints, standings, exportFile, importFile, toast, uid } = window.STORE;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let S = load();
+const pname = id => (S.players.find(p => p.id === id) || {}).name || 'Removido';
+const catInfo = id => CATS.find(c => c.id === id) || { name: 'Qualquer categoria', k: 'k0' };
+const findTable = tid => { for (const r of S.rounds) { const t = r.tables.find(x => x.id === tid); if (t) return { r, t }; } return {}; };
+const commit = () => { save(S); render(); };
+
+// ---------- classificação ----------
+let lastOrder = [];
+function renderStandings() {
+  const rows = standings(S);
+  const max = Math.max(1, ...rows.map(r => r.pts));
+  const played = S.rounds.reduce((a, r) => a + r.tables.filter(t => t.done).length, 0);
+  $('#summary').textContent = played ? `Pontos corridos · ${played} ${played === 1 ? 'partida lançada' : 'partidas lançadas'}` : 'Pontos corridos · nenhuma partida lançada ainda';
+
+  // FLIP: anima quem sobe e quem desce
+  const before = {};
+  $$('#st .st-row').forEach(el => { before[el.dataset.id] = el.getBoundingClientRect().top; });
+
+  let pos = 0, prev = null;
+  $('#st').innerHTML = rows.length ? rows.map((r, i) => {
+    if (!prev || prev.pts !== r.pts || prev.wins !== r.wins || prev.games !== r.games) pos = i + 1;
+    prev = r;
+    const cls = r.pts > 0 && pos === 1 ? 'lead' : pos <= 3 && r.pts > 0 ? 'podium' : '';
+    return `<div class="st-row ${cls}" data-id="${r.id}" style="--i:${i}">
+      <span class="pos">${pos}</span>
+      <span class="who"><b>${esc(r.name)}</b><span>${r.games} ${r.games === 1 ? 'partida' : 'partidas'} · ${r.wins} ${r.wins === 1 ? 'vitória' : 'vitórias'}</span></span>
+      <span class="track"><i style="--w:${(r.pts / max) * 100}%"></i></span>
+      <span class="pts" data-pts="${r.pts}">${r.pts}</span>
+    </div>`;
+  }).join('') : '<div class="st-empty">Cadastre os jogadores na página de sorteio.</div>';
+
+  if (!reduce) $$('#st .st-row').forEach(el => {
+    const b = before[el.dataset.id];
+    if (b === undefined) return;
+    const dy = b - el.getBoundingClientRect().top;
+    if (!dy) { $('.track i', el).style.animation = 'none'; return; }
+    el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.7,.1,1)' });
+  });
+}
+
+// ---------- rodadas ----------
+function mesaHTML(r, t) {
+  const g = CBG.game(t.game) || { name: t.game, k: 'k0', dur: '', img: '' };
+  const n = t.players.length;
+  const pts = tablePoints({ ...t, done: true });
+  const list = t.players.map(id => {
+    const p = t.pos[id];
+    const ctrl = t.type === 'rank'
+      ? `<span class="places" role="group" aria-label="Colocação de ${esc(pname(id))}">${Array.from({ length: n }, (_, k) => `<button data-place="${k + 1}" data-pid="${id}" aria-pressed="${p === k + 1}">${k + 1}º</button>`).join('')}</span>`
+      : `<button class="wtog" data-win="${id}" aria-pressed="${t.winners.includes(id)}">${t.winners.includes(id) ? 'Venceu' : 'Vencer'}</button>`;
+    const shown = t.type === 'rank' ? (p ? pts[id] : '–') : pts[id];
+    const on = t.type === 'rank' ? !!p : t.winners.includes(id);
+    return `<li><span class="nm">${esc(pname(id))}</span>${ctrl}<span class="p${on ? ' on' : ''}">${shown}</span></li>`;
+  }).join('');
+  return `<article class="mesa ${g.k}${t.done ? ' done' : ''}" data-tid="${t.id}">
+    <div class="mt">
+      <div class="cv">${cover(g)}</div>
+      <div><h4>${esc(g.name)}</h4><div class="sub">${n} jogadores${g.dur ? ' · ' + g.dur : ''}</div></div>
+      <span class="status">${t.done ? 'Lançado' : 'Em jogo'}</span>
+    </div>
+    <div class="typeseg"><div class="seg" role="group" aria-label="Tipo de pontuação">
+      <button data-type="rank" aria-pressed="${t.type === 'rank'}">Colocação</button>
+      <button data-type="win" aria-pressed="${t.type === 'win'}">Ganhar ou perder</button>
+    </div></div>
+    <ul class="res">${list}</ul>
+    <div class="mesa-acts">
+      ${t.done
+        ? '<button class="btn sm" data-act="edit">Editar resultado</button>'
+        : `<button class="btn sm primary" data-act="save">${t.type === 'win' && !t.winners.length ? 'Lançar: ninguém venceu' : 'Lançar resultado'}</button>`}
+      <button class="btn sm danger" data-act="del">Apagar mesa</button>
+      <span class="err" role="status"></span>
+    </div>
+  </article>`;
+}
+
+function addFormHTML(r) {
+  const opts = CATS.map(c => `<optgroup label="${c.name}">${GAMES.filter(g => g.cat === c.id && !g.removed).map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join('')}</optgroup>`).join('');
+  const busy = new Set(r.tables.flatMap(t => t.players));
+  const people = S.players.map(p => `<label><input type="checkbox" value="${p.id}" ${busy.has(p.id) ? '' : ''}> ${esc(p.name)}</label>`).join('');
+  return `<form class="addform" data-rid="${r.id}" hidden>
+    <select name="game" aria-label="Jogo">${opts}</select>
+    <div class="pick">${people}</div>
+    <div class="mesa-acts"><button class="btn sm primary">Adicionar mesa</button><button type="button" class="btn sm" data-act="cancel-add">Cancelar</button><span class="err" role="status"></span></div>
+  </form>`;
+}
+
+function renderRounds() {
+  if (!S.rounds.length) {
+    $('#rounds').innerHTML = '<p class="empty-rounds">Nenhuma rodada ainda. Faça o primeiro sorteio na página <a href="sorteio.html">Sorteio</a>.</p>';
+    return;
+  }
+  $('#rounds').innerHTML = [...S.rounds].reverse().map(r => {
+    const c = catInfo(r.cat);
+    const done = r.tables.filter(t => t.done).length;
+    return `<section class="round ${c.k}" id="r${r.n}" data-rid="${r.id}">
+      <header>
+        <h3>Rodada ${r.n}</h3>
+        <span class="rs">${c.name} · <b>${done}/${r.tables.length}</b> ${r.tables.length === 1 ? 'mesa lançada' : 'mesas lançadas'}</span>
+        <span class="sp"></span>
+        <button class="btn sm" data-act="add">+ Mesa</button>
+        <button class="btn sm danger" data-act="del-round">Apagar rodada</button>
+      </header>
+      <div class="mesas">${r.tables.map(t => mesaHTML(r, t)).join('')}</div>
+      ${addFormHTML(r)}
+    </section>`;
+  }).join('');
+}
+
+function render() { renderStandings(); renderRounds(); }
+
+// ---------- interações ----------
+$('#rounds').addEventListener('click', e => {
+  const mesa = e.target.closest('.mesa');
+  const round = e.target.closest('.round');
+  const r = round && S.rounds.find(x => x.id === round.dataset.rid);
+
+  if (mesa) {
+    const { t } = findTable(mesa.dataset.tid);
+    const pl = e.target.closest('[data-place]');
+    const w = e.target.closest('[data-win]');
+    const ty = e.target.closest('[data-type]');
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (pl && !t.done) {
+      const v = +pl.dataset.place, id = pl.dataset.pid;
+      t.pos[id] = t.pos[id] === v ? undefined : v;
+      if (t.pos[id] === undefined) delete t.pos[id];
+      save(S); rerenderMesa(mesa, r, t); return;
+    }
+    if (w && !t.done) {
+      const id = w.dataset.win;
+      t.winners = t.winners.includes(id) ? t.winners.filter(x => x !== id) : [...t.winners, id];
+      save(S); rerenderMesa(mesa, r, t); return;
+    }
+    if (ty && !t.done) { t.type = ty.dataset.type; save(S); rerenderMesa(mesa, r, t); return; }
+    if (act === 'save') {
+      if (t.type === 'rank') {
+        const missing = t.players.filter(id => !t.pos[id]);
+        if (missing.length) { $('.err', mesa).textContent = `Falta a colocação de ${missing.map(pname).join(', ')}.`; return; }
+      }
+      t.done = true; commit();
+      toast(`${t.game}: resultado lançado`);
+      return;
+    }
+    if (act === 'edit') { t.done = false; commit(); return; }
+    if (act === 'del') {
+      if (!confirm(`Apagar a mesa de ${t.game}? Os pontos dela saem da classificação.`)) return;
+      r.tables = r.tables.filter(x => x.id !== t.id); commit(); return;
+    }
+    return;
+  }
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (!r || !act) return;
+  if (act === 'add') { const f = $('.addform', round); f.hidden = !f.hidden; return; }
+  if (act === 'cancel-add') { $('.addform', round).hidden = true; return; }
+  if (act === 'del-round') {
+    if (!confirm(`Apagar a rodada ${r.n} inteira? Os pontos dela saem da classificação.`)) return;
+    S.rounds = S.rounds.filter(x => x.id !== r.id);
+    S.rounds.forEach((x, i) => { x.n = i + 1; });
+    commit();
+  }
+});
+function rerenderMesa(el, r, t) {
+  el.outerHTML = mesaHTML(r, t);
+}
+$('#rounds').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, r = S.rounds.find(x => x.id === f.dataset.rid);
+  const game = f.game.value;
+  const ids = $$('input:checked', f).map(i => i.value);
+  const g = CBG.game(game);
+  if (ids.length < 1) { $('.err', f).textContent = 'Marque quem jogou.'; return; }
+  r.tables.push({ id: uid(), game, type: g.type, players: ids, pos: {}, winners: [], done: false });
+  commit();
+});
+
+$('#new-round').onclick = () => {
+  S.rounds.push({ id: uid(), n: S.rounds.length + 1, cat: 'all', at: Date.now(), tables: [] });
+  commit();
+  const el = $(`#r${S.rounds.length}`);
+  $('.addform', el).hidden = false;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+};
+
+// telão
+$('#tv').onclick = () => {
+  document.body.classList.add('tv');
+  document.documentElement.requestFullscreen?.().catch(() => {});
+};
+const exitTv = () => { document.body.classList.remove('tv'); if (document.fullscreenElement) document.exitFullscreen?.(); };
+$('#tv-exit').onclick = exitTv;
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('tv'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('tv'); });
+
+// backup
+$('#exp').onclick = () => exportFile(S);
+$('#imp').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  importFile(f).then(s => { S = s; render(); toast('Backup importado'); }).catch(() => toast('Esse arquivo não é um backup válido'));
+  e.target.value = '';
+};
+$('#reset').onclick = () => {
+  if (!confirm('Zerar o campeonato? Todas as rodadas e resultados serão apagados deste aparelho. Os nomes dos jogadores continuam. Exporte um backup antes se quiser guardar.')) return;
+  const players = S.players;
+  S = blank(); S.players = players; commit();
+  toast('Campeonato zerado');
+};
+
+// outra aba deste aparelho (ex.: telão) atualiza sozinha
+addEventListener('storage', e => { if (e.key === window.STORE.KEY) { S = load(); render(); } });
+
+render();
+const h = location.hash.match(/^#r(\d+)$/);
+if (h) {
+  const el = document.getElementById('r' + h[1]);
+  if (el) setTimeout(() => { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); el.classList.add('flash'); }, 300);
+}
+})();
+</script>
+</body>
+</html>
