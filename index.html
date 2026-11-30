@@ -349,7 +349,7 @@ footer a { text-underline-offset: 3px; }
     </div>
   </div>
   <footer>
-    <span>Tempos aproximados de uma partida com jogadores que já conhecem as regras. Capas: <a href="https://boardgamegeek.com" rel="noopener">BoardGameGeek</a>.</span>
+    <span>Tempos aproximados de uma partida com jogadores que já conhecem as regras. Capas: <a href="https://boardgamegeek.com" rel="noopener">BoardGameGeek</a> e <a href="https://ludopedia.com.br" rel="noopener">Ludopedia</a>.</span>
     <span>Atualizado em 30/11/2026</span>
   </footer>
 </div>
@@ -360,13 +360,24 @@ footer a { text-underline-offset: 3px; }
 // JOGOS REMOVIDOS: coloque aqui o nome exato do jogo para marcá-lo
 // como "Removido". Ele continua no site, mas some do filtro "Em jogo".
 const REMOVIDOS = [
+  'Family Game',
 ];
 // ============================================================
 
 const OWN = { V: ['Victor', '--o-a'], A: ['Átila', '--o-b'], G: ['Gabi', '--o-c'] };
 const BGG = 'https://cf.geekdo-images.com/';
-// Capas (BoardGameGeek). Jogo sem capa mostra as iniciais.
+// Capas: caminhos "img/..." ficam neste repositório; os demais vêm do BoardGameGeek.
+// Jogo sem capa mostra as iniciais.
 const IMG = {
+  'Family Game': 'img/family-game.webp',
+  'Quem Foi?': 'img/quem-foi.webp',
+  'Pool Party Stars': 'img/pool-party-stars.webp',
+  'Baralho Pixar (Trunfo)': 'img/trunfo-pixar.webp',
+  'Dominó Colorido': 'img/domino-colorido.svg',
+  'Amigos de Merda': 'img/amigos-de-merda.webp',
+  'FDP: Foi de Propósito': 'img/fdp.webp',
+  'Academia': 'img/academia.webp',
+  'War II': 'img/war-ii.webp',
   'Exploding Kittens': 'N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png',
   'Coup': 'MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg',
   'The Mind': 'q_JGK291hrhnhiRB0667oA__itemrep/img/w6x_ahGLQVe2u6trDx0kO91OprM=/fit-in/246x300/filters:strip_icc()/pic3979766.png',
@@ -458,7 +469,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 const initials = n => n.replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 const removed = new Set(REMOVIDOS);
 const img = (n, cls = '') => IMG[n]
-  ? `<img src="${BGG}${IMG[n]}" alt="" loading="lazy" decoding="async" ${cls} onload="this.classList.add('ok')" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${initials(n)}'}))">`
+  ? `<img src="${IMG[n].startsWith('img/') ? '' : BGG}${IMG[n]}" alt="" loading="lazy" decoding="async" ${cls} onload="this.classList.add('ok')" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${initials(n)}'}))">`
   : `<span class="ini">${initials(n)}</span>`;
 
 // ---------- render ----------
