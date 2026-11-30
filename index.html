@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130205208">
+<link rel="stylesheet" href="style.css?v=20261130205925">
 <style>
 .hero { padding-top: clamp(32px, 8vw, 88px); }
 h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
@@ -91,17 +91,23 @@ body { overflow-x: clip; }
 .people { --pad: max(16px, calc(50vw - 520px + 16px)); list-style: none; margin: 16px calc(50% - 50vw) 0; padding: 4px var(--pad) 24px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; }
 .people::-webkit-scrollbar { display: none; }
 .people.drag { scroll-snap-type: none; cursor: grabbing; }
-.pcard { flex: 0 0 clamp(230px, 72vw, 280px); scroll-snap-align: start; border-radius: 22px; background: var(--shelf); overflow: hidden; display: flex; flex-direction: column; opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(min(var(--i), 5) * 70ms + 150ms); user-select: none; }
+.pcard { flex: 0 0 clamp(236px, 70vw, 268px); scroll-snap-align: start; position: relative; border-radius: 22px; padding: 3px; background: linear-gradient(160deg, var(--av), color-mix(in oklab, var(--av) 35%, var(--bg)) 55%, var(--av)); opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(min(var(--i), 5) * 70ms + 150ms); user-select: none; }
 .rv.in .pcard { opacity: 1; transform: none; }
-.pcard .ph { position: relative; aspect-ratio: 4 / 5; background: linear-gradient(150deg, var(--av), color-mix(in oklab, var(--av) 45%, #16161a)); display: grid; place-items: center; overflow: hidden; }
-.pcard .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; transition: transform .8s var(--ease); }
-.pcard:hover .ph img { transform: scale(1.04); }
-.pcard .ph .ini { font-family: var(--font-display); font-weight: 800; font-size: 7rem; line-height: 1; color: rgb(22 22 26 / .78); }
-.pcard .ph::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .72)); }
-.pcard .nm { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 14px; font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1; color: #fff; }
-.pcard .no { position: absolute; z-index: 1; top: 14px; left: 14px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #fff; background: rgb(0 0 0 / .35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 3px 9px; border-radius: 99px; }
-.pcard .bio { margin: 0; padding: 16px 18px 20px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
-.pcard.cta { background: transparent; border: 1.5px dashed var(--line-strong); justify-content: center; padding: 28px 24px; gap: 14px; }
+.pcard .in { height: 100%; border-radius: 19px; background: radial-gradient(120% 60% at 50% 0%, color-mix(in oklab, var(--av) 22%, var(--shelf)), var(--shelf) 70%); padding: 14px 18px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pcard .top { align-self: stretch; display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pcard .top b { color: var(--av); }
+.pcard .ph { width: 128px; height: 128px; margin-top: 10px; border-radius: 50%; padding: 4px; background: conic-gradient(from 200deg, var(--av), color-mix(in oklab, var(--av) 30%, #fff), var(--av)); box-shadow: 0 10px 28px -10px var(--av); flex-shrink: 0; }
+.pcard .ph > * { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; object-fit: cover; background: var(--bg); -webkit-user-drag: none; transition: transform .6s var(--ease); }
+.pcard:hover .ph > * { transform: scale(1.04) rotate(-2deg); }
+.pcard .ph .ini { font-family: var(--font-display); font-weight: 800; font-size: 3.4rem; color: var(--av); }
+.pcard .nm { margin-top: 14px; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; letter-spacing: -0.03em; line-height: 1; }
+.pcard .tt { margin-top: 4px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+.pcard .bio { align-self: stretch; list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; text-align: left; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.pcard .bio li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.pcard .bio li span:first-child { font-size: 16px; line-height: 1.25; }
+.pcard p.bio { display: block; }
+.pcard.cta { background: none; border: 2px dashed var(--line-strong); padding: 0; }
+.pcard.cta .in { background: none; justify-content: center; gap: 12px; padding: 28px 22px; }
 .pcard.cta .big { font-family: var(--font-display); font-weight: 800; font-size: 4.6rem; line-height: .9; letter-spacing: -0.04em; background: linear-gradient(100deg, var(--c1), var(--c3) 60%, var(--c2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .pcard.cta h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
 .pcard.cta p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
@@ -254,8 +260,8 @@ body { overflow-x: clip; }
   </footer>
 </div>
 
-<script src="data.js?v=20261130205208"></script>
-<script src="ficha.js?v=20261130205208"></script>
+<script src="data.js?v=20261130205925"></script>
+<script src="ficha.js?v=20261130205925"></script>
 <script>
 (() => {
 const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
@@ -279,17 +285,27 @@ document.getElementById('conf-note').innerHTML = left > 0
 const AV = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 const ini = n => esc(n[0].toUpperCase());
 const people = document.getElementById('people');
+// títulos da bio: 🏆 para primeiro lugar e campeões, 🥄 para último lugar, 🎖️ para o resto
+const medal = t => /^último|lanterna/i.test(t) ? '🥄' : /primeiro|1º|campe/i.test(t) ? '🏆' : '🎖️';
+const bio = n => {
+  const v = BIOS[n];
+  if (!v) return '';
+  if (!Array.isArray(v)) return `<p class="bio">${esc(v)}</p>`;
+  return `<ul class="bio">${v.map(t => `<li><span aria-hidden="true">${medal(t)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`;
+};
 people.innerHTML = [
-  ...conf.map((n, i) => `<li class="pcard" style="--i:${i};--av:${AV[i % 3]}">
-      <div class="ph">${FOTOS[n] ? `<img src="${esc(FOTOS[n])}" alt="Foto de ${esc(n)}" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${ini(n)}'}))">` : `<span class="ini">${ini(n)}</span>`}
-        <span class="no">#${i + 1}</span><span class="nm">${esc(n)}</span></div>
-      ${BIOS[n] ? `<p class="bio">${esc(BIOS[n])}</p>` : ''}
-    </li>`),
+  ...conf.map((n, i) => `<li class="pcard" style="--i:${i};--av:${AV[i % 3]}"><div class="in">
+      <div class="top"><span>Jogador <b>#${i + 1}</b></span><span>Ed. 1</span></div>
+      <div class="ph">${FOTOS[n] ? `<img src="${esc(FOTOS[n])}" alt="Foto de ${esc(n)}" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${ini(n)}'}))">` : `<span class="ini">${ini(n)}</span>`}</div>
+      <div class="nm">${esc(n)}</div>
+      <div class="tt">Confirmado</div>
+      ${bio(n)}
+    </div></li>`),
   left > 0
-    ? `<li class="pcard cta" style="--i:${conf.length}"><span class="big">+${left}</span><h3>Garanta sua vaga</h3>
+    ? `<li class="pcard cta" style="--i:${conf.length}"><div class="in"><span class="big">+${left}</span><h3>Garanta sua vaga</h3>
         <p>${left === 1 ? 'Sobrou <b>1 lugar</b>' : `Sobraram <b>${left} lugares</b>`} na mesa. Fale com ${esc(EVENTO.organizacao.replace(/, ([^,]*)$/, ' ou $1'))} e entre na disputa.</p>
-        <p><b>${esc(EVENTO.data)}</b> · ${esc(EVENTO.horario)}</p></li>`
-    : `<li class="pcard cta" style="--i:${conf.length}"><span class="big">12/12</span><h3>Mesa cheia!</h3><p>Todas as vagas foram preenchidas. Até lá!</p></li>`,
+        <p><b>${esc(EVENTO.data)}</b> · ${esc(EVENTO.horario)}</p></div></li>`
+    : `<li class="pcard cta" style="--i:${conf.length}"><div class="in"><span class="big">12/12</span><h3>Mesa cheia!</h3><p>Todas as vagas foram preenchidas. Até lá!</p></div></li>`,
 ].join('');
 
 // navegação: setas no computador, arrastar com o mouse, deslizar no celular

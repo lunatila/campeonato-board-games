@@ -24,10 +24,17 @@ const CONFIRMADOS = [
   'Fotra',
 ];
 
-// BIOS dos confirmados: uma frase curta que aparece no card. São exemplos, troquem à vontade.
+// BIOS dos confirmados: uma frase, ou uma lista de títulos entre colchetes.
+// As que não foram enviadas pela turma são exemplos, troquem à vontade.
 const BIOS = {
-  'Átila': 'Anfitrião, dono da casa e de metade dos jogos. Jura que vai explicar as regras "rapidinho".',
-  'Jessica': 'Sorri na hora de jogar um +4. Ninguém sabe se é blefe ou se ela só é gente boa.',
+  'Átila': [
+    'Primeiro lugar no campeonato de quem come mais cu de curioso',
+    'Último lugar no campeonato de preguiça (não compareceu)',
+  ],
+  'Jessica': [
+    'Pentacampeã no campeonato de roubalheira',
+    'Campeã mundial de cagar em restaurantes por 10 anos seguidos',
+  ],
   'Victor': 'Leu o manual três vezes e mesmo assim vai perguntar "mas pode fazer isso?".',
   'Juliana': 'Diz que nunca jogou, ganha a primeira partida e ainda pede revanche.',
   'Lyon': 'Especialista em alianças que duram exatamente uma rodada.',
@@ -35,10 +42,10 @@ const BIOS = {
   'Fotra': 'Veio pelo lanche, vai ficar pelo título.',
 };
 
-// FOTOS dos confirmados (retrato 4:5, uns 512×640, em img/pessoas/). Quem não tem foto aparece com a inicial.
+// FOTOS dos confirmados (em img/pessoas/; aparecem num círculo, então centralize o rosto). Quem não tem foto aparece com a inicial.
 const FOTOS = {
   'Átila': 'img/pessoas/atila.webp?v=2',
-  'Jessica': 'img/pessoas/jessica.webp',
+  'Jessica': 'img/pessoas/jessica.webp?v=3',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
