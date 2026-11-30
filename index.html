@@ -36,7 +36,7 @@ h1 .w.accent > span { color: var(--c3); background: linear-gradient(100deg, var(
 .lane { display: flex; gap: 14px; width: max-content; animation: slide var(--dur, 60s) linear infinite; }
 .lane.rev { animation-direction: reverse; }
 @keyframes slide { to { transform: translateX(-50%); } }
-.tile { width: clamp(104px, 14vw, 148px); aspect-ratio: 1; border-radius: 14px; background: var(--shelf); display: grid; place-items: center; padding: 10px; flex-shrink: 0; text-decoration: none; transition: transform .4s var(--ease); }
+.tile { cursor: pointer; width: clamp(104px, 14vw, 148px); aspect-ratio: 1; border-radius: 14px; background: var(--shelf); display: grid; place-items: center; padding: 10px; flex-shrink: 0; text-decoration: none; transition: transform .4s var(--ease); }
 .tile:hover { transform: translateY(-4px) rotate(-1.5deg); }
 .tile img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 3px; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .16)); opacity: 0; transition: opacity .5s; }
 .tile img.ok { opacity: 1; }
@@ -56,11 +56,13 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
 /* pontuação */
 .scoring { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
 @media (max-width: 1000px) and (min-width: 721px) { .scoring { grid-template-columns: 1fr 1fr; } }
+.scoring > div { display: flex; flex-direction: column; }
 .scoring h3 { font-size: 1.25rem; font-weight: 700; }
 .scoring p { color: var(--muted); margin: 8px 0 0; font-size: 14.5px; max-width: 44ch; }
-.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; margin-top: 22px; }
-.bars .b { flex: 1; max-width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
-.bars .b i { display: block; width: 100%; border-radius: 8px 8px 3px 3px; background: var(--k, var(--fg)); height: var(--h); transform-origin: bottom; transform: scaleY(0); transition: transform .9s var(--ease); transition-delay: calc(var(--j) * 90ms); }
+.bars { display: flex; align-items: flex-end; gap: 10px; margin-top: auto; padding-top: 22px; }
+.bars .b { flex: 1; max-width: 64px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bars .b .col { width: 100%; height: 140px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+.bars .b i { display: block; width: 100%; border-radius: 8px 8px 3px 3px; background: var(--k, var(--fg)); height: calc(var(--v) / 6 * 112px); min-height: 4px; transform-origin: bottom; transform: scaleY(0); transition: transform .9s var(--ease); transition-delay: calc(var(--j) * 90ms); }
 .rv.in .bars .b i { transform: none; }
 .bars .b b { font-family: var(--font-display); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 .bars .b span { font-size: 12px; color: var(--muted); }
@@ -131,7 +133,7 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
   </dl>
 </section>
 
-<div class="marquee fade-up" style="--d:1.05s" aria-hidden="true" id="marquee"></div>
+<div class="marquee fade-up" style="--d:1.05s" id="marquee" aria-hidden="true"></div>
 
 <div class="wrap">
   <section class="block rv" id="como-funciona">
@@ -140,7 +142,7 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
     <ol class="steps">
       <li><h3>Sorteio</h3><p>A cada rodada os jogadores são sorteados em mesas (3 mesas de 4, 2 de 6, o que fizer sentido) e cada mesa recebe um jogo diferente.</p></li>
       <li><h3>Partida</h3><p>Cada mesa joga o seu jogo. As rodadas alternam entre partidas rápidas, médias e longas.</p></li>
-      <li><h3>Pontos</h3><p>No fim da partida, a colocação de cada um vira ponto. Mesas maiores valem mais pontos.</p></li>
+      <li><h3>Pontos</h3><p>No fim da partida, a colocação de cada um vira ponto. Mesas maiores e com jogos mais longos irão pontuar mais.</p></li>
       <li><h3>Campeão</h3><p>Pontos corridos: quem somar mais ao fim do dia é o campeão da primeira edição.</p></li>
     </ol>
   </section>
@@ -153,32 +155,32 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
         <h3>Jogos de colocação</h3>
         <p>O 1º lugar leva o número de jogadores da mesa, o 2º um a menos, e assim até o último, que leva 1 ponto. Exemplo numa mesa de 4:</p>
         <div class="bars k2">
-          <div class="b" style="--h:100%;--j:0"><b>4</b><i></i><span>1º</span></div>
-          <div class="b" style="--h:75%;--j:1"><b>3</b><i></i><span>2º</span></div>
-          <div class="b" style="--h:50%;--j:2"><b>2</b><i></i><span>3º</span></div>
-          <div class="b" style="--h:25%;--j:3"><b>1</b><i></i><span>4º</span></div>
+          <div class="b" style="--v:4;--j:0"><div class="col"><b>4</b><i></i></div><span>1º</span></div>
+          <div class="b" style="--v:3;--j:1"><div class="col"><b>3</b><i></i></div><span>2º</span></div>
+          <div class="b" style="--v:2;--j:2"><div class="col"><b>2</b><i></i></div><span>3º</span></div>
+          <div class="b" style="--v:1;--j:3"><div class="col"><b>1</b><i></i></div><span>4º</span></div>
         </div>
       </div>
       <div>
         <h3>Jogos de ganhar ou perder</h3>
         <p>Times e duelos: quem vence leva o número de jogadores da mesa e quem perde não pontua. Exemplo de Codenames com 6 jogadores:</p>
         <div class="bars k3">
-          <div class="b" style="--h:100%;--j:0"><b>6</b><i></i><span>time A</span></div>
-          <div class="b" style="--h:100%;--j:1"><b>6</b><i></i><span>time A</span></div>
-          <div class="b" style="--h:100%;--j:2"><b>6</b><i></i><span>time A</span></div>
-          <div class="b zero" style="--h:4%;--j:3"><b>0</b><i></i><span>time B</span></div>
-          <div class="b zero" style="--h:4%;--j:4"><b>0</b><i></i><span>time B</span></div>
-          <div class="b zero" style="--h:4%;--j:5"><b>0</b><i></i><span>time B</span></div>
+          <div class="b" style="--v:6;--j:0"><div class="col"><b>6</b><i></i></div><span>time A</span></div>
+          <div class="b" style="--v:6;--j:1"><div class="col"><b>6</b><i></i></div><span>time A</span></div>
+          <div class="b" style="--v:6;--j:2"><div class="col"><b>6</b><i></i></div><span>time A</span></div>
+          <div class="b zero" style="--v:0;--j:3"><div class="col"><b>0</b><i></i></div><span>time B</span></div>
+          <div class="b zero" style="--v:0;--j:4"><div class="col"><b>0</b><i></i></div><span>time B</span></div>
+          <div class="b zero" style="--v:0;--j:5"><div class="col"><b>0</b><i></i></div><span>time B</span></div>
         </div>
       </div>
       <div>
         <h3>Jogos cooperativos</h3>
         <p>The Mind, ITO e Pandemic: a mesa vence ou perde junta. Na vitória, cada um leva os pontos do meio da tabela; na derrota, ninguém pontua. Exemplo de Pandemic com 4 jogadores que venceram:</p>
         <div class="bars k1">
-          <div class="b" style="--h:75%;--j:0"><b>3</b><i></i><span>todos</span></div>
-          <div class="b" style="--h:75%;--j:1"><b>3</b><i></i><span>todos</span></div>
-          <div class="b" style="--h:75%;--j:2"><b>3</b><i></i><span>todos</span></div>
-          <div class="b" style="--h:75%;--j:3"><b>3</b><i></i><span>todos</span></div>
+          <div class="b" style="--v:3;--j:0"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
+          <div class="b" style="--v:3;--j:1"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
+          <div class="b" style="--v:3;--j:2"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
+          <div class="b" style="--v:3;--j:3"><div class="col"><b>3</b><i></i></div><span>todos</span></div>
         </div>
       </div>
     </div>
@@ -207,6 +209,7 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
 </div>
 
 <script src="data.js"></script>
+<script src="ficha.js"></script>
 <script>
 (() => {
 const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
@@ -219,12 +222,13 @@ document.querySelectorAll('[data-ev]').forEach(el => {
 });
 document.getElementById('n-games').textContent = active.length;
 
-// esteira de capas: duas faixas em sentidos opostos
+// esteira de capas: duas faixas em sentidos opostos, cada uma com todos os jogos.
+// Clicar numa capa abre a ficha do jogo.
 const half = Math.ceil(active.length / 2);
-const lanes = [active.slice(0, half), active.slice(half)];
+const lanes = [active, [...active.slice(half), ...active.slice(0, half)].reverse()];
 document.getElementById('marquee').innerHTML = lanes.map((list, i) => {
-  const tiles = list.map(g => `<a class="tile ${g.k}" href="jogos.html#${g.cat}" tabindex="-1" title="${esc(g.name)}">${cover(g)}</a>`).join('');
-  return `<div class="lane${i ? ' rev' : ''}" style="--dur:${70 + i * 12}s">${tiles}${tiles}</div>`;
+  const tiles = list.map(g => `<div class="tile ${g.k}" data-ficha="${esc(g.name)}" title="${esc(g.name)}">${cover(g).replace(' loading="lazy"', '')}</div>`).join('');
+  return `<div class="lane${i ? ' rev' : ''}" style="--dur:${140 + i * 20}s">${tiles}${tiles}</div>`;
 }).join('');
 
 document.getElementById('cats').innerHTML = CATS.map(c => {

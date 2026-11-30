@@ -13,7 +13,7 @@ const EVENTO = {
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
-// do filtro "Em jogo" e não entra no sorteio.
+// marcado como removido e não entra no sorteio.
 const REMOVIDOS = [
   'Family Game',
   'Dominó Colorido',
@@ -22,7 +22,7 @@ const REMOVIDOS = [
 // JOGOS DE GANHAR OU PERDER (times, duelos e quem chega primeiro).
 // Quem vence leva o número de jogadores da mesa; os demais, 0.
 const GANHAR_OU_PERDER = [
-  'UNO', 'Skull', 'Bang!', 'Sintonia', 'Codenames',
+  'UNO No Mercy', 'Skull', 'Bang!', 'Sintonia', 'Codenames',
   'Rick and Morty: Total Rickall', 'Scotland Yard', 'Combate',
   'Family Game', 'War', 'War II',
 ];
@@ -41,7 +41,7 @@ const DESC = {
   'Quem Foi?': 'Jogo de cartas de memória e blefe em que cada um tenta descobrir e esconder quem fez o quê.',
   'Pool Party Stars': 'Jogo de cartas com dedução e muita interação, ambientado numa festa na piscina.',
   'The Mind': 'Cooperativo e sem conversa: todos jogam suas cartas na mesa em ordem crescente, só no feeling do tempo. A mesa vence se passar por todos os níveis.',
-  'UNO': 'Descarte cartas da mesma cor ou número, use as cartas de ação contra os outros e não esqueça de gritar UNO. Vence quem esvaziar a mão primeiro.',
+  'UNO No Mercy': 'O UNO mais cruel: cartas de +6 e +10, compras que se acumulam, troca de mãos e cartas que eliminam. Quem juntar 25 cartas na mão está fora. Vence quem esvaziar a mão primeiro ou sobrar por último.',
   'Zombie Dice: Horde Edition': 'Você é um zumbi: role os dados, guarde cérebros e pare antes de levar três tiros. Quem chegar a 13 cérebros vence.',
   'Set': 'Doze cartas na mesa e todos procurando ao mesmo tempo trincas em que cada característica é toda igual ou toda diferente. Quem juntar mais trincas vence.',
   'Baralho Pixar (Trunfo)': 'Super Trunfo com personagens da Pixar: escolha um atributo da sua carta e quem tiver o maior valor leva as cartas da rodada. Vence quem ficar com o baralho todo.',
@@ -84,7 +84,7 @@ const MANUAL = {
   'Quem Foi?': 'https://ludoteca.spleituras.org.br/arquivos/jogos-18-regras-quem-foi.pdf',
   'Pool Party Stars': 'https://ludopedia.com.br/jogo/pool-party-stars/anexos/306500',
   'The Mind': 'https://ludoteca.spleituras.org.br/arquivos/jogos-32-regras-the-mind.pdf',
-  'UNO': 'https://ludoteca.spleituras.org.br/arquivos/jogos-22-regras-uno.pdf',
+  'UNO No Mercy': 'https://ludopedia.com.br/jogo/uno-show-em-no-mercy/anexos/309682',
   'Zombie Dice: Horde Edition': 'https://www.sjgames.com/dice/zombiedice/img/ZDRules_English.pdf',
   'Set': 'https://ludoteca.spleituras.org.br/arquivos/jogos-181-regras-set.pdf',
   'Baralho Pixar (Trunfo)': 'https://ludopedia.com.br/jogo/super-trunfo-disney-pixar/anexos/12676',
@@ -133,10 +133,10 @@ const IMG = {
   'Codenames': 'img/codigo-secreto.webp',
   'Banco Imobiliário': 'img/banco-imobiliario.webp',
   'Agricola': 'img/agricola-15.webp',
+  'UNO No Mercy': 'img/uno-no-mercy.webp',
   'War II': 'img/war-ii.webp',
   'Exploding Kittens': 'N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png',
   'The Mind': 'q_JGK291hrhnhiRB0667oA__itemrep/img/w6x_ahGLQVe2u6trDx0kO91OprM=/fit-in/246x300/filters:strip_icc()/pic3979766.png',
-  'UNO': '-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg',
   'Zombie Dice: Horde Edition': 'iPy584JMAJYrupqRdQp8gA__itemrep/img/-eoNaJ0RxYQ0vxngXn-HnMU_PY4=/fit-in/246x300/filters:strip_icc()/pic4991962.jpg',
   'Set': 'uEtWO_Ag8OxbG6NkSZbH6A__itemrep/img/Q-d3FEGSmReugCuzy-IzK_KSgNI=/fit-in/246x300/filters:strip_icc()/pic7627182.png',
   'Dixit': 'J0PlHArkZDJ57H-brXW2Fw__itemrep/img/tsmN3sAHJ6trDaWNbq08BZXtq7g=/fit-in/246x300/filters:strip_icc()/pic6738336.jpg',
@@ -169,7 +169,7 @@ const CATS = [
       ['Quem Foi?', '', 'A', 3, 6, '~15 min', 'Cartas, memória e blefe'],
       ['Pool Party Stars', '', 'A', 3, 6, '~15–20 min', 'Cartas, dedução e interação'],
       ['The Mind', '', 'V', 2, 4, '~20 min', 'Cooperativo: pontuar pelo nível alcançado'],
-      ['UNO', "+ Show 'em No Mercy, Liar's UNO, Flip!, Teams e DOS", 'V', 2, 10, '~15–20 min', 'Uma mão por partida. Escolher a versão oficial'],
+      ['UNO No Mercy', "Show 'Em No Mercy", 'V', 2, 6, '~15–20 min', 'Uma mão por partida'],
       ['Zombie Dice: Horde Edition', '', 'V', 2, 99, '~15 min', 'Dados, regras em 1 minuto'],
       ['Set', '', 'A', 1, 99, '~20 min', 'Velocidade e percepção'],
       ['Baralho Pixar (Trunfo)', '', 'V', 2, 8, '~15 min', 'Bom para mata-mata rápido'],
@@ -186,22 +186,22 @@ const CATS = [
       ['ITO', '', 'G', 2, 10, '~30 min', 'Cooperativo, aguenta grupo grande'],
       ['Perfil Express', 'Música / Ciência', 'V', 2, 6, '~30 min', 'Perguntas e dicas'],
       ['Bang!', '', 'G', 4, 7, '~30–40 min', 'Papéis secretos, melhor com 5+'],
-      ['Sintonia', '', 'G', 2, 12, '~30–45 min', 'Em dois times, ideal com 6+. Jogar até 10 pontos'],
       ['Codenames', 'Código Secreto (edição brasileira)', 'A', 4, 8, '~15–30 min', 'Em times, ótimo para formato de duplas'],
       ['Ticket to Ride: New York', '', 'A', 2, 4, '~15–30 min', 'Estratégia leve'],
       ['Rick and Morty: Total Rickall', '', 'G', 2, 5, '~20–30 min', 'Cartas, cooperativo com traição: achar as memórias falsas'],
       ['7 Wonders', '', 'A', 3, 7, '~30–45 min', 'Aguenta mesa grande no mesmo tempo'],
       ['Azul', '', 'A', 2, 4, '~30–45 min', 'Pontuação clara, fácil de arbitrar'],
       ['Pandemic', '', 'G', 2, 4, '~45 min', 'Cooperativo: pontuar por vitória ou tempo'],
-      ['Scotland Yard', '', 'V', 2, 6, '~45 min', 'Um contra todos: pensar em como pontuar'],
-      ['Combate', '', 'VG', 2, 2, '~30–45 min', 'Dois duelos ao mesmo tempo', 1],
       ['Family Game', 'Xadrez, damas, gamão e outros', 'V', 2, 2, '~20–45 min', 'Duelos. Usar relógio no xadrez para caber no tempo'],
     ] },
   { id: 'maratona', k: 'k3', name: 'Maratona', time: '1 h ou mais',
     desc: 'Uma partida por mesa, de preferência começando cedo. Vale combinar antes um limite de tempo e um critério de desempate.',
     games: [
+      ['Sintonia', '', 'G', 2, 12, '~30–45 min', 'Em dois times, ideal com 6+. Jogar até 10 pontos'],
+      ['Scotland Yard', '', 'V', 2, 6, '~45 min', 'Um contra todos: pensar em como pontuar'],
+      ['Combate', '', 'VG', 2, 2, '~30–45 min', 'Dois duelos ao mesmo tempo', 1],
       ['Heat: Pedal to the Metal', '', 'G', 1, 6, '~1–1h30', 'Corrida. Com mesa cheia passa de 1 h. Ranking pela chegada'],
-      ['Academia', '', 'G', 3, 99, '~1 h', 'Blefe com definições. <span class="flag">Confirmar</span> jogadores e duração'],
+      ['Academia', '', 'G', 2, 12, '~1 h', 'Blefe com definições'],
       ['Jogo da Vida', '', 'V', 2, 6, '~60 min', 'Bastante sorte'],
       ['Munchkin', '+ 2 expansões', 'AG', 3, 6, '~1–2 h', 'Pode passar de 2 h com mesa cheia', 1],
       ['Poker', 'Baralho + Fichas de Poker', 'AV', 2, 10, '~1–2 h', 'Duração depende dos blinds'],

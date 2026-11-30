@@ -36,18 +36,7 @@
 .tabs a .c { font-variant-numeric: tabular-nums; color: var(--k); font-weight: 600; margin-left: 5px; }
 .tabs a:focus-visible { outline: 2px solid var(--k); outline-offset: 1px; }
 .tabs .ind { position: absolute; z-index: 0; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: var(--soft, transparent); transition: transform .5s var(--ease), width .5s var(--ease), background-color .5s; }
-.stepper { display: flex; align-items: center; gap: 2px; font-size: 13px; flex-shrink: 0; }
-.stepper button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; display: grid; place-items: center; transition: border-color .2s; }
-.stepper button:hover:not(:disabled) { border-color: var(--fg); }
-.stepper button:disabled { opacity: .35; cursor: default; }
-.stepper output { min-width: 104px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
-.stepper output b { font-family: var(--font-display); font-size: 17px; display: inline-block; }
-.stepper output b.bump { animation: bump .35s var(--ease); }
-@keyframes bump { 0% { transform: translateY(-6px); opacity: 0 } 100% { transform: none; opacity: 1 } }
 
-.toolbar { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-top: 22px; }
-.toolbar .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
-.toolbar .grp > span { margin-right: 4px; }
 
 .panel { padding-top: 40px; }
 .cat-head h2 { font-size: clamp(2.4rem, 8vw, 4.4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: var(--k); }
@@ -86,54 +75,12 @@
 .card.rm h3, .card.rm .cm { color: var(--muted); }
 .card.rm h3 { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--faint); }
 
-.cols, .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 80px 110px; gap: 18px; align-items: start; }
-.cols { margin-top: 24px; padding: 12px 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); font-weight: 600; border-bottom: 1px solid var(--line); }
-ul.list { list-style: none; margin: 0; padding: 0; }
-.row { position: relative; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.row::before { content: ""; position: absolute; left: -14px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--k); transform: scaleY(0); transition: transform .35s var(--ease); }
-.row:hover::before { transform: scaleY(1); }
-.thumb { width: 44px; height: 44px; border-radius: 8px; background: var(--shelf); display: grid; place-items: center; overflow: hidden; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb .ini { font-size: 15px; }
-.row .name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.2; transition: transform .35s var(--ease); }
-.row:hover .name { transform: translateX(4px); }
-.row .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.row .ty { padding-top: 3px; font-size: 13.5px; color: var(--muted); }
-.row:focus-visible { outline: 2px solid var(--k); outline-offset: 2px; border-radius: 6px; }
-.row .pl, .row .du { padding-top: 2px; font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
-.row .pl .lbl { display: none; }
-.row .rm-tag { display: none; margin-left: 8px; vertical-align: 3px; }
-.row.rm .rm-tag { display: inline-block; }
-.row.rm .thumb { filter: grayscale(1); opacity: .5; }
-.row.rm .name { color: var(--muted); }
 
-.panel[data-view="grid"] .listv, .panel[data-view="list"] .grid { display: none; }
-[data-g].off { display: none; }
-.empty { display: none; padding: 40px 0; color: var(--muted); }
-.empty button { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--k); font-weight: 600; }
-.panel.none .empty { display: block; animation: fadeUp .5s var(--ease); }
-.panel.none .cols { display: none; }
 
-.notes { margin-top: clamp(64px, 10vw, 112px); padding-top: 28px; border-top: 1px solid var(--line-strong); max-width: 680px; }
-.notes h3 { font-size: 12px; font-family: var(--font-body); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
-.notes ul { margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 14px; }
-.notes li { counter-increment: n; display: grid; grid-template-columns: 2.2ch 1fr; gap: 10px; }
-.notes li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-display); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 720px) {
-  .cols { display: none; }
-  .row { grid-template-columns: 44px 1fr auto; grid-template-areas: "t g g" "t o o" "t p d"; gap: 6px 14px; padding: 16px 0; }
-  .row .thumb { grid-area: t; }
-  .row .g { grid-area: g; }
-  .row .ty { grid-area: o; padding: 0; }
-  .row .pl { grid-area: p; padding: 0; color: var(--muted); font-size: 13.5px; }
-  .row .pl .lbl { display: inline; }
-  .row .du { grid-area: d; padding: 0; justify-self: end; font-size: 13.5px; }
-  .row::before { left: -10px; }
   .index a { grid-template-columns: 1fr auto 16px; gap: 12px; }
   .index .tm { display: none; }
-  .stepper output { min-width: 70px; }
-  .stepper output .full { display: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
   .cover { padding: 10px; border-radius: 12px; }
   .card h3 { font-size: 1rem; }
@@ -163,38 +110,12 @@ ul.list { list-style: none; margin: 0; padding: 0; }
 <div class="bar" id="bar">
   <div class="wrap">
     <nav class="tabs" id="tabs" role="tablist" aria-label="Categorias"><span class="ind" aria-hidden="true"></span></nav>
-    <div class="stepper" role="group" aria-label="Filtrar por número de jogadores">
-      <button id="pm" aria-label="Menos jogadores">−</button>
-      <output id="pv" aria-live="polite"><b>Todos</b></output>
-      <button id="pp" aria-label="Mais jogadores">+</button>
-    </div>
   </div>
 </div>
 
 <div class="wrap">
-  <div class="toolbar">
-    <div class="grp">
-      <div class="seg" role="group" aria-label="Visualização">
-        <button data-view="grid" aria-pressed="true">Capas</button>
-        <button data-view="list" aria-pressed="false">Lista</button>
-      </div>
-      <div class="seg" role="group" aria-label="Situação do jogo">
-        <button data-status="ativos" aria-pressed="true">Em jogo</button>
-        <button data-status="removidos" aria-pressed="false">Removidos<span class="n" id="rm-n"></span></button>
-        <button data-status="todos" aria-pressed="false">Todos</button>
-      </div>
-    </div>
-  </div>
   <main id="panels"></main>
 
-  <div class="notes rv">
-    <h3>Pendências</h3>
-    <ul>
-      <li><span>Escolher qual versão de UNO vale para o torneio.</span></li>
-      <li><span>Confirmar jogadores e duração de <b>Academia</b>.</span></li>
-      <li><span>Jogos que ficam entre 45 min e 1 h foram para a categoria da duração típica. Os casos de fronteira são Scotland Yard, Combate, Sintonia (Mesa Principal) e Heat, Academia (Maratona).</span></li>
-    </ul>
-  </div>
 
   <footer class="foot">
     <span>Tempos aproximados de uma partida com jogadores que já conhecem as regras. Capas: <a href="https://boardgamegeek.com" rel="noopener">BoardGameGeek</a> e <a href="https://ludopedia.com.br" rel="noopener">Ludopedia</a>.</span>
@@ -206,13 +127,13 @@ ul.list { list-style: none; margin: 0; padding: 0; }
 <script src="ficha.js"></script>
 <script>
 (() => {
-const { CATS, GAMES, removed, players, esc, cover, TYPE_LABEL } = window.CBG;
+const { CATS, GAMES, players, esc, cover } = window.CBG;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const index = $('#index'), tabs = $('#tabs'), panels = $('#panels');
-const attrs = g => `data-g data-pa="${g.pmin}" data-pb="${g.pmax}" data-name="${esc(g.name)}" data-ficha="${esc(g.name)}" tabindex="0" role="button" aria-label="${esc(g.name)}: ver resumo e manual"${g.removed ? ' data-rm' : ''}`;
+const attrs = g => `data-g data-ficha="${esc(g.name)}" tabindex="0" role="button" aria-label="${esc(g.name)}: ver resumo e manual"`;
 
 CATS.forEach(c => {
   const games = GAMES.filter(g => g.cat === c.id);
@@ -228,16 +149,9 @@ CATS.forEach(c => {
       <div class="more">Resumo e manual →</div>
     </li>`).join('');
 
-  const rows = games.map(g => `<li class="row${g.removed ? ' rm' : ''}" ${attrs(g)}>
-      <div class="thumb">${cover(g)}</div>
-      <div class="g"><div class="name">${g.name}<span class="tag rm-tag">Removido</span></div>${g.sub ? `<div class="sub">${g.sub}</div>` : ''}</div>
-      <div class="ty">${TYPE_LABEL[g.type]}</div>
-      <div class="pl">${players(g.pmin, g.pmax)}<span class="lbl"> jogadores</span></div>
-      <div class="du">${g.dur}</div>
-    </li>`).join('');
 
   panels.insertAdjacentHTML('beforeend', `
-    <section class="panel ${c.k}" id="p-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}" data-view="grid" hidden>
+    <section class="panel ${c.k}" id="p-${c.id}" role="tabpanel" aria-labelledby="tab-${c.id}" hidden>
       <div class="cat-head">
         <h2>${c.name}</h2>
         <div class="meta"><span>${c.time}</span><b data-ct="${c.id}"></b></div>
@@ -245,51 +159,18 @@ CATS.forEach(c => {
       </div>
       <div class="rule"></div>
       <ul class="grid">${cards}</ul>
-      <div class="listv">
-        <div class="cols" aria-hidden="true"><span></span><span>Jogo</span><span>Pontuação</span><span>Jogadores</span><span>Duração</span></div>
-        <ul class="list">${rows}</ul>
-      </div>
-      <div class="empty">Nenhum jogo desta categoria com esses filtros. <button type="button" data-reset>Limpar filtros</button></div>
     </section>`);
 });
 
-const state = { tab: CATS[0].id, view: 'grid', status: 'ativos', n: 0 };
-const pv = $('#pv'), pm = $('#pm'), pp = $('#pp');
-const passes = el => {
-  const isRm = el.hasAttribute('data-rm');
-  if (state.status === 'ativos' && isRm) return false;
-  if (state.status === 'removidos' && !isRm) return false;
-  return !(state.n && !(+el.dataset.pa <= state.n && state.n <= +el.dataset.pb));
-};
+const state = { tab: CATS[0].id };
 const replay = p => { p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); };
 
-function apply(animate = true) {
-  CATS.forEach(c => {
-    const p = $(`#p-${c.id}`);
-    p.dataset.view = state.view;
-    let shown = 0;
-    ['.card', '.row'].forEach(sel => {
-      let i = 0;
-      $$(sel, p).forEach(el => {
-        const ok = passes(el);
-        el.classList.toggle('off', !ok);
-        if (ok) el.style.setProperty('--i', i++);
-      });
-      if (sel === '.card') shown = i;
-    });
-    p.classList.toggle('none', !shown);
-    $$(`[data-ct="${c.id}"]`).forEach(el => {
-      el.textContent = el.closest('.tabs') ? shown : `${shown} ${shown === 1 ? 'jogo' : 'jogos'}`;
-    });
-  });
-  $('#rm-n').textContent = removed.size || '';
-  pv.innerHTML = state.n ? `<b class="bump">${state.n}</b> <span class="full">jogador${state.n > 1 ? 'es' : ''}</span>` : '<b class="bump">Todos</b>';
-  pm.disabled = state.n === 0;
-  pp.disabled = state.n === 12;
-  $$('.toolbar [data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
-  $$('[data-status]').forEach(b => b.setAttribute('aria-pressed', b.dataset.status === state.status));
-  if (animate) replay($(`#p-${state.tab}`));
-}
+// contagem por categoria: só os jogos que estão em jogo
+CATS.forEach(c => {
+  const n = GAMES.filter(g => g.cat === c.id && !g.removed).length;
+  $$(`[data-ct="${c.id}"]`).forEach(el => { el.textContent = el.closest('.tabs') ? n : `${n} ${n === 1 ? 'jogo' : 'jogos'}`; });
+  $$(`#p-${c.id} .card`).forEach((el, i) => el.style.setProperty('--i', i));
+});
 
 const ind = $('.ind', tabs), bar = $('#bar');
 function moveInd() {
@@ -316,11 +197,7 @@ function select(id, { scroll = false, push = true } = {}) {
 }
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
-  if (go) { e.preventDefault(); select(go.dataset.go, { scroll: true }); return; }
-  if (e.target.closest('[data-reset]')) {
-    Object.assign(state, { n: 0, status: 'ativos' });
-    apply();
-  }
+  if (go) { e.preventDefault(); select(go.dataset.go, { scroll: true }); }
 });
 tabs.addEventListener('keydown', e => {
   if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
@@ -332,12 +209,6 @@ addEventListener('hashchange', () => select(location.hash.slice(1), { push: fals
 addEventListener('resize', moveInd);
 addEventListener('scroll', () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= 0 && scrollY > 10), { passive: true });
 
-pm.onclick = () => { state.n = Math.max(0, state.n - 1); apply(); };
-pp.onclick = () => { state.n = Math.min(12, state.n + 1); apply(); };
-$$('.toolbar [data-view]').forEach(b => b.onclick = () => { state.view = b.dataset.view; apply(); });
-$$('[data-status]').forEach(b => b.onclick = () => { state.status = b.dataset.status; apply(); });
-
-apply(false);
 select(location.hash.slice(1) || CATS[0].id, { push: false });
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
