@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130211048">
+<link rel="stylesheet" href="style.css?v=20261130211201">
 <style>
 .hero { padding-top: clamp(32px, 8vw, 88px); }
 h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
@@ -203,7 +203,7 @@ body { overflow-x: clip; }
       <button type="button" id="dk-prev" aria-label="Anterior">←</button>
       <span class="ct" id="dk-ct" aria-live="polite"></span>
       <button type="button" id="dk-next" aria-label="Próximo">→</button>
-      <span class="hint">Arraste o card para o lado para ver o próximo</span>
+      <span class="hint">Toque ou arraste o card para ver o próximo</span>
     </div>
   </section>
 
@@ -273,8 +273,8 @@ body { overflow-x: clip; }
   </footer>
 </div>
 
-<script src="data.js?v=20261130211048"></script>
-<script src="ficha.js?v=20261130211048"></script>
+<script src="data.js?v=20261130211201"></script>
+<script src="ficha.js?v=20261130211201"></script>
 <script>
 (() => {
 const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
@@ -374,7 +374,8 @@ deck.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); next(-1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
 });
-// arrastar com o dedo ou o mouse: passou de ~25% da largura (ou foi rápido), vai para o próximo
+// arrastar com o dedo ou o mouse: passou de ~25% da largura (ou foi rápido), vai para o próximo.
+// Um clique ou toque simples no card também avança.
 let drag = null;
 deck.addEventListener('pointerdown', e => {
   const c = e.target.closest('.dcard.top');
@@ -395,14 +396,16 @@ deck.addEventListener('pointermove', e => {
 const endDrag = () => {
   if (!drag) return;
   const { c, dx, t, on } = drag; drag = null;
-  if (!on) return;
+  if (!on) { next(-1); return; } // clique ou toque sem arrastar: passa para o próximo
   c.classList.remove('drag');
   const fast = Math.abs(dx) / (performance.now() - t) > .6;
   if (Math.abs(dx) > deck.clientWidth * .25 || (fast && Math.abs(dx) > 40)) next(Math.sign(dx));
   else c.style.transform = '';
 };
 deck.addEventListener('pointerup', endDrag);
-deck.addEventListener('pointercancel', endDrag);
+deck.addEventListener('pointercancel', () => { // o navegador assumiu o gesto (rolagem): desfaz sem avançar
+  if (drag) { drag.c.classList.remove('drag'); drag.c.style.transform = ''; drag = null; }
+});
 layout();
 
 // esteira de capas: duas faixas em sentidos opostos, cada uma com todos os jogos.
