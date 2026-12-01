@@ -33,7 +33,7 @@ const BIOS = {
   ],
   'Jessica': [
     'Pentacampeã no campeonato de roubalheira',
-    'Campeã mundial de cagar em restaurantes por 10 anos seguidos',
+    'Campeã mundial de cagar em todo restaurante que entra por 10 anos seguidos',
   ],
   'Victor': 'Leu o manual três vezes e mesmo assim vai perguntar "mas pode fazer isso?".',
   'Juliana': 'Diz que nunca jogou, ganha a primeira partida e ainda pede revanche.',
@@ -47,6 +47,7 @@ const FOTOS = {
   'Átila': 'img/pessoas/atila.webp?v=4',
   'Jessica': 'img/pessoas/jessica.webp?v=4',
   'Gabi': 'img/pessoas/gabi.webp',
+  'Fotra': 'img/pessoas/fotra.webp',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
