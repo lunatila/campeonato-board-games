@@ -40,6 +40,7 @@ const FOTOS = {
   'Augusto': 'img/pessoas/augusto.webp',
   'Larissa': 'img/pessoas/larissa.webp',
   'Maria Carolina': 'img/pessoas/maria-carolina.webp',
+  'Juliana': 'img/pessoas/juliana.webp',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
