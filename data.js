@@ -46,6 +46,7 @@ const BIOS = {
 const FOTOS = {
   'Átila': 'img/pessoas/atila.webp?v=4',
   'Jessica': 'img/pessoas/jessica.webp?v=4',
+  'Gabi': 'img/pessoas/gabi.webp',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
