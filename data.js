@@ -42,10 +42,10 @@ const BIOS = {
   'Fotra': 'Veio pelo lanche, vai ficar pelo título.',
 };
 
-// FOTOS dos confirmados (em img/pessoas/; aparecem num círculo, então centralize o rosto). Quem não tem foto aparece com a inicial.
+// FOTOS dos confirmados (em img/pessoas/; a foto aparece inteira, sem corte). Quem não tem foto aparece com a inicial.
 const FOTOS = {
-  'Átila': 'img/pessoas/atila.webp?v=2',
-  'Jessica': 'img/pessoas/jessica.webp?v=3',
+  'Átila': 'img/pessoas/atila.webp?v=4',
+  'Jessica': 'img/pessoas/jessica.webp?v=4',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
