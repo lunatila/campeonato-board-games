@@ -64,6 +64,9 @@ const COOPERATIVOS = ['The Mind', 'ITO', 'Pandemic'];
 
 // DESCRIÇÕES curtas que aparecem ao clicar no jogo.
 const DESC = {
+  'Duelo: Kung-Fu': 'Mestres de kung fu disputam um torneio com cartas escondidas. Na sua vez, desafie alguém para um duelo ou junte informações sobre as cartas dos outros. Quem perde o duelo descarta; vence o último com cartas na mão.',
+  'Tavern Tussle': 'Você é o dono da taverna e coleciona as histórias dos heróis que passam por lá. A cada rodada, escolha uma carta para usar, descarte outra e passe o resto para o lado. Vence quem tiver mais pontos no fim.',
+  'Port Royal: A Caminho!': 'A versão de bolso de Port Royal. Vire cartas do baralho arriscando a sorte: navios dão moedas e pessoas podem ser contratadas. Mas se aparecerem dois navios da mesma cor, você perde tudo da vez. Vence quem fizer mais pontos.',
   'Exploding Kittens': 'Compre cartas e torça para não puxar um gatinho explosivo. Quem explode está fora; o último vivo vence. Com Imploding Kittens entram cartas que mudam a ordem do baralho e um gatinho que implode aos poucos.',
   'Coup': 'Cada jogador tem dois personagens escondidos e pode usar a ação de qualquer personagem, tendo ele ou não. Blefe, desafie quem parece mentir e derrube as influências dos outros. Vence o último com personagem.',
   'Quem Foi?': 'Jogo de cartas de memória e blefe em que cada um tenta descobrir e esconder quem fez o quê.',
@@ -107,6 +110,9 @@ const DESC = {
 // PDFs diretos vêm da ludoteca das bibliotecas de SP ou da editora; os links da
 // Ludopedia pedem uma conta gratuita para baixar o arquivo.
 const MANUAL = {
+  'Duelo: Kung-Fu': 'https://ludopedia.com.br/jogo/duelo-kung-fu/anexos/55764',
+  'Tavern Tussle': 'https://ludopedia.com.br/jogo/tavern-tussle/anexos/235944',
+  'Port Royal: A Caminho!': 'https://ludopedia.com.br/jogo/port-royal-unterwegs/anexos/241223',
   'Exploding Kittens': 'https://ludoteca.spleituras.org.br/arquivos/jogos-249-regras-exploding-kittens.pdf',
   'Coup': 'https://ludoteca.spleituras.org.br/arquivos/jogos-91-regras-coup.pdf',
   'Quem Foi?': 'https://ludoteca.spleituras.org.br/arquivos/jogos-18-regras-quem-foi.pdf',
@@ -145,7 +151,7 @@ const MANUAL = {
 };
 // ============================================================
 
-const OWN = { V: ['Victor', '--o-a'], A: ['Átila', '--o-b'], G: ['Gabi', '--o-c'] };
+const OWN = { V: ['Victor', '--o-a'], A: ['Átila', '--o-b'], G: ['Gabi', '--o-c'], U: ['Augusto', '--o-d'] };
 const BGG = 'https://cf.geekdo-images.com/';
 // Capas: caminhos "img/..." ficam neste repositório; os demais vêm do BoardGameGeek.
 const IMG = {
@@ -163,6 +169,9 @@ const IMG = {
   'Agricola': 'img/agricola-15.webp',
   'UNO No Mercy': 'img/uno-no-mercy.webp',
   'War II': 'img/war-ii.webp',
+  'Duelo: Kung-Fu': 'img/duelo-kung-fu.webp',
+  'Tavern Tussle': 'img/tavern-tussle.webp',
+  'Port Royal: A Caminho!': 'img/port-royal-a-caminho.webp',
   'Exploding Kittens': 'N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png',
   'The Mind': 'q_JGK291hrhnhiRB0667oA__itemrep/img/w6x_ahGLQVe2u6trDx0kO91OprM=/fit-in/246x300/filters:strip_icc()/pic3979766.png',
   'Zombie Dice: Horde Edition': 'iPy584JMAJYrupqRdQp8gA__itemrep/img/-eoNaJ0RxYQ0vxngXn-HnMU_PY4=/fit-in/246x300/filters:strip_icc()/pic4991962.jpg',
@@ -203,6 +212,9 @@ const CATS = [
       ['Set', '', 'A', 1, 99, '~20 min', 'Velocidade e percepção'],
       ['Baralho Pixar (Trunfo)', '', 'V', 2, 8, '~15 min', 'Bom para mata-mata rápido'],
       ['Dominó Colorido', '', 'V', 2, 4, '~15 min', ''],
+      ['Duelo: Kung-Fu', '', 'U', 2, 4, '~5–15 min', 'Blefe e dedução, partidas bem curtas'],
+      ['Tavern Tussle', '', 'U', 2, 4, '~15 min', 'Draft de cartas'],
+      ['Port Royal: A Caminho!', 'Versão de bolso', 'U', 2, 4, '~20 min', 'Sorte e risco: parar ou virar mais uma'],
     ] },
   { id: 'mesa-principal', k: 'k2', name: 'Mesa Principal', time: 'até 45 min', peso: 2,
     desc: 'O miolo do campeonato: party games mais longos e jogos de estratégia que cabem em menos de uma hora.',
