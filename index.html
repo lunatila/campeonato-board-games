@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130213158">
+<link rel="stylesheet" href="style.css?v=20261130213503">
 <style>
 .hero { padding-top: clamp(32px, 8vw, 88px); }
 h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
@@ -84,7 +84,7 @@ section.block { margin-top: clamp(80px, 12vw, 140px); }
 .conf-meter p b { color: var(--fg); font-weight: 600; }
 body { overflow-x: clip; }
 /* baralho de confirmados: um card na frente, os outros empilhados atrás */
-.deck { --h: clamp(480px, 58vw, 600px); position: relative; height: var(--h); margin-top: 32px; touch-action: pan-y; outline: none; opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease) .15s, transform .8s var(--ease) .15s; }
+.deck { --h: clamp(480px, 58vw, 600px); position: relative; height: var(--h); max-width: 440px; margin: 32px auto 0; touch-action: pan-y; outline: none; opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease) .15s, transform .8s var(--ease) .15s; }
 .rv.in .deck { opacity: 1; transform: none; }
 .dcard { --d: 0; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--h) - 30px); display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 24px; overflow: hidden; background: var(--shelf); border: 1px solid var(--line-strong); box-shadow: 0 24px 50px -28px rgb(0 0 0 / .7); transform: translateY(calc(var(--d) * 15px)) scale(calc(1 - var(--d) * .045)); transform-origin: 50% 100%; z-index: calc(20 - var(--d)); transition: transform .45s var(--ease), opacity .45s var(--ease); user-select: none; -webkit-user-select: none; }
 .dcard.far { opacity: 0; pointer-events: none; }
@@ -106,11 +106,11 @@ body { overflow-x: clip; }
 .dcard.cta h3 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
 .dcard.cta p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.45; }
 .dcard.cta p b { color: var(--fg); }
-.deck-nav { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.deck-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; max-width: 440px; margin: 14px auto 0; }
 .deck-nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer; font-size: 18px; display: grid; place-items: center; transition: border-color .2s, transform .2s var(--ease); }
 .deck-nav button:hover { border-color: var(--fg); transform: translateY(-1px); }
 .deck-nav .ct { min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
-.deck-nav .hint { margin-left: auto; font-size: 13px; color: var(--muted); }
+.deck-nav .hint { flex-basis: 100%; text-align: center; font-size: 13px; color: var(--muted); }
 @media (max-width: 600px) {
   .deck { --h: 540px; }
   .dcard { border-radius: 20px; }
@@ -265,8 +265,8 @@ body { overflow-x: clip; }
   </footer>
 </div>
 
-<script src="data.js?v=20261130213158"></script>
-<script src="ficha.js?v=20261130213158"></script>
+<script src="data.js?v=20261130213503"></script>
+<script src="ficha.js?v=20261130213503"></script>
 <script>
 (() => {
 const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
