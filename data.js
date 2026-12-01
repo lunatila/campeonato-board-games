@@ -24,28 +24,10 @@ const CONFIRMADOS = [
   'Fotra',
 ];
 
-// BIOS dos confirmados: uma frase, ou uma lista de títulos entre colchetes.
-// As que não foram enviadas pela turma são exemplos, troquem à vontade.
-const BIOS = {
-  'Átila': [
-    'Primeiro lugar no campeonato de quem come mais cu de curioso',
-    'Último lugar no campeonato de preguiça (não compareceu)',
-  ],
-  'Jessica': [
-    'Pentacampeã no campeonato de roubalheira',
-    'Campeã mundial de cagar em todo restaurante que entra por 10 anos seguidos',
-  ],
-  'Victor': 'Leu o manual três vezes e mesmo assim vai perguntar "mas pode fazer isso?".',
-  'Juliana': 'Diz que nunca jogou, ganha a primeira partida e ainda pede revanche.',
-  'Lyon': 'Especialista em alianças que duram exatamente uma rodada.',
-  'Gabi': 'Trouxe metade da ludoteca e todas as regras da casa.',
-  'Fotra': 'Veio pelo lanche, vai ficar pelo título.',
-};
-
 // FOTOS dos confirmados (em img/pessoas/; a foto aparece inteira, sem corte). Quem não tem foto aparece com a inicial.
 const FOTOS = {
   'Átila': 'img/pessoas/atila.webp?v=4',
-  'Jessica': 'img/pessoas/jessica.webp?v=4',
+  'Jessica': 'img/pessoas/jessica.webp?v=5',
   'Gabi': 'img/pessoas/gabi.webp',
   'Fotra': 'img/pessoas/fotra.webp',
 };
@@ -281,5 +263,5 @@ const game = name => GAMES.find(g => g.name === name);
 // Multiplicador de pontos do jogo (1 se o jogo não estiver na lista).
 const peso = name => (game(name) || {}).peso || 1;
 
-window.CBG = { EVENTO, CONFIRMADOS, BIOS, FOTOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
+window.CBG = { EVENTO, CONFIRMADOS, FOTOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
 })();
