@@ -23,6 +23,7 @@ const CONFIRMADOS = [
   'Gabi',
   'Fotra',
   'Alan',
+  'Augusto',
 ];
 
 // FOTOS dos confirmados (em img/pessoas/; a foto aparece inteira, sem corte). Quem não tem foto aparece com a inicial.
@@ -34,6 +35,7 @@ const FOTOS = {
   'Victor': 'img/pessoas/victor.webp',
   'Lyon': 'img/pessoas/lyon.webp',
   'Alan': 'img/pessoas/alan.webp',
+  'Augusto': 'img/pessoas/augusto.webp',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
