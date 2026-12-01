@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130211201">
+<link rel="stylesheet" href="style.css?v=20261130211320">
 <style>
 .hero { padding-top: clamp(32px, 8vw, 88px); }
 h1 { font-size: clamp(3rem, 12vw, 7.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: .92; margin-top: 22px; }
@@ -273,8 +273,8 @@ body { overflow-x: clip; }
   </footer>
 </div>
 
-<script src="data.js?v=20261130211201"></script>
-<script src="ficha.js?v=20261130211201"></script>
+<script src="data.js?v=20261130211320"></script>
+<script src="ficha.js?v=20261130211320"></script>
 <script>
 (() => {
 const { EVENTO, CATS, GAMES, cover, esc } = window.CBG;
@@ -310,7 +310,8 @@ const photo = n => FOTOS[n]
   : `<span class="ini">${ini(n)}</span>`;
 const deck = document.getElementById('deck');
 deck.innerHTML = [
-  ...conf.map((n, i) => `<article class="dcard" style="--av:${AV[i % 3]}" aria-label="${esc(n)}">
+  // quem já tem foto aparece primeiro; o número do jogador continua sendo a ordem de confirmação
+  ...conf.map((n, i) => ({ n, i })).sort((x, y) => !FOTOS[x.n] - !FOTOS[y.n] || x.i - y.i).map(({ n, i }) => `<article class="dcard" style="--av:${AV[i % 3]}" aria-label="${esc(n)}">
       <div class="ph">${photo(n)}</div>
       <div class="bd">
         <div class="top-line"><span>Jogador <b>#${i + 1}</b></span><span>Ed. 1</span></div>
