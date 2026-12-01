@@ -31,6 +31,7 @@ const FOTOS = {
   'Gabi': 'img/pessoas/gabi.webp',
   'Fotra': 'img/pessoas/fotra.webp',
   'Victor': 'img/pessoas/victor.webp',
+  'Lyon': 'img/pessoas/lyon.webp',
 };
 
 // JOGOS REMOVIDOS: nome exato do jogo. Ele continua no site, mas fica fora
