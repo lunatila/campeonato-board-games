@@ -48,6 +48,12 @@ const FOTOS = {
 const REMOVIDOS = [
   'Family Game',
   'Dominó Colorido',
+  'Amigos de Merda',
+  'FDP: Foi de Propósito',
+  'What Do You Meme?',
+  'Jogo da Vida',
+  'Banco Imobiliário',
+  'Baralho Pixar (Trunfo)',
 ];
 
 // JOGOS DE GANHAR OU PERDER (times, duelos e quem chega primeiro).
