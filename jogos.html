@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cf.geekdo-images.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=20261203182555">
+<link rel="stylesheet" href="style.css?v=20261203183038">
 <style>
 .hero { padding-top: clamp(24px, 6vw, 64px); padding-bottom: 32px; }
 .hero h1 { font-size: clamp(2.6rem, 9vw, 5.2rem); font-weight: 800; letter-spacing: -0.035em; line-height: .95; margin-top: 18px; }
@@ -123,8 +123,8 @@
   </footer>
 </div>
 
-<script src="data.js?v=20261203182555"></script>
-<script src="ficha.js?v=20261203182555"></script>
+<script src="data.js?v=20261203183038"></script>
+<script src="ficha.js?v=20261203183038"></script>
 <script>
 (() => {
 const { CATS, GAMES, players, esc, cover } = window.CBG;
@@ -136,7 +136,8 @@ const index = $('#index'), tabs = $('#tabs'), panels = $('#panels');
 const attrs = g => `data-g data-ficha="${esc(g.name)}" tabindex="0" role="button" aria-label="${esc(g.name)}: ver resumo e manual"`;
 
 CATS.forEach(c => {
-  const games = GAMES.filter(g => g.cat === c.id);
+  // em ordem alfabética dentro de cada categoria
+  const games = GAMES.filter(g => g.cat === c.id).sort((x, y) => x.name.localeCompare(y.name, 'pt-BR', { sensitivity: 'base', numeric: true }));
   index.insertAdjacentHTML('beforeend',
     `<li class="${c.k}"><a href="#${c.id}" data-go="${c.id}"><span class="nm">${c.name}</span><span class="tm">${c.time}</span><span class="ct" data-ct="${c.id}"></span><span class="ar" aria-hidden="true">↘</span></a></li>`);
   tabs.insertAdjacentHTML('beforeend',
