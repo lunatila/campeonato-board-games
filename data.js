@@ -66,13 +66,16 @@ const GANHAR_OU_PERDER = [
 
 // JOGOS COOPERATIVOS: a mesa inteira vence ou perde junto.
 // Vitória: cada um leva os pontos do meio da tabela (mesa de 4 = 3 pontos). Derrota: 0.
-const COOPERATIVOS = ['The Mind', 'ITO', 'Pandemic'];
+const COOPERATIVOS = ['The Mind', 'ITO', 'Pandemic', 'Entre Linhas'];
 
 // Todos os outros jogos são de colocação: 1º leva o número de jogadores da mesa,
 // 2º um a menos, até o último com 1 ponto.
 
 // DESCRIÇÕES curtas que aparecem ao clicar no jogo.
 const DESC = {
+  'Fantasma Blitz': 'Jogo de velocidade, atenção e reflexos. Cinco objetos ficam no centro da mesa e, a cada carta revelada, todos tentam pegar o objeto certo antes dos outros. Quem conquistar mais cartas vence.',
+  'Entre Linhas': 'Cooperativo de associação de palavras. Cada jogador dá uma única dica que ligue duas palavras da grade, e os demais tentam descobrir quais são. Para ligar "neve" e "cenoura", a dica poderia ser "boneco".',
+  'Imagine': 'Adivinhação e criatividade, sem falar nada. Os jogadores combinam e sobrepõem cartas transparentes com desenhos e símbolos para representar filmes, personagens, objetos e situações, e os demais tentam adivinhar.',
   'Duelo: Kung-Fu': 'Mestres de kung fu disputam um torneio com cartas escondidas. Na sua vez, desafie alguém para um duelo ou junte informações sobre as cartas dos outros. Quem perde o duelo descarta; vence o último com cartas na mão.',
   'Tavern Tussle': 'Você é o dono da taverna e coleciona as histórias dos heróis que passam por lá. A cada rodada, escolha uma carta para usar, descarte outra e passe o resto para o lado. Vence quem tiver mais pontos no fim.',
   'Port Royal: A Caminho!': 'A versão de bolso de Port Royal. Vire cartas do baralho arriscando a sorte: navios dão moedas e pessoas podem ser contratadas. Mas se aparecerem dois navios da mesma cor, você perde tudo da vez. Vence quem fizer mais pontos.',
@@ -119,6 +122,9 @@ const DESC = {
 // PDFs diretos vêm da ludoteca das bibliotecas de SP ou da editora; os links da
 // Ludopedia pedem uma conta gratuita para baixar o arquivo.
 const MANUAL = {
+  'Fantasma Blitz': 'https://ludopedia.com.br/jogo/ghost-blitz/anexos/242218',
+  'Entre Linhas': 'https://ludopedia.com.br/jogo/entre-linhas-cross-clues/anexos/172626',
+  'Imagine': 'https://ludopedia.com.br/jogo/imagine/anexos/88797',
   'Duelo: Kung-Fu': 'https://ludopedia.com.br/jogo/duelo-kung-fu/anexos/55764',
   'Tavern Tussle': 'https://ludopedia.com.br/jogo/tavern-tussle/anexos/235944',
   'Port Royal: A Caminho!': 'https://ludopedia.com.br/jogo/port-royal-unterwegs/anexos/241223',
@@ -181,6 +187,9 @@ const IMG = {
   'Duelo: Kung-Fu': 'img/duelo-kung-fu.webp',
   'Tavern Tussle': 'img/tavern-tussle.webp',
   'Port Royal: A Caminho!': 'img/port-royal-a-caminho.webp',
+  'Fantasma Blitz': 'img/fantasma-blitz.webp',
+  'Entre Linhas': 'img/entre-linhas.webp',
+  'Imagine': 'img/imagine.webp',
   'Exploding Kittens': 'N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png',
   'The Mind': 'q_JGK291hrhnhiRB0667oA__itemrep/img/w6x_ahGLQVe2u6trDx0kO91OprM=/fit-in/246x300/filters:strip_icc()/pic3979766.png',
   'Zombie Dice: Horde Edition': 'iPy584JMAJYrupqRdQp8gA__itemrep/img/-eoNaJ0RxYQ0vxngXn-HnMU_PY4=/fit-in/246x300/filters:strip_icc()/pic4991962.jpg',
@@ -224,6 +233,8 @@ const CATS = [
       ['Duelo: Kung-Fu', '', 'U', 2, 4, '~5–15 min', 'Blefe e dedução, partidas bem curtas'],
       ['Tavern Tussle', '', 'U', 2, 4, '~15 min', 'Draft de cartas'],
       ['Port Royal: A Caminho!', 'Versão de bolso', 'U', 2, 4, '~20 min', 'Sorte e risco: parar ou virar mais uma'],
+      ['Fantasma Blitz', '', 'G', 2, 8, '~20 min', 'Velocidade e reflexo'],
+      ['Entre Linhas', '', 'G', 2, 6, '~15 min', 'Cooperativo de palavras'],
     ] },
   { id: 'mesa-principal', k: 'k2', name: 'Mesa Principal', time: 'até 45 min', peso: 2,
     desc: 'O miolo do campeonato: party games mais longos e jogos de estratégia que cabem em menos de uma hora.',
@@ -242,6 +253,7 @@ const CATS = [
       ['7 Wonders', '', 'A', 3, 7, '~30–45 min', 'Aguenta mesa grande no mesmo tempo'],
       ['Azul', '', 'A', 2, 4, '~30–45 min', 'Pontuação clara, fácil de arbitrar'],
       ['Pandemic', '', 'G', 2, 4, '~45 min', 'Cooperativo: pontuar por vitória ou tempo'],
+      ['Imagine', '', 'G', 3, 8, '~30 min', 'Adivinhação com cartas transparentes'],
       ['Family Game', 'Xadrez, damas, gamão e outros', 'V', 2, 2, '~20–45 min', 'Duelos. Usar relógio no xadrez para caber no tempo'],
     ] },
   { id: 'maratona', k: 'k3', name: 'Maratona', time: '1 h ou mais', peso: 3,
