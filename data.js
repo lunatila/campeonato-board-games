@@ -56,6 +56,11 @@ const REMOVIDOS = [
   'Baralho Pixar (Trunfo)',
 ];
 
+// QUEM NÃO VEM: nome exato (como em OWN). Os jogos que só essa pessoa traria
+// continuam no site, mas saem do sorteio. Jogo com duas cópias de donos
+// diferentes passa a ter uma só.
+const AUSENTES = ['Victor'];
+
 // JOGOS DE GANHAR OU PERDER (times, duelos e quem chega primeiro).
 // Quem vence leva o número de jogadores da mesa; os demais, 0.
 const GANHAR_OU_PERDER = [
@@ -275,13 +280,16 @@ const CATS = [
 ];
 
 const removed = new Set(REMOVIDOS);
+const awayOwn = new Set(Object.keys(OWN).filter(k => AUSENTES.includes(OWN[k][0])));
 const winLose = new Set(GANHAR_OU_PERDER);
 const coop = new Set(COOPERATIVOS);
 
 // Lista plana de jogos, com a categoria de cada um.
 const GAMES = CATS.flatMap(c => c.games.map(([name, sub, own, pmin, pmax, dur, note, two]) => ({
   name, sub, own, pmin, pmax, dur, note,
-  copies: two ? 2 : 1,
+  // donos que vêm; jogo de dois donos com ×2 tem uma cópia de cada
+  ...(() => { const here = [...own].filter(l => !awayOwn.has(l)).length;
+    return { away: here === 0, copies: two ? (own.length > 1 ? Math.max(1, here) : 2) : 1 }; })(),
   cat: c.id, k: c.k, catName: c.name, peso: c.peso || 1,
   removed: removed.has(name),
   type: coop.has(name) ? 'coop' : winLose.has(name) ? 'win' : 'rank',
@@ -304,5 +312,5 @@ const game = name => GAMES.find(g => g.name === name);
 // Multiplicador de pontos do jogo (1 se o jogo não estiver na lista).
 const peso = name => (game(name) || {}).peso || 1;
 
-window.CBG = { EVENTO, CONFIRMADOS, FOTOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
+window.CBG = { EVENTO, CONFIRMADOS, AUSENTES, FOTOS, REMOVIDOS, OWN, CATS, GAMES, removed, initials, players, esc, cover, TYPE_LABEL, coopPts, game, peso };
 })();
